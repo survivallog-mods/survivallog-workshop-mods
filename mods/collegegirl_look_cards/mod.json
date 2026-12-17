@@ -1,0 +1,11 @@
+{
+  "format": 12,
+  "id": "com.local.survivallog.collegegirl_look_cards",
+  "version": "1.0.0",
+  "name": { "zh": "大学生外观卡包", "en": "College Girl Look Cards" },
+  "author": "Night",
+  "description": {
+    "zh": "在选人页给大学生增加新的造型卡，各有自己的名字、立绘和 3D 模型，剧情与原版大学生完全相同。原版大学生不受影响。",
+    "en": "Adds new look cards for the College Girl on the character select screen, each with its own name, portrait and 3D model. The story is identical to the original College Girl, which stays unchanged."
+  }
+}

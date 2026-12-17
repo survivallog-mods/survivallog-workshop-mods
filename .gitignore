@@ -1,0 +1,4 @@
+sources/**/work/
+__pycache__/
+coscli_output/
+*.blend1

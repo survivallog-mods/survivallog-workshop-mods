@@ -1,0 +1,12 @@
+{
+  "format": 23,
+  "id": "com.local.survivallog.overclock_hardcore",
+  "version": "1.0.0",
+  "name": { "zh": "难度超频包·硬核版", "en": "Difficulty Overclock: Hardcore" },
+  "author": "Night",
+  "description": {
+    "zh": "把尸潮顶到官方规则允许的最强一端，给嫌原版不够难的玩家。\n改了一条游戏规则。尸潮：丧尸的伤害、血量和数量各 +50%（挑战里不生效）。\n这个倍率乘在你开局选的「尸潮强度」上，结果不超过官方最强一档：选「标准」正好 +50%，选「强」实际约 +20%，选「极强」已经是上限，没有变化。\n规则是全局的，不进存档；停用本 Mod 并重启游戏即恢复原版。与其它 Mod 改了同一个规则字段时，排在前的生效。\n玩家自制，与游戏官方无关。",
+    "en": "Pushes zombie hordes to the hardest end the official rules allow, for players who find the vanilla game too easy.\nChanges one game rule. Zombie hordes: zombie damage, health and count +50% each (no effect in challenges).\nThe multiplier stacks on the Zombie Horde Intensity you picked at the start of the game, and the result never goes beyond the strongest official level: exactly +50% on the standard setting, about +20% one step above it, and no change on the highest setting, which is already the cap.\nThe rule is global and not stored in saves; disable this mod and restart the game to return to vanilla. If another mod changes the same rule field, the one loaded first wins.\nFan-made, not affiliated with the game's developers."
+  },
+  "tags": ["Difficulty"]
+}

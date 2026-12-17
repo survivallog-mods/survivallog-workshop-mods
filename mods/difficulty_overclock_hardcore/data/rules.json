@@ -1,0 +1,5 @@
+{
+  "rules": {
+    "siege": { "attackScale": 1.5, "hpCountScale": 1.5 }
+  }
+}

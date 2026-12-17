@@ -1,0 +1,16 @@
+{
+  "characterCards": [
+    {
+      "key": "evening_dress",
+      "storyOf": "neighborgirl",
+      "name": { "zh": "晚礼裙大学生", "en": "Evening Dress" },
+      "summary": { "zh": "换上晚礼裙的大学生，剧情与原版相同", "en": "The College Girl in an evening dress" },
+      "description": {
+        "zh": "还是那位拥有“绿手指”的留学生，只是换上了一身香槟色晚礼裙。\n以大学生的经历为底，剧情、特质和开局都与原版相同。",
+        "en": "The same exchange student with a green thumb, now in a champagne evening dress.\nBuilt on the College Girl's story: same traits and same start."
+      },
+      "portrait": "icons/card_evening_dress.jpg",
+      "model": "models/collegegirl_evening_dress.glb"
+    }
+  ]
+}
