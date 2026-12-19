@@ -1,0 +1,100 @@
+local St = require("pact.state")
+local L = require("pact.ledger")
+
+reset()
+eq(St.sign("vegetarian"), true); eq(St.get().st, "window")
+eq(St.sign("nocraft"), true, "窗口期可以换"); eq(St.get().contract, "nocraft")
+eq(St.drop(), true); eq(St.get(), nil, "窗口期可以放弃")
+St.sign("vegetarian")
+eq(St.on_day_start(0), false, "立约当天不生效")
+eq(St.on_day_start(1), true, "灾变那一刻生效")
+eq(St.get().st, "active"); eq(St.in_window(), false); eq(St.on_day_start(2), false)
+eq(St.sign("nocook"), false, "生效后不能换"); eq(St.drop(), false)
+eq(St.void(5), true); eq(St.get().st, "voided"); eq(St.get().void_at.d, 5)
+eq(St.void(6), false, "只能毁约一次")
+
+reset(); stub.day = 0; stub.phase = "pre"
+eq(St.sign("vegetarian"), true); eq(St.get().st, "window")
+eq(St.on_day_start(0, "pre"), false, "灾前第 0 天不生效")
+eq(St.on_day_start(0, "post"), true, "进入灾后第 1 天（day=0）立即生效")
+eq(St.get().st, "active"); eq(St.get().active_day, 0)
+
+reset(); stub.day = 0; stub.phase = "post"
+eq(St.sign("vegetarian"), true, "灾后第 1 天（day=0）也能立约")
+eq(St.get().st, "active", "灾后立约立即生效"); eq(St.get().active_day, 0)
+
+reset(); stub.day = 30; stub.phase = "post"
+eq(St.sign("vegetarian"), false, "过了开局不能立约"); eq(St.get(), nil)
+reset(); stub.day = 1; stub.phase = "post"
+eq(St.sign("vegetarian"), true, "没有灾前阶段的档，灾后第 1 天还能立约")
+
+reset()
+eq(St.detect_round(5, 9, 0, "post"), false, "没立约不算新一轮")
+activate("goout")
+eq(St.detect_round(1, 9, 0, "post"), false, "灾后第一天的平常读档不算新一轮")
+eq(St.detect_round(1, 0, 0, "post"), false, "灾后第一天 0 点、账本里没有第 1 天的账，也不算")
+eq(St.detect_round(0, 0, 0, "pre"), false, "账本里没有晚于现在的记录，就不算回到开局")
+eq(St.get().st, "active", "契约还在")
+L.mark(5, "keep", 0)
+eq(St.detect_round(3, 0, 0, "post"), false, "翻回前几天不算新一轮"); eq(St.get().st, "active")
+eq(St.detect_round(1, 0, 0, "post"), true, "从灾变重启")
+eq(St.get(), nil, "清空了"); eq(L.last_judged(), nil, "账本一起清")
+reset()
+activate("goout"); L.mark(5, "keep", 0)
+eq(St.detect_round(0, 0, 0, "pre"), true, "回到灾前"); eq(St.get(), nil)
+reset()
+activate("goout"); L.mark(1, "keep", 0)
+eq(St.detect_round(1, 0, 0, "post"), true, "第 1 天已经结过账，却又站在第 1 天的开头：时间回到了它前面")
+reset()
+activate("nomidnight"); L.mark_break(1, 0, 0); L.mark_midnight(1, 0, 0)
+eq(St.detect_round(1, 0, 0, "post"), false, "第 1 天 0 点只是查过熬夜，不算回到开局")
+
+reset()
+eq(St.take_open(), false, "装 Mod 之前就在玩的旧档不弹")
+reset()
+St.request_open()
+eq(St.take_open(), true, "新一轮的信号来了就弹")
+eq(St.take_open(), false, "提示过就不再弹")
+reset()
+St.set_prompted()
+eq(St.take_open(), false, "选了暂不立约就不再弹")
+
+reset()
+for i = 1, 25 do St.push_log("keep", i, 1) end
+eq(#St.get().log, 20, "只留 20 条"); eq(St.get().log[1].d, 25, "新的在前")
+
+reset()
+stub.day, stub.hour, stub.min = 9, 13, 0; St.push_log("break", 9, 1, 2110)
+stub.day, stub.hour, stub.min = 10, 0, 30; St.push_log("break", 10, 2, 2110)
+stub.min = 0; St.push_log("keep", 9, 5)
+St.rollback(10, 0, 0)
+eq(#St.get().log, 2, "落在第 10 天 0 点：只作废 0 点以后记的")
+eq(St.get().log[1].kind, "keep", "0 点那次结算写的还在")
+eq(St.get().log[2].d, 9, "昨天下午的还在")
+
+reset()
+St.apply_cap("g10", "gain", 30)
+deep(St.get().cap, { up = 30, down = 0 }, "上限目标按一笔记")
+St.apply_cap("g10", "gain", 30)
+eq(St.get().cap.up, 30, "同一笔不记两次")
+stub.day, stub.hour = 12, 9; St.apply_cap("s12:9:0", "loss", 2)
+deep(St.get().cap, { up = 28, down = 0 }, "破戒先抵掉正向上限")
+St.rollback(13, 0, 0)
+eq(St.get().cap.up, 28, "平常读档，之前的都还在")
+St.rollback(11, 0, 0)
+deep(St.get().cap, { up = 30, down = 0 }, "翻回更早的一天，之后的上限变动跟着作废")
+
+reset()
+for d = 7, 500 do
+  stub.day = d
+  St.apply_cap("g" .. d, "gain", 1)
+end
+eq(St.get().cap.up, 494, "早期的合成一笔，总数不变")
+eq(St.get().caps[1].k, "base"); eq(#St.get().caps < 160, true, "记录条数有上限")
+eq(stored_bytes("pact_state") < 10000, true, "整个状态离官方单值 16 KB 的上限还远")
+
+reset()
+store.set("pact_state", { contract = "vegetarian", st = "active", cap = { up = 3 }, unlocked = {}, log = {}, seen = {} })
+St.migrate()
+St.apply_cap("g20", "gain", 1)
+deep(St.get().cap, { up = 4, down = 0 }, "旧格式的存档：已经攒下的上限不会丢")

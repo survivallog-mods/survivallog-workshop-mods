@@ -1,0 +1,212 @@
+{
+  "windows": [
+    {
+      "key": "pact_panel",
+      "title": { "zh": "挑战契约", "en": "Challenge Pacts" },
+      "size": "xl",
+      "theme": { "accent": "#e5a428", "bg": "#151412", "card": "#201e1b", "text": "#efeae0", "textSub": "#a69e91" },
+      "palette": { "seal": "#2b2419", "gold": "#f0bd4f", "rim": "#52442c", "safe": "#18241b", "safe_rim": "#366340", "danger": "#2b1918", "danger_rim": "#7a3330" },
+      "gameEntry": true,
+      "script": "pact.windows",
+      "root": { "type": "column", "gap": "s", "children": [
+        { "type": "tabs", "tabs": [
+          { "title": { "zh": "契约", "en": "Pact" }, "children": [
+            { "type": "column", "gap": "s", "pad": "m", "bg": "seal", "border": "rim", "radius": "m", "children": [
+              { "type": "text", "style": "title", "text": { "zh": "素食主义者 ★★", "en": "Vegetarian ★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 1 } },
+              { "type": "text", "style": "title", "text": { "zh": "嗜酒如命 ★★", "en": "Drink Every Day ★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 2 } },
+              { "type": "text", "style": "title", "text": { "zh": "戒酒 ★", "en": "No Alcohol ★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 3 } },
+              { "type": "text", "style": "title", "text": { "zh": "戒零食饮料 ★", "en": "No Snacks or Soft Drinks ★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 4 } },
+              { "type": "text", "style": "title", "text": { "zh": "肉食主义者 ★★★", "en": "Carnivore ★★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 5 } },
+              { "type": "text", "style": "title", "text": { "zh": "不做东西 ★★★", "en": "No Crafting ★★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 6 } },
+              { "type": "text", "style": "title", "text": { "zh": "不下厨 ★★★", "en": "No Cooking ★★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 7 } },
+              { "type": "text", "style": "title", "text": { "zh": "不种地 ★★", "en": "No Gardening ★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 8 } },
+              { "type": "text", "style": "title", "text": { "zh": "不筑工事 ★★★★", "en": "No Defenses ★★★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 9 } },
+              { "type": "text", "style": "title", "text": { "zh": "每天出门 ★★", "en": "Go Out Every Day ★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 10 } },
+              { "type": "text", "style": "title", "text": { "zh": "足不出户 ★★★★", "en": "Stay Home ★★★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 11 } },
+              { "type": "text", "style": "title", "text": { "zh": "日落而息 ★", "en": "Home Before Dark ★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 12 } },
+              { "type": "text", "style": "title", "text": { "zh": "不吃药 ★★★", "en": "No Medicine ★★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 13 } },
+              { "type": "text", "style": "title", "text": { "zh": "不熬夜 ★★", "en": "Sleep by Midnight ★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 14 } },
+              { "type": "text", "style": "title", "text": { "zh": "自给自足 ★★★", "en": "Self-Sufficient ★★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 15 } },
+              { "type": "text", "text": { "zh": "本局还没有立约。", "en": "No pact signed this run." }, "visibleIf": { "bind": "win", "name": "st", "op": "eq", "value": 0 } },
+              { "type": "text", "text": { "zh": "灾变之前可以换一条，也可以放弃，都不受罚。", "en": "Before the disaster you can switch or drop it for free." }, "visibleIf": { "bind": "win", "name": "st", "op": "eq", "value": 1 } },
+              { "type": "text", "tone": "bad", "text": { "zh": "已经毁约，本局不能再立约。", "en": "Broken off. No new pact this run." }, "visibleIf": { "bind": "win", "name": "st", "op": "eq", "value": 3 } },
+              { "type": "text", "text": { "zh": "守约第 {0} 天 · {1} 档", "en": "Kept {0} days · tier {1}" }, "args": [ { "bind": "win", "name": "keep" }, { "bind": "win", "name": "tier" } ], "visibleIf": { "bind": "win", "name": "live", "op": "has" } },
+              { "type": "text", "tone": "bad", "text": { "zh": "破戒连续 {0} 天", "en": "Breached {0} days in a row" }, "args": [ { "bind": "win", "name": "brk" } ], "visibleIf": { "bind": "win", "name": "brk", "op": "has" } },
+              { "type": "text", "text": { "zh": "契约上限：饱腹 {0}  心态 {1}  精力 {2}  生命 {3}", "en": "Stat caps: satiety {0}, morale {1}, stamina {2}, life {3}" }, "args": [ { "bind": "win", "name": "cap_s" }, { "bind": "win", "name": "cap_m" }, { "bind": "win", "name": "cap_t" }, { "bind": "win", "name": "cap_v" } ], "visibleIf": { "bind": "win", "name": "live", "op": "has" } },
+              { "type": "text", "text": { "zh": "距下一档还差 {0} 天", "en": "{0} days to the next tier" }, "args": [ { "bind": "win", "name": "next" } ], "visibleIf": { "bind": "win", "name": "next", "op": "has" } },
+              { "type": "text", "text": { "zh": "今天：守约中", "en": "Today: keeping it" }, "visibleIf": { "bind": "win", "name": "today", "op": "eq", "value": 1 } },
+              { "type": "text", "tone": "bad", "text": { "zh": "今天：已破戒", "en": "Today: breached" }, "visibleIf": { "bind": "win", "name": "today", "op": "eq", "value": 2 } }
+            ] },
+            { "type": "row", "gap": "m", "align": "start", "visibleIf": { "bind": "win", "name": "live", "op": "has" }, "children": [
+              { "type": "column", "basis": "half", "gap": "s", "pad": "m", "bg": "safe", "border": "safe_rim", "radius": "m", "children": [
+                { "type": "text", "style": "title", "tone": "good", "text": { "zh": "当前档奖励", "en": "Rewards at this tier" } },
+                { "type": "text", "text": { "zh": "补剂：心态 +{0}、精力 +{1}", "en": "Tonic: morale +{0}, stamina +{1}" }, "args": [ { "bind": "win", "name": "p1" }, { "bind": "win", "name": "p2" } ], "visibleIf": { "bind": "win", "name": "tier", "op": "eq", "value": 1 } },
+                { "type": "text", "text": { "zh": "补剂：心态 +{0}、精力 +{1}", "en": "Tonic: morale +{0}, stamina +{1}" }, "args": [ { "bind": "win", "name": "p1" }, { "bind": "win", "name": "p2" } ], "visibleIf": { "bind": "win", "name": "tier", "op": "eq", "value": 2 } },
+                { "type": "text", "text": { "zh": "补剂：心态 +{0}、精力 +{1}、饱腹 +{2}", "en": "Tonic: morale +{0}, stamina +{1}, satiety +{2}" }, "args": [ { "bind": "win", "name": "p1" }, { "bind": "win", "name": "p2" }, { "bind": "win", "name": "p3" } ], "visibleIf": { "bind": "win", "name": "tier", "op": "eq", "value": 3 } },
+                { "type": "text", "text": { "zh": "补剂：心态 +{0}、精力 +{1}、饱腹 +{2}、生命 +{3}", "en": "Tonic: morale +{0}, stamina +{1}, satiety +{2}, life +{3}" }, "args": [ { "bind": "win", "name": "p1" }, { "bind": "win", "name": "p2" }, { "bind": "win", "name": "p3" }, { "bind": "win", "name": "p4" } ], "visibleIf": { "bind": "win", "name": "tier", "op": "eq", "value": 4 } },
+                { "type": "text", "text": { "zh": "补剂：心态 +{0}、精力 +{1}、饱腹 +{2}、生命 +{3}", "en": "Tonic: morale +{0}, stamina +{1}, satiety +{2}, life +{3}" }, "args": [ { "bind": "win", "name": "p1" }, { "bind": "win", "name": "p2" }, { "bind": "win", "name": "p3" }, { "bind": "win", "name": "p4" } ], "visibleIf": { "bind": "win", "name": "tier", "op": "eq", "value": 5 } },
+                { "type": "text", "text": { "zh": "庇佑：心态消耗 -10%", "en": "Ward: morale drains 10% slower" }, "visibleIf": { "bind": "win", "name": "tier", "op": "eq", "value": 1 } },
+                { "type": "text", "text": { "zh": "庇佑：心态、精力消耗 -10%", "en": "Ward: morale and stamina drain 10% slower" }, "visibleIf": { "bind": "win", "name": "tier", "op": "eq", "value": 2 } },
+                { "type": "text", "text": { "zh": "庇佑：心态、精力消耗 -15%，移动速度 +10%", "en": "Ward: morale and stamina drain 15% slower, movement speed +10%" }, "visibleIf": { "bind": "win", "name": "tier", "op": "eq", "value": 3 } },
+                { "type": "text", "text": { "zh": "庇佑：心态、精力消耗 -20%，移动速度 +15%", "en": "Ward: morale and stamina drain 20% slower, movement speed +15%" }, "visibleIf": { "bind": "win", "name": "tier", "op": "eq", "value": 4 } },
+                { "type": "text", "text": { "zh": "庇佑：心态、精力消耗 -25%，饱腹消耗 -10%，移动速度 +20%", "en": "Ward: morale and stamina drain 25% slower, satiety drains 10% slower, movement speed +20%" }, "visibleIf": { "bind": "win", "name": "tier", "op": "eq", "value": 5 } },
+                { "type": "text", "text": { "zh": "材料：无", "en": "Materials: none" }, "visibleIf": { "bind": "win", "name": "mats", "op": "not" } },
+                { "type": "text", "text": { "zh": "材料：常见 {0} 件、中级 {1} 件", "en": "Materials: {0} common, {1} mid-grade" }, "args": [ { "bind": "win", "name": "m_c" }, { "bind": "win", "name": "m_m" } ], "visibleIf": { "bind": "win", "name": "mats", "op": "has" } },
+                { "type": "text", "text": { "zh": "上限：不涨", "en": "Stat caps: no growth" }, "visibleIf": { "bind": "win", "name": "gain", "op": "not" } },
+                { "type": "text", "text": { "zh": "上限：每天全属性 +{0}", "en": "Stat caps: all four +{0} a day" }, "args": [ { "bind": "win", "name": "capg" } ], "visibleIf": { "bind": "win", "name": "gain", "op": "has" } },
+                { "type": "text", "tone": "good", "text": { "zh": "进阶奖：解锁配方「守约干粮」", "en": "Milestone: unlocks the Pact Ration recipe" }, "visibleIf": { "bind": "win", "name": "tier", "op": "eq", "value": 2 } },
+                { "type": "text", "tone": "good", "text": { "zh": "进阶奖：解锁配方「清心茶」", "en": "Milestone: unlocks the Clear-Mind Tea recipe" }, "visibleIf": { "bind": "win", "name": "tier", "op": "eq", "value": 4 } },
+                { "type": "text", "tone": "good", "text": { "zh": "进阶奖：解锁配方「契约勋章」", "en": "Milestone: unlocks the Pact Medal recipe" }, "visibleIf": { "bind": "win", "name": "tier", "op": "eq", "value": 5 } }
+              ] },
+              { "type": "column", "basis": "half", "gap": "s", "pad": "m", "bg": "danger", "border": "danger_rim", "radius": "m", "children": [
+                { "type": "text", "style": "title", "tone": "bad", "text": { "zh": "再破戒会怎样", "en": "If you breach again" } },
+                { "type": "text", "tone": "bad", "text": { "zh": "扣心态 {0}", "en": "Morale {0}" }, "args": [ { "bind": "win", "name": "h1" } ], "visibleIf": { "bind": "win", "name": "bt", "op": "eq", "value": 1 } },
+                { "type": "text", "tone": "bad", "text": { "zh": "扣心态 {0}、精力 {1}", "en": "Morale {0}, stamina {1}" }, "args": [ { "bind": "win", "name": "h1" }, { "bind": "win", "name": "h2" } ], "visibleIf": { "bind": "win", "name": "bt", "op": "eq", "value": 2 } },
+                { "type": "text", "tone": "bad", "text": { "zh": "扣心态 {0}、精力 {1}、饱腹 {2}", "en": "Morale {0}, stamina {1}, satiety {2}" }, "args": [ { "bind": "win", "name": "h1" }, { "bind": "win", "name": "h2" }, { "bind": "win", "name": "h3" } ], "visibleIf": { "bind": "win", "name": "bt", "op": "eq", "value": 3 } },
+                { "type": "text", "tone": "bad", "text": { "zh": "扣心态 {0}、精力 {1}、饱腹 {2}", "en": "Morale {0}, stamina {1}, satiety {2}" }, "args": [ { "bind": "win", "name": "h1" }, { "bind": "win", "name": "h2" }, { "bind": "win", "name": "h3" } ], "visibleIf": { "bind": "win", "name": "bt", "op": "eq", "value": 4 } },
+                { "type": "text", "tone": "bad", "text": { "zh": "扣心态 {0}、精力 {1}、饱腹 {2}", "en": "Morale {0}, stamina {1}, satiety {2}" }, "args": [ { "bind": "win", "name": "h1" }, { "bind": "win", "name": "h2" }, { "bind": "win", "name": "h3" } ], "visibleIf": { "bind": "win", "name": "bt", "op": "eq", "value": 5 } },
+                { "type": "text", "tone": "bad", "text": { "zh": "饱腹、心态、精力上限 −{0}", "en": "Satiety, morale and stamina caps −{0}" }, "args": [ { "bind": "win", "name": "capl" } ] },
+                { "type": "text", "text": { "zh": "反噬：心态获取 -30%", "en": "Backlash: morale gain -30%" }, "visibleIf": { "bind": "win", "name": "bt", "op": "eq", "value": 1 } },
+                { "type": "text", "text": { "zh": "反噬：心态获取 -35%，精力消耗 +15%", "en": "Backlash: morale gain -35%, stamina drains 15% faster" }, "visibleIf": { "bind": "win", "name": "bt", "op": "eq", "value": 2 } },
+                { "type": "text", "text": { "zh": "反噬：心态获取 -40%，精力消耗 +15%，移动速度 -10%", "en": "Backlash: morale gain -40%, stamina drains 15% faster, movement speed -10%" }, "visibleIf": { "bind": "win", "name": "bt", "op": "eq", "value": 3 } },
+                { "type": "text", "text": { "zh": "反噬：心态获取 -50%，精力消耗 +20%，饱腹消耗 +10%，移动速度 -10%", "en": "Backlash: morale gain -50%, stamina drains 20% faster, satiety drains 10% faster, movement speed -10%" }, "visibleIf": { "bind": "win", "name": "bt", "op": "eq", "value": 4 } },
+                { "type": "text", "text": { "zh": "反噬：心态获取 -50%，精力消耗 +20%，饱腹消耗 +15%，移动速度 -15%", "en": "Backlash: morale gain -50%, stamina drains 20% faster, satiety drains 15% faster, movement speed -15%" }, "visibleIf": { "bind": "win", "name": "bt", "op": "eq", "value": 5 } },
+                { "type": "text", "text": { "zh": "同一天再犯，每次再扣心态 {0}", "en": "Breaching again the same day costs a further {0} morale each time" }, "args": [ { "bind": "win", "name": "again" } ] }
+              ] }
+            ] }
+          ] },
+          { "title": { "zh": "忌口速查", "en": "Diet Check" }, "children": [
+            { "type": "row", "gap": "s", "align": "center", "pad": "s", "bg": "seal", "border": "rim", "radius": "m", "visibleIf": { "bind": "win", "name": "qr", "op": "eq", "value": 1 }, "children": [
+              { "type": "badge", "tone": "accent", "text": { "zh": "速查范围", "en": "Scope" } },
+              { "type": "text", "size": "s", "basis": "grow", "text": { "zh": "背包和家里够得着的柜子、冰箱。点右侧「刷新」更新。", "en": "Covers your bag, home cabinets and fridges. Press Refresh to update." } },
+              { "type": "button", "id": "refresh", "tone": "accent", "text": { "zh": "刷新", "en": "Refresh" }, "action": { "do": "script" } }
+            ] },
+            { "type": "column", "pad": "m", "bg": "card", "border": "line", "radius": "m", "visibleIf": { "bind": "win", "name": "qr", "op": "eq", "value": 0 }, "children": [
+              { "type": "text", "tone": "muted", "text": { "zh": "这条契约没有忌口速查表。", "en": "This pact has no diet check." } }
+            ] },
+            { "type": "column", "pad": "m", "bg": "card", "border": "line", "radius": "m", "visibleIf": { "bind": "win", "name": "empty", "op": "eq", "value": 1 }, "children": [
+              { "type": "text", "tone": "muted", "text": { "zh": "背包和家里没有食物或药品。", "en": "No food or medicine in the bag or at home." } }
+            ] },
+            { "type": "row", "gap": "m", "align": "start", "visibleIf": { "bind": "win", "name": "list_mode", "op": "has" }, "children": [
+              { "type": "column", "basis": "half", "gap": "s", "pad": "m", "bg": "safe", "border": "safe_rim", "radius": "m", "visibleIf": { "bind": "win", "name": "ban_mode", "op": "has" }, "children": [
+                { "type": "row", "gap": "s", "align": "center", "children": [
+                  { "type": "badge", "tone": "good", "text": { "zh": "✓ 能吃", "en": "✓ Fine to eat" } },
+                  { "type": "text", "size": "s", "weight": "bold", "tone": "good", "text": { "zh": "共 {0} 种", "en": "{0} types" }, "args": [ { "bind": "win", "name": "cnt_a" } ] },
+                  { "type": "spacer" },
+                  { "type": "text", "size": "xs", "tone": "muted", "text": { "zh": "另有 {0} 种", "en": "+{0} more" }, "args": [ { "bind": "win", "name": "more_a" } ], "visibleIf": { "bind": "win", "name": "more_a", "op": "has" } }
+                ] },
+                { "type": "divider" },
+                { "type": "text", "size": "s", "tone": "muted", "text": { "zh": "当前没有可食用的存货。", "en": "No safe items found." }, "visibleIf": { "bind": "win", "name": "cnt_a", "op": "eq", "value": 0 } },
+                { "type": "scroll", "maxHeight": "m", "children": [
+                  { "type": "list", "bind": "win", "name": "allowed", "maxRows": 15, "template": [
+                    { "type": "row", "gap": "s", "align": "center", "children": [
+                      { "type": "itemSlot", "basis": "half", "itemBind": { "bind": "row", "name": "item" }, "countBind": { "bind": "row", "name": "count" } },
+                      { "type": "itemSlot", "basis": "half", "itemBind": { "bind": "row", "name": "item2" }, "countBind": { "bind": "row", "name": "count2" }, "visibleIf": { "bind": "row", "name": "has2", "op": "has" } }
+                    ] }
+                  ] }
+                ] }
+              ] },
+              { "type": "column", "basis": "half", "gap": "s", "pad": "m", "bg": "danger", "border": "danger_rim", "radius": "m", "visibleIf": { "bind": "win", "name": "list_mode", "op": "has" }, "children": [
+                { "type": "row", "gap": "s", "align": "center", "children": [
+                  { "type": "badge", "tone": "bad", "text": { "zh": "✕ 不能吃", "en": "✕ Off limits" }, "visibleIf": { "bind": "win", "name": "ban_mode", "op": "has" } },
+                  { "type": "badge", "tone": "accent", "text": { "zh": "今天该喝的", "en": "Today's drink" }, "visibleIf": { "bind": "win", "name": "drink_mode", "op": "has" } },
+                  { "type": "badge", "tone": "good", "text": { "zh": "今日已喝", "en": "Done today" }, "visibleIf": { "bind": "win", "name": "done", "op": "eq", "value": 1 } },
+                  { "type": "badge", "tone": "bad", "text": { "zh": "今日未喝", "en": "Not yet" }, "visibleIf": { "bind": "win", "name": "done", "op": "eq", "value": 0 } },
+                  { "type": "text", "size": "s", "weight": "bold", "tone": "bad", "text": { "zh": "共 {0} 种", "en": "{0} types" }, "args": [ { "bind": "win", "name": "cnt_b" } ] },
+                  { "type": "spacer" },
+                  { "type": "text", "size": "xs", "tone": "muted", "text": { "zh": "另有 {0} 种", "en": "+{0} more" }, "args": [ { "bind": "win", "name": "more_b" } ], "visibleIf": { "bind": "win", "name": "more_b", "op": "has" } }
+                ] },
+                { "type": "divider" },
+                { "type": "text", "size": "s", "tone": "muted", "text": { "zh": "当前没有相关存货。", "en": "No matching items found." }, "visibleIf": { "bind": "win", "name": "cnt_b", "op": "eq", "value": 0 } },
+                { "type": "scroll", "maxHeight": "m", "children": [
+                  { "type": "list", "bind": "win", "name": "banned", "maxRows": 15, "template": [
+                    { "type": "row", "gap": "s", "align": "center", "children": [
+                      { "type": "itemSlot", "basis": "half", "itemBind": { "bind": "row", "name": "item" }, "countBind": { "bind": "row", "name": "count" } },
+                      { "type": "itemSlot", "basis": "half", "itemBind": { "bind": "row", "name": "item2" }, "countBind": { "bind": "row", "name": "count2" }, "visibleIf": { "bind": "row", "name": "has2", "op": "has" } }
+                    ] }
+                  ] }
+                ] }
+              ] }
+            ] }
+          ] },
+          { "title": { "zh": "契约日志", "en": "Log" }, "children": [
+            { "type": "row", "gap": "s", "align": "center", "pad": "s", "bg": "seal", "border": "rim", "radius": "m", "children": [
+              { "type": "badge", "tone": "accent", "text": { "zh": "契约日志", "en": "Pact Log" } },
+              { "type": "text", "size": "s", "text": { "zh": "最近 {0} 条（最新在前）", "en": "Latest {0} entries (newest first)" }, "args": [ { "bind": "win", "name": "log_cnt" } ] },
+              { "type": "spacer" },
+              { "type": "text", "size": "s", "weight": "bold", "tone": "gold", "text": { "zh": "最长连续守约 {0} 天", "en": "Best streak: {0} days" }, "args": [ { "bind": "win", "name": "best" } ], "visibleIf": { "bind": "win", "name": "best", "op": "has" } }
+            ] },
+            { "type": "column", "pad": "m", "bg": "card", "border": "line", "radius": "m", "visibleIf": { "bind": "win", "name": "log_cnt", "op": "eq", "value": 0 }, "children": [
+              { "type": "text", "size": "s", "tone": "muted", "text": { "zh": "还没有契约日志。立约后每天守约或破戒都会记在这里。", "en": "No log entries yet. Daily keeps and breaches will appear here." } }
+            ] },
+            { "type": "scroll", "maxHeight": "m", "visibleIf": { "bind": "win", "name": "log_cnt", "op": "has" }, "children": [
+              { "type": "list", "bind": "win", "name": "log", "maxRows": 10, "template": [
+                { "type": "row", "gap": "s", "align": "center", "pad": "s", "bg": "card", "border": "line", "radius": "s", "children": [
+                  { "type": "text", "size": "s", "weight": "bold", "tone": "muted", "text": { "zh": "第 {0} 天", "en": "Day {0}" }, "args": [ { "bind": "row", "name": "day" } ] },
+                  { "type": "badge", "tone": "good", "text": { "zh": "守约", "en": "Kept" }, "visibleIf": { "bind": "row", "name": "k", "op": "eq", "value": 1 } },
+                  { "type": "badge", "tone": "bad", "text": { "zh": "破戒", "en": "Breached" }, "visibleIf": { "bind": "row", "name": "k", "op": "eq", "value": 2 } },
+                  { "type": "badge", "tone": "accent", "text": { "zh": "进档", "en": "Tier up" }, "visibleIf": { "bind": "row", "name": "k", "op": "eq", "value": 3 } },
+                  { "type": "badge", "tone": "good", "text": { "zh": "解锁", "en": "Unlocked" }, "visibleIf": { "bind": "row", "name": "k", "op": "eq", "value": 4 } },
+                  { "type": "badge", "tone": "bad", "text": { "zh": "毁约", "en": "Broken off" }, "visibleIf": { "bind": "row", "name": "k", "op": "eq", "value": 5 } },
+                  { "type": "text", "size": "s", "tone": "muted", "text": { "zh": "{0} 档", "en": "Tier {0}" }, "args": [ { "bind": "row", "name": "n" } ], "visibleIf": { "bind": "row", "name": "tiered", "op": "has" } },
+                  { "type": "text", "size": "s", "tone": "warn", "text": { "zh": "· {0}", "en": "· {0}" }, "args": [ { "bind": "row", "name": "item_name" } ], "visibleIf": { "bind": "row", "name": "has_item", "op": "has" } }
+                ] }
+              ] }
+            ] }
+          ] }
+        ] },
+        { "type": "row", "gap": "m", "align": "center", "pad": "s", "bg": "sunken", "border": "line", "radius": "m", "children": [
+          { "type": "button", "id": "sign_entry", "tone": "good", "text": { "zh": "立约", "en": "Sign a pact" }, "action": { "do": "script" }, "visibleIf": { "bind": "win", "name": "can_sign", "op": "eq", "value": 1 } },
+          { "type": "button", "id": "swap", "text": { "zh": "换一条", "en": "Switch" }, "action": { "do": "script" }, "visibleIf": { "bind": "win", "name": "st", "op": "eq", "value": 1 } },
+          { "type": "button", "id": "drop", "text": { "zh": "放弃", "en": "Drop" }, "action": { "do": "script" }, "visibleIf": { "bind": "win", "name": "st", "op": "eq", "value": 1 } },
+          { "type": "button", "id": "void", "tone": "bad", "text": { "zh": "毁约", "en": "Break it off" }, "action": { "do": "script" }, "visibleIf": { "bind": "win", "name": "st", "op": "eq", "value": 2 } },
+          { "type": "spacer" },
+          { "type": "button", "id": "close", "tone": "muted", "text": { "zh": "关闭", "en": "Close" }, "action": { "do": "close" } }
+        ] }
+      ] }
+    },
+    {
+      "key": "pact_void_confirm",
+      "title": { "zh": "确认毁约", "en": "Break the Pact" },
+      "size": "s",
+      "script": "pact.windows",
+      "root": { "type": "column", "gap": "s", "children": [
+        { "type": "text", "text": { "zh": "毁约之后：", "en": "Breaking the pact off:" } },
+        { "type": "text", "text": { "zh": "攒下的上限全部收回，饱腹、心态、精力上限再往下掉 {0} 点（最低到 50）。", "en": "The stat caps earned so far are taken back, and satiety, morale and stamina caps drop a further {0} (never below 50)." }, "args": [ { "bind": "win", "name": "depth" } ] },
+        { "type": "text", "text": { "zh": "毁约烙印持续 6 天：心态获取 -60%，精力、饱腹消耗 +20%，移动速度 -30%。", "en": "A Brand lasts 6 days: morale gain -60%, stamina and satiety drain 20% faster, movement speed -30%." } },
+        { "type": "text", "text": { "zh": "本局不能再立约。", "en": "No new pact can be signed this run." } },
+        { "type": "row", "gap": "m", "children": [
+          { "type": "button", "id": "void_yes", "tone": "bad", "text": { "zh": "确认毁约", "en": "Break it off" }, "action": { "do": "script" } },
+          { "type": "button", "id": "void_no", "tone": "muted", "text": { "zh": "再想想", "en": "Not yet" }, "action": { "do": "script" } }
+        ] }
+      ] }
+    },
+    {
+      "key": "pact_widget",
+      "title": { "zh": "挑战契约", "en": "Challenge Pacts" },
+      "mode": "widget",
+      "size": "m",
+      "script": "pact.widget",
+      "root": { "type": "column", "gap": "s", "children": [
+        { "type": "text", "style": "title", "text": { "zh": "素食主义者 ★★", "en": "Vegetarian ★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 1 } },
+        { "type": "text", "style": "title", "text": { "zh": "嗜酒如命 ★★", "en": "Drink Every Day ★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 2 } },
+        { "type": "text", "style": "title", "text": { "zh": "戒酒 ★", "en": "No Alcohol ★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 3 } },
+        { "type": "text", "style": "title", "text": { "zh": "戒零食饮料 ★", "en": "No Snacks or Soft Drinks ★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 4 } },
+        { "type": "text", "style": "title", "text": { "zh": "肉食主义者 ★★★", "en": "Carnivore ★★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 5 } },
+        { "type": "text", "style": "title", "text": { "zh": "不做东西 ★★★", "en": "No Crafting ★★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 6 } },
+        { "type": "text", "style": "title", "text": { "zh": "不下厨 ★★★", "en": "No Cooking ★★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 7 } },
+        { "type": "text", "style": "title", "text": { "zh": "不种地 ★★", "en": "No Gardening ★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 8 } },
+        { "type": "text", "style": "title", "text": { "zh": "不筑工事 ★★★★", "en": "No Defenses ★★★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 9 } },
+        { "type": "text", "style": "title", "text": { "zh": "每天出门 ★★", "en": "Go Out Every Day ★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 10 } },
+        { "type": "text", "style": "title", "text": { "zh": "足不出户 ★★★★", "en": "Stay Home ★★★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 11 } },
+        { "type": "text", "style": "title", "text": { "zh": "日落而息 ★", "en": "Home Before Dark ★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 12 } },
+        { "type": "text", "style": "title", "text": { "zh": "不吃药 ★★★", "en": "No Medicine ★★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 13 } },
+        { "type": "text", "style": "title", "text": { "zh": "不熬夜 ★★", "en": "Sleep by Midnight ★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 14 } },
+        { "type": "text", "style": "title", "text": { "zh": "自给自足 ★★★", "en": "Self-Sufficient ★★★" }, "visibleIf": { "bind": "win", "name": "ck", "op": "eq", "value": 15 } },
+        { "type": "text", "text": { "zh": "守约第 {0} 天 · {1} 档", "en": "Kept {0} days · tier {1}" }, "args": [ { "bind": "win", "name": "keep" }, { "bind": "win", "name": "tier" } ], "visibleIf": { "bind": "win", "name": "today", "op": "eq", "value": 1 } },
+        { "type": "text", "tone": "bad", "text": { "zh": "今日已破戒 · 连续第 {0} 天", "en": "Breached today · day {0} in a row" }, "args": [ { "bind": "win", "name": "bbreak" } ], "visibleIf": { "bind": "win", "name": "today", "op": "eq", "value": 2 } },
+        { "type": "progress", "bind": "win", "name": "prog", "max": { "bind": "win", "name": "prog_max" }, "label": { "zh": "本档进度", "en": "Progress in this tier" }, "tone": "good" }
+      ] }
+    }
+  ]
+}

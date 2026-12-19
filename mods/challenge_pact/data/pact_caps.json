@@ -1,0 +1,803 @@
+{
+  "buffs": [
+    {
+      "key": "pact_cap_up_01",
+      "name": {
+        "zh": "契约上限 +1",
+        "en": "Pact Cap +1"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +1。",
+        "en": "The pact's reward: all four stat caps +1."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 1,
+        "morale": 1,
+        "stamina": 1,
+        "vitality": 1
+      }
+    },
+    {
+      "key": "pact_cap_up_02",
+      "name": {
+        "zh": "契约上限 +2",
+        "en": "Pact Cap +2"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +2。",
+        "en": "The pact's reward: all four stat caps +2."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 2,
+        "morale": 2,
+        "stamina": 2,
+        "vitality": 2
+      }
+    },
+    {
+      "key": "pact_cap_up_03",
+      "name": {
+        "zh": "契约上限 +4",
+        "en": "Pact Cap +4"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +4。",
+        "en": "The pact's reward: all four stat caps +4."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 4,
+        "morale": 4,
+        "stamina": 4,
+        "vitality": 4
+      }
+    },
+    {
+      "key": "pact_cap_up_04",
+      "name": {
+        "zh": "契约上限 +8",
+        "en": "Pact Cap +8"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +8。",
+        "en": "The pact's reward: all four stat caps +8."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 8,
+        "morale": 8,
+        "stamina": 8,
+        "vitality": 8
+      }
+    },
+    {
+      "key": "pact_cap_up_05",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_06",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_07",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_08",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_09",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_10",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_11",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_12",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_13",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_14",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_15",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_16",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_17",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_18",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_19",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_20",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_21",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_22",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_23",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_24",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_25",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_26",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_27",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_28",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_29",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_30",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_31",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_32",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_33",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_up_34",
+      "name": {
+        "zh": "契约上限 +15",
+        "en": "Pact Cap +15"
+      },
+      "desc": {
+        "zh": "守约的馈赠：四项属性上限各 +15。",
+        "en": "The pact's reward: all four stat caps +15."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "morale": 15,
+        "stamina": 15,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_cap_down_1",
+      "name": {
+        "zh": "契约上限 -1",
+        "en": "Pact Cap -1"
+      },
+      "desc": {
+        "zh": "破戒的代价：饱腹、心态、精力上限各 -1。",
+        "en": "The price of a breach: satiety, morale and stamina caps -1."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": -1,
+        "morale": -1,
+        "stamina": -1
+      }
+    },
+    {
+      "key": "pact_cap_down_2",
+      "name": {
+        "zh": "契约上限 -2",
+        "en": "Pact Cap -2"
+      },
+      "desc": {
+        "zh": "破戒的代价：饱腹、心态、精力上限各 -2。",
+        "en": "The price of a breach: satiety, morale and stamina caps -2."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": -2,
+        "morale": -2,
+        "stamina": -2
+      }
+    },
+    {
+      "key": "pact_cap_down_3",
+      "name": {
+        "zh": "契约上限 -4",
+        "en": "Pact Cap -4"
+      },
+      "desc": {
+        "zh": "破戒的代价：饱腹、心态、精力上限各 -4。",
+        "en": "The price of a breach: satiety, morale and stamina caps -4."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": -4,
+        "morale": -4,
+        "stamina": -4
+      }
+    },
+    {
+      "key": "pact_cap_down_4",
+      "name": {
+        "zh": "契约上限 -8",
+        "en": "Pact Cap -8"
+      },
+      "desc": {
+        "zh": "破戒的代价：饱腹、心态、精力上限各 -8。",
+        "en": "The price of a breach: satiety, morale and stamina caps -8."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": -8,
+        "morale": -8,
+        "stamina": -8
+      }
+    },
+    {
+      "key": "pact_cap_down_5",
+      "name": {
+        "zh": "契约上限 -16",
+        "en": "Pact Cap -16"
+      },
+      "desc": {
+        "zh": "破戒的代价：饱腹、心态、精力上限各 -16。",
+        "en": "The price of a breach: satiety, morale and stamina caps -16."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": -16,
+        "morale": -16,
+        "stamina": -16
+      }
+    },
+    {
+      "key": "pact_cap_down_6",
+      "name": {
+        "zh": "契约上限 -20",
+        "en": "Pact Cap -20"
+      },
+      "desc": {
+        "zh": "破戒的代价：饱腹、心态、精力上限各 -20。",
+        "en": "The price of a breach: satiety, morale and stamina caps -20."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": -20,
+        "morale": -20,
+        "stamina": -20
+      }
+    },
+    {
+      "key": "pact_cap_down_7",
+      "name": {
+        "zh": "契约上限 -20",
+        "en": "Pact Cap -20"
+      },
+      "desc": {
+        "zh": "破戒的代价：饱腹、心态、精力上限各 -20。",
+        "en": "The price of a breach: satiety, morale and stamina caps -20."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": -20,
+        "morale": -20,
+        "stamina": -20
+      }
+    },
+    {
+      "key": "pact_cap_down_8",
+      "name": {
+        "zh": "契约上限 -20",
+        "en": "Pact Cap -20"
+      },
+      "desc": {
+        "zh": "破戒的代价：饱腹、心态、精力上限各 -20。",
+        "en": "The price of a breach: satiety, morale and stamina caps -20."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": -20,
+        "morale": -20,
+        "stamina": -20
+      }
+    },
+    {
+      "key": "pact_cap_down_9",
+      "name": {
+        "zh": "契约上限 -20",
+        "en": "Pact Cap -20"
+      },
+      "desc": {
+        "zh": "破戒的代价：饱腹、心态、精力上限各 -20。",
+        "en": "The price of a breach: satiety, morale and stamina caps -20."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": -20,
+        "morale": -20,
+        "stamina": -20
+      }
+    },
+    {
+      "key": "pact_cap_down_10",
+      "name": {
+        "zh": "契约上限 -20",
+        "en": "Pact Cap -20"
+      },
+      "desc": {
+        "zh": "破戒的代价：饱腹、心态、精力上限各 -20。",
+        "en": "The price of a breach: satiety, morale and stamina caps -20."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": -20,
+        "morale": -20,
+        "stamina": -20
+      }
+    },
+    {
+      "key": "pact_cap_down_11",
+      "name": {
+        "zh": "契约上限 -20",
+        "en": "Pact Cap -20"
+      },
+      "desc": {
+        "zh": "破戒的代价：饱腹、心态、精力上限各 -20。",
+        "en": "The price of a breach: satiety, morale and stamina caps -20."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": -20,
+        "morale": -20,
+        "stamina": -20
+      }
+    }
+  ]
+}

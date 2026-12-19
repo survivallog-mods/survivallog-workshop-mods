@@ -1,0 +1,14 @@
+{
+  "format": 23,
+  "api": 7,
+  "id": "com.local.survivallog.challenge_pact",
+  "version": "1.0.0",
+  "name": { "zh": "挑战契约", "en": "Challenge Pacts" },
+  "author": "Night",
+  "description": {
+    "zh": "开局立一条契约，脚本每天盯着有没有破戒。守约给补剂、材料和属性上限；破戒扣心态、精力、饱腹并降低属性上限；可以毁约。含脚本：会改主角属性、加删本 Mod 的 Buff、往背包放本 Mod 的道具和官方材料、解锁本 Mod 的配方。玩家自制，与游戏官方无关。",
+    "en": "Sign a pact at the start and the script watches for breaches. Keeping it grants a tonic, materials and higher stat caps; breaking it drains morale, stamina and satiety and lowers stat caps. You can break the pact. Contains scripts: it changes the protagonist's stats, adds and removes this mod's buffs, places this mod's items and official materials in the bag, and unlocks this mod's recipes. Fan-made, not affiliated with the game's developers."
+  },
+  "tags": ["Difficulty"],
+  "workshopItem": "3858738237"
+}

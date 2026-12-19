@@ -1,0 +1,3338 @@
+{
+ "windows": [
+  {
+   "key": "pact_sign",
+   "title": {
+    "zh": "挑战契约",
+    "en": "Challenge Pacts"
+   },
+   "size": "xl",
+   "theme": {
+    "accent": "#e5a428",
+    "bg": "#151412",
+    "card": "#201e1b",
+    "text": "#efeae0",
+    "textSub": "#a69e91"
+   },
+   "palette": {
+    "seal": "#2b2419",
+    "gold": "#f0bd4f",
+    "rim": "#52442c",
+    "danger": "#2b1918",
+    "danger_rim": "#7a3330"
+   },
+   "script": "pact.windows",
+   "root": {
+    "type": "column",
+    "gap": "m",
+    "children": [
+     {
+      "type": "tabs",
+      "tabs": [
+       {
+        "title": {
+         "zh": "选契约",
+         "en": "Choose a Pact"
+        },
+        "children": [
+         {
+          "type": "row",
+          "gap": "m",
+          "align": "start",
+          "children": [
+           {
+            "type": "column",
+            "basis": "twoThirds",
+            "gap": "m",
+            "children": [
+             {
+              "type": "column",
+              "gap": "s",
+              "children": [
+               {
+                "type": "row",
+                "gap": "s",
+                "align": "center",
+                "children": [
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "忌口",
+                   "en": "Diet"
+                  },
+                  "size": "s",
+                  "weight": "bold",
+                  "tone": "gold"
+                 },
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "5 项",
+                   "en": "5 pacts"
+                  },
+                  "size": "xs",
+                  "tone": "muted"
+                 }
+                ]
+               },
+               {
+                "type": "grid",
+                "cols": 3,
+                "gap": "s",
+                "children": [
+                 {
+                  "type": "row",
+                  "gap": "s",
+                  "align": "center",
+                  "pad": "s",
+                  "bg": "card",
+                  "border": "line",
+                  "radius": "m",
+                  "children": [
+                   {
+                    "type": "icon",
+                    "item": 2156,
+                    "size": "s"
+                   },
+                   {
+                    "type": "button",
+                    "id": "pick_teetotal",
+                    "text": {
+                     "zh": "戒酒",
+                     "en": "No Alcohol"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "不喝酒。",
+                     "en": "no alcohol."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "ne",
+                     "value": 3
+                    }
+                   },
+                   {
+                    "type": "button",
+                    "id": "sel_teetotal",
+                    "tone": "accent",
+                    "text": {
+                     "zh": "戒酒",
+                     "en": "No Alcohol"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "不喝酒。",
+                     "en": "no alcohol."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "eq",
+                     "value": 3
+                    }
+                   },
+                   {
+                    "type": "badge",
+                    "tone": "good",
+                    "text": {
+                     "zh": "轻度",
+                     "en": "Light"
+                    }
+                   }
+                  ]
+                 },
+                 {
+                  "type": "row",
+                  "gap": "s",
+                  "align": "center",
+                  "pad": "s",
+                  "bg": "card",
+                  "border": "line",
+                  "radius": "m",
+                  "children": [
+                   {
+                    "type": "icon",
+                    "item": 2130,
+                    "size": "s"
+                   },
+                   {
+                    "type": "button",
+                    "id": "pick_nosnack",
+                    "text": {
+                     "zh": "戒零食饮料",
+                     "en": "No Snacks or Soft Drinks"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "不吃零食、不喝饮料。",
+                     "en": "no snacks, no soft drinks."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "ne",
+                     "value": 4
+                    }
+                   },
+                   {
+                    "type": "button",
+                    "id": "sel_nosnack",
+                    "tone": "accent",
+                    "text": {
+                     "zh": "戒零食饮料",
+                     "en": "No Snacks or Soft Drinks"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "不吃零食、不喝饮料。",
+                     "en": "no snacks, no soft drinks."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "eq",
+                     "value": 4
+                    }
+                   },
+                   {
+                    "type": "badge",
+                    "tone": "good",
+                    "text": {
+                     "zh": "轻度",
+                     "en": "Light"
+                    }
+                   }
+                  ]
+                 },
+                 {
+                  "type": "row",
+                  "gap": "s",
+                  "align": "center",
+                  "pad": "s",
+                  "bg": "card",
+                  "border": "line",
+                  "radius": "m",
+                  "children": [
+                   {
+                    "type": "icon",
+                    "item": 2522,
+                    "size": "s"
+                   },
+                   {
+                    "type": "button",
+                    "id": "pick_vegetarian",
+                    "text": {
+                     "zh": "素食主义者",
+                     "en": "Vegetarian"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "只吃素，不吃肉。",
+                     "en": "eat only plants, no meat."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "ne",
+                     "value": 1
+                    }
+                   },
+                   {
+                    "type": "button",
+                    "id": "sel_vegetarian",
+                    "tone": "accent",
+                    "text": {
+                     "zh": "素食主义者",
+                     "en": "Vegetarian"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "只吃素，不吃肉。",
+                     "en": "eat only plants, no meat."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "eq",
+                     "value": 1
+                    }
+                   },
+                   {
+                    "type": "badge",
+                    "tone": "muted",
+                    "text": {
+                     "zh": "中度",
+                     "en": "Moderate"
+                    }
+                   }
+                  ]
+                 },
+                 {
+                  "type": "row",
+                  "gap": "s",
+                  "align": "center",
+                  "pad": "s",
+                  "bg": "card",
+                  "border": "line",
+                  "radius": "m",
+                  "children": [
+                   {
+                    "type": "icon",
+                    "item": 2158,
+                    "size": "s"
+                   },
+                   {
+                    "type": "button",
+                    "id": "pick_boozer",
+                    "text": {
+                     "zh": "嗜酒如命",
+                     "en": "Drink Every Day"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "每天都得喝酒。",
+                     "en": "drink alcohol every day."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "ne",
+                     "value": 2
+                    }
+                   },
+                   {
+                    "type": "button",
+                    "id": "sel_boozer",
+                    "tone": "accent",
+                    "text": {
+                     "zh": "嗜酒如命",
+                     "en": "Drink Every Day"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "每天都得喝酒。",
+                     "en": "drink alcohol every day."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "eq",
+                     "value": 2
+                    }
+                   },
+                   {
+                    "type": "badge",
+                    "tone": "muted",
+                    "text": {
+                     "zh": "中度",
+                     "en": "Moderate"
+                    }
+                   }
+                  ]
+                 },
+                 {
+                  "type": "row",
+                  "gap": "s",
+                  "align": "center",
+                  "pad": "s",
+                  "bg": "card",
+                  "border": "line",
+                  "radius": "m",
+                  "children": [
+                   {
+                    "type": "icon",
+                    "item": 2305,
+                    "size": "s"
+                   },
+                   {
+                    "type": "button",
+                    "id": "pick_carnivore",
+                    "text": {
+                     "zh": "肉食主义者",
+                     "en": "Carnivore"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "只吃肉，不吃素。",
+                     "en": "eat only meat, no plants."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "ne",
+                     "value": 5
+                    }
+                   },
+                   {
+                    "type": "button",
+                    "id": "sel_carnivore",
+                    "tone": "accent",
+                    "text": {
+                     "zh": "肉食主义者",
+                     "en": "Carnivore"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "只吃肉，不吃素。",
+                     "en": "eat only meat, no plants."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "eq",
+                     "value": 5
+                    }
+                   },
+                   {
+                    "type": "badge",
+                    "tone": "warn",
+                    "text": {
+                     "zh": "重度",
+                     "en": "Severe"
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "column",
+              "gap": "s",
+              "children": [
+               {
+                "type": "row",
+                "gap": "s",
+                "align": "center",
+                "children": [
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "束手",
+                   "en": "Hands Off"
+                  },
+                  "size": "s",
+                  "weight": "bold",
+                  "tone": "gold"
+                 },
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "4 项",
+                   "en": "4 pacts"
+                  },
+                  "size": "xs",
+                  "tone": "muted"
+                 }
+                ]
+               },
+               {
+                "type": "grid",
+                "cols": 2,
+                "gap": "s",
+                "children": [
+                 {
+                  "type": "row",
+                  "gap": "s",
+                  "align": "center",
+                  "pad": "s",
+                  "bg": "card",
+                  "border": "line",
+                  "radius": "m",
+                  "children": [
+                   {
+                    "type": "icon",
+                    "item": 2536,
+                    "size": "s"
+                   },
+                   {
+                    "type": "button",
+                    "id": "pick_nogarden",
+                    "text": {
+                     "zh": "不种地",
+                     "en": "No Gardening"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "不播种、不收获。",
+                     "en": "no sowing, no harvesting."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "ne",
+                     "value": 8
+                    }
+                   },
+                   {
+                    "type": "button",
+                    "id": "sel_nogarden",
+                    "tone": "accent",
+                    "text": {
+                     "zh": "不种地",
+                     "en": "No Gardening"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "不播种、不收获。",
+                     "en": "no sowing, no harvesting."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "eq",
+                     "value": 8
+                    }
+                   },
+                   {
+                    "type": "badge",
+                    "tone": "muted",
+                    "text": {
+                     "zh": "中度",
+                     "en": "Moderate"
+                    }
+                   }
+                  ]
+                 },
+                 {
+                  "type": "row",
+                  "gap": "s",
+                  "align": "center",
+                  "pad": "s",
+                  "bg": "card",
+                  "border": "line",
+                  "radius": "m",
+                  "children": [
+                   {
+                    "type": "icon",
+                    "item": 20362,
+                    "size": "s"
+                   },
+                   {
+                    "type": "button",
+                    "id": "pick_nocraft",
+                    "text": {
+                     "zh": "不做东西",
+                     "en": "No Crafting"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "不制作任何东西。",
+                     "en": "craft nothing."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "ne",
+                     "value": 6
+                    }
+                   },
+                   {
+                    "type": "button",
+                    "id": "sel_nocraft",
+                    "tone": "accent",
+                    "text": {
+                     "zh": "不做东西",
+                     "en": "No Crafting"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "不制作任何东西。",
+                     "en": "craft nothing."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "eq",
+                     "value": 6
+                    }
+                   },
+                   {
+                    "type": "badge",
+                    "tone": "warn",
+                    "text": {
+                     "zh": "重度",
+                     "en": "Severe"
+                    }
+                   }
+                  ]
+                 },
+                 {
+                  "type": "row",
+                  "gap": "s",
+                  "align": "center",
+                  "pad": "s",
+                  "bg": "card",
+                  "border": "line",
+                  "radius": "m",
+                  "children": [
+                   {
+                    "type": "icon",
+                    "item": 2128,
+                    "size": "s"
+                   },
+                   {
+                    "type": "button",
+                    "id": "pick_nocook",
+                    "text": {
+                     "zh": "不下厨",
+                     "en": "No Cooking"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "不在灶台做菜。",
+                     "en": "no cooking at the stove."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "ne",
+                     "value": 7
+                    }
+                   },
+                   {
+                    "type": "button",
+                    "id": "sel_nocook",
+                    "tone": "accent",
+                    "text": {
+                     "zh": "不下厨",
+                     "en": "No Cooking"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "不在灶台做菜。",
+                     "en": "no cooking at the stove."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "eq",
+                     "value": 7
+                    }
+                   },
+                   {
+                    "type": "badge",
+                    "tone": "warn",
+                    "text": {
+                     "zh": "重度",
+                     "en": "Severe"
+                    }
+                   }
+                  ]
+                 },
+                 {
+                  "type": "row",
+                  "gap": "s",
+                  "align": "center",
+                  "pad": "s",
+                  "bg": "card",
+                  "border": "line",
+                  "radius": "m",
+                  "children": [
+                   {
+                    "type": "icon",
+                    "item": 20387,
+                    "size": "s"
+                   },
+                   {
+                    "type": "button",
+                    "id": "pick_nodefense",
+                    "text": {
+                     "zh": "不筑工事",
+                     "en": "No Defenses"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "不安装防御装置。",
+                     "en": "no defenses."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "ne",
+                     "value": 9
+                    }
+                   },
+                   {
+                    "type": "button",
+                    "id": "sel_nodefense",
+                    "tone": "accent",
+                    "text": {
+                     "zh": "不筑工事",
+                     "en": "No Defenses"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "不安装防御装置。",
+                     "en": "no defenses."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "eq",
+                     "value": 9
+                    }
+                   },
+                   {
+                    "type": "badge",
+                    "tone": "bad",
+                    "text": {
+                     "zh": "极重",
+                     "en": "Extreme"
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "column",
+              "gap": "s",
+              "children": [
+               {
+                "type": "row",
+                "gap": "s",
+                "align": "center",
+                "children": [
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "出行",
+                   "en": "Outings"
+                  },
+                  "size": "s",
+                  "weight": "bold",
+                  "tone": "gold"
+                 },
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "3 项",
+                   "en": "3 pacts"
+                  },
+                  "size": "xs",
+                  "tone": "muted"
+                 }
+                ]
+               },
+               {
+                "type": "grid",
+                "cols": 3,
+                "gap": "s",
+                "children": [
+                 {
+                  "type": "row",
+                  "gap": "s",
+                  "align": "center",
+                  "pad": "s",
+                  "bg": "card",
+                  "border": "line",
+                  "radius": "m",
+                  "children": [
+                   {
+                    "type": "icon",
+                    "item": 20384,
+                    "size": "s"
+                   },
+                   {
+                    "type": "button",
+                    "id": "pick_earlybird",
+                    "text": {
+                     "zh": "日落而息",
+                     "en": "Home Before Dark"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "天黑后不出门。",
+                     "en": "no going out after dark."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "ne",
+                     "value": 12
+                    }
+                   },
+                   {
+                    "type": "button",
+                    "id": "sel_earlybird",
+                    "tone": "accent",
+                    "text": {
+                     "zh": "日落而息",
+                     "en": "Home Before Dark"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "天黑后不出门。",
+                     "en": "no going out after dark."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "eq",
+                     "value": 12
+                    }
+                   },
+                   {
+                    "type": "badge",
+                    "tone": "good",
+                    "text": {
+                     "zh": "轻度",
+                     "en": "Light"
+                    }
+                   }
+                  ]
+                 },
+                 {
+                  "type": "row",
+                  "gap": "s",
+                  "align": "center",
+                  "pad": "s",
+                  "bg": "card",
+                  "border": "line",
+                  "radius": "m",
+                  "children": [
+                   {
+                    "type": "icon",
+                    "item": 2401,
+                    "size": "s"
+                   },
+                   {
+                    "type": "button",
+                    "id": "pick_goout",
+                    "text": {
+                     "zh": "每天出门",
+                     "en": "Go Out Every Day"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "每天去一个探索地点。",
+                     "en": "visit an exploration site every day."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "ne",
+                     "value": 10
+                    }
+                   },
+                   {
+                    "type": "button",
+                    "id": "sel_goout",
+                    "tone": "accent",
+                    "text": {
+                     "zh": "每天出门",
+                     "en": "Go Out Every Day"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "每天去一个探索地点。",
+                     "en": "visit an exploration site every day."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "eq",
+                     "value": 10
+                    }
+                   },
+                   {
+                    "type": "badge",
+                    "tone": "muted",
+                    "text": {
+                     "zh": "中度",
+                     "en": "Moderate"
+                    }
+                   }
+                  ]
+                 },
+                 {
+                  "type": "row",
+                  "gap": "s",
+                  "align": "center",
+                  "pad": "s",
+                  "bg": "card",
+                  "border": "line",
+                  "radius": "m",
+                  "children": [
+                   {
+                    "type": "icon",
+                    "item": 26141,
+                    "size": "s"
+                   },
+                   {
+                    "type": "button",
+                    "id": "pick_stayhome",
+                    "text": {
+                     "zh": "足不出户",
+                     "en": "Stay Home"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "不进探索地点。",
+                     "en": "never enter an exploration site."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "ne",
+                     "value": 11
+                    }
+                   },
+                   {
+                    "type": "button",
+                    "id": "sel_stayhome",
+                    "tone": "accent",
+                    "text": {
+                     "zh": "足不出户",
+                     "en": "Stay Home"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "不进探索地点。",
+                     "en": "never enter an exploration site."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "eq",
+                     "value": 11
+                    }
+                   },
+                   {
+                    "type": "badge",
+                    "tone": "bad",
+                    "text": {
+                     "zh": "极重",
+                     "en": "Extreme"
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "column",
+              "gap": "s",
+              "children": [
+               {
+                "type": "row",
+                "gap": "s",
+                "align": "center",
+                "children": [
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "清修",
+                   "en": "Discipline"
+                  },
+                  "size": "s",
+                  "weight": "bold",
+                  "tone": "gold"
+                 },
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "3 项",
+                   "en": "3 pacts"
+                  },
+                  "size": "xs",
+                  "tone": "muted"
+                 }
+                ]
+               },
+               {
+                "type": "grid",
+                "cols": 3,
+                "gap": "s",
+                "children": [
+                 {
+                  "type": "row",
+                  "gap": "s",
+                  "align": "center",
+                  "pad": "s",
+                  "bg": "card",
+                  "border": "line",
+                  "radius": "m",
+                  "children": [
+                   {
+                    "type": "icon",
+                    "item": 2118,
+                    "size": "s"
+                   },
+                   {
+                    "type": "button",
+                    "id": "pick_nomidnight",
+                    "text": {
+                     "zh": "不熬夜",
+                     "en": "Sleep by Midnight"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "每天 0 点必须在睡。",
+                     "en": "asleep at midnight every day."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "ne",
+                     "value": 14
+                    }
+                   },
+                   {
+                    "type": "button",
+                    "id": "sel_nomidnight",
+                    "tone": "accent",
+                    "text": {
+                     "zh": "不熬夜",
+                     "en": "Sleep by Midnight"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "每天 0 点必须在睡。",
+                     "en": "asleep at midnight every day."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "eq",
+                     "value": 14
+                    }
+                   },
+                   {
+                    "type": "badge",
+                    "tone": "muted",
+                    "text": {
+                     "zh": "中度",
+                     "en": "Moderate"
+                    }
+                   }
+                  ]
+                 },
+                 {
+                  "type": "row",
+                  "gap": "s",
+                  "align": "center",
+                  "pad": "s",
+                  "bg": "card",
+                  "border": "line",
+                  "radius": "m",
+                  "children": [
+                   {
+                    "type": "icon",
+                    "item": 2406,
+                    "size": "s"
+                   },
+                   {
+                    "type": "button",
+                    "id": "pick_nomed",
+                    "text": {
+                     "zh": "不吃药",
+                     "en": "No Medicine"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "不使用任何药品。",
+                     "en": "no medicine."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "ne",
+                     "value": 13
+                    }
+                   },
+                   {
+                    "type": "button",
+                    "id": "sel_nomed",
+                    "tone": "accent",
+                    "text": {
+                     "zh": "不吃药",
+                     "en": "No Medicine"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "不使用任何药品。",
+                     "en": "no medicine."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "eq",
+                     "value": 13
+                    }
+                   },
+                   {
+                    "type": "badge",
+                    "tone": "warn",
+                    "text": {
+                     "zh": "重度",
+                     "en": "Severe"
+                    }
+                   }
+                  ]
+                 },
+                 {
+                  "type": "row",
+                  "gap": "s",
+                  "align": "center",
+                  "pad": "s",
+                  "bg": "card",
+                  "border": "line",
+                  "radius": "m",
+                  "children": [
+                   {
+                    "type": "icon",
+                    "item": 2167,
+                    "size": "s"
+                   },
+                   {
+                    "type": "button",
+                    "id": "pick_selfsufficient",
+                    "text": {
+                     "zh": "自给自足",
+                     "en": "Self-Sufficient"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "不和任何人做交易。",
+                     "en": "trade with nobody."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "ne",
+                     "value": 15
+                    }
+                   },
+                   {
+                    "type": "button",
+                    "id": "sel_selfsufficient",
+                    "tone": "accent",
+                    "text": {
+                     "zh": "自给自足",
+                     "en": "Self-Sufficient"
+                    },
+                    "action": {
+                     "do": "script"
+                    },
+                    "basis": "grow",
+                    "tip": {
+                     "zh": "不和任何人做交易。",
+                     "en": "trade with nobody."
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "pick",
+                     "op": "eq",
+                     "value": 15
+                    }
+                   },
+                   {
+                    "type": "badge",
+                    "tone": "warn",
+                    "text": {
+                     "zh": "重度",
+                     "en": "Severe"
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "column",
+            "basis": "third",
+            "gap": "m",
+            "pad": "m",
+            "bg": "sunken",
+            "border": "rim",
+            "radius": "m",
+            "children": [
+             {
+              "type": "row",
+              "gap": "m",
+              "align": "center",
+              "children": [
+               {
+                "type": "icon",
+                "item": 2522,
+                "size": "m",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 1
+                }
+               },
+               {
+                "type": "icon",
+                "item": 2158,
+                "size": "m",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 2
+                }
+               },
+               {
+                "type": "icon",
+                "item": 2156,
+                "size": "m",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 3
+                }
+               },
+               {
+                "type": "icon",
+                "item": 2130,
+                "size": "m",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 4
+                }
+               },
+               {
+                "type": "icon",
+                "item": 2305,
+                "size": "m",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 5
+                }
+               },
+               {
+                "type": "icon",
+                "item": 20362,
+                "size": "m",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 6
+                }
+               },
+               {
+                "type": "icon",
+                "item": 2128,
+                "size": "m",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 7
+                }
+               },
+               {
+                "type": "icon",
+                "item": 2536,
+                "size": "m",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 8
+                }
+               },
+               {
+                "type": "icon",
+                "item": 20387,
+                "size": "m",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 9
+                }
+               },
+               {
+                "type": "icon",
+                "item": 2401,
+                "size": "m",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 10
+                }
+               },
+               {
+                "type": "icon",
+                "item": 26141,
+                "size": "m",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 11
+                }
+               },
+               {
+                "type": "icon",
+                "item": 20384,
+                "size": "m",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 12
+                }
+               },
+               {
+                "type": "icon",
+                "item": 2406,
+                "size": "m",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 13
+                }
+               },
+               {
+                "type": "icon",
+                "item": 2118,
+                "size": "m",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 14
+                }
+               },
+               {
+                "type": "icon",
+                "item": 2167,
+                "size": "m",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 15
+                }
+               },
+               {
+                "type": "column",
+                "gap": "s",
+                "basis": "grow",
+                "children": [
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "素食主义者",
+                   "en": "Vegetarian"
+                  },
+                  "size": "l",
+                  "weight": "bold",
+                  "tone": "gold",
+                  "visibleIf": {
+                   "bind": "win",
+                   "name": "pick",
+                   "op": "eq",
+                   "value": 1
+                  }
+                 },
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "嗜酒如命",
+                   "en": "Drink Every Day"
+                  },
+                  "size": "l",
+                  "weight": "bold",
+                  "tone": "gold",
+                  "visibleIf": {
+                   "bind": "win",
+                   "name": "pick",
+                   "op": "eq",
+                   "value": 2
+                  }
+                 },
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "戒酒",
+                   "en": "No Alcohol"
+                  },
+                  "size": "l",
+                  "weight": "bold",
+                  "tone": "gold",
+                  "visibleIf": {
+                   "bind": "win",
+                   "name": "pick",
+                   "op": "eq",
+                   "value": 3
+                  }
+                 },
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "戒零食饮料",
+                   "en": "No Snacks or Soft Drinks"
+                  },
+                  "size": "l",
+                  "weight": "bold",
+                  "tone": "gold",
+                  "visibleIf": {
+                   "bind": "win",
+                   "name": "pick",
+                   "op": "eq",
+                   "value": 4
+                  }
+                 },
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "肉食主义者",
+                   "en": "Carnivore"
+                  },
+                  "size": "l",
+                  "weight": "bold",
+                  "tone": "gold",
+                  "visibleIf": {
+                   "bind": "win",
+                   "name": "pick",
+                   "op": "eq",
+                   "value": 5
+                  }
+                 },
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "不做东西",
+                   "en": "No Crafting"
+                  },
+                  "size": "l",
+                  "weight": "bold",
+                  "tone": "gold",
+                  "visibleIf": {
+                   "bind": "win",
+                   "name": "pick",
+                   "op": "eq",
+                   "value": 6
+                  }
+                 },
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "不下厨",
+                   "en": "No Cooking"
+                  },
+                  "size": "l",
+                  "weight": "bold",
+                  "tone": "gold",
+                  "visibleIf": {
+                   "bind": "win",
+                   "name": "pick",
+                   "op": "eq",
+                   "value": 7
+                  }
+                 },
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "不种地",
+                   "en": "No Gardening"
+                  },
+                  "size": "l",
+                  "weight": "bold",
+                  "tone": "gold",
+                  "visibleIf": {
+                   "bind": "win",
+                   "name": "pick",
+                   "op": "eq",
+                   "value": 8
+                  }
+                 },
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "不筑工事",
+                   "en": "No Defenses"
+                  },
+                  "size": "l",
+                  "weight": "bold",
+                  "tone": "gold",
+                  "visibleIf": {
+                   "bind": "win",
+                   "name": "pick",
+                   "op": "eq",
+                   "value": 9
+                  }
+                 },
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "每天出门",
+                   "en": "Go Out Every Day"
+                  },
+                  "size": "l",
+                  "weight": "bold",
+                  "tone": "gold",
+                  "visibleIf": {
+                   "bind": "win",
+                   "name": "pick",
+                   "op": "eq",
+                   "value": 10
+                  }
+                 },
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "足不出户",
+                   "en": "Stay Home"
+                  },
+                  "size": "l",
+                  "weight": "bold",
+                  "tone": "gold",
+                  "visibleIf": {
+                   "bind": "win",
+                   "name": "pick",
+                   "op": "eq",
+                   "value": 11
+                  }
+                 },
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "日落而息",
+                   "en": "Home Before Dark"
+                  },
+                  "size": "l",
+                  "weight": "bold",
+                  "tone": "gold",
+                  "visibleIf": {
+                   "bind": "win",
+                   "name": "pick",
+                   "op": "eq",
+                   "value": 12
+                  }
+                 },
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "不吃药",
+                   "en": "No Medicine"
+                  },
+                  "size": "l",
+                  "weight": "bold",
+                  "tone": "gold",
+                  "visibleIf": {
+                   "bind": "win",
+                   "name": "pick",
+                   "op": "eq",
+                   "value": 13
+                  }
+                 },
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "不熬夜",
+                   "en": "Sleep by Midnight"
+                  },
+                  "size": "l",
+                  "weight": "bold",
+                  "tone": "gold",
+                  "visibleIf": {
+                   "bind": "win",
+                   "name": "pick",
+                   "op": "eq",
+                   "value": 14
+                  }
+                 },
+                 {
+                  "type": "text",
+                  "text": {
+                   "zh": "自给自足",
+                   "en": "Self-Sufficient"
+                  },
+                  "size": "l",
+                  "weight": "bold",
+                  "tone": "gold",
+                  "visibleIf": {
+                   "bind": "win",
+                   "name": "pick",
+                   "op": "eq",
+                   "value": 15
+                  }
+                 },
+                 {
+                  "type": "row",
+                  "gap": "s",
+                  "align": "center",
+                  "children": [
+                   {
+                    "type": "badge",
+                    "tone": "good",
+                    "text": {
+                     "zh": "轻度 · ×0.5",
+                     "en": "Light · ×0.5"
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "diff",
+                     "op": "eq",
+                     "value": 1
+                    }
+                   },
+                   {
+                    "type": "badge",
+                    "tone": "muted",
+                    "text": {
+                     "zh": "中度 · ×1",
+                     "en": "Moderate · ×1"
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "diff",
+                     "op": "eq",
+                     "value": 2
+                    }
+                   },
+                   {
+                    "type": "badge",
+                    "tone": "warn",
+                    "text": {
+                     "zh": "重度 · ×1.5",
+                     "en": "Severe · ×1.5"
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "diff",
+                     "op": "eq",
+                     "value": 3
+                    }
+                   },
+                   {
+                    "type": "badge",
+                    "tone": "bad",
+                    "text": {
+                     "zh": "极重 · ×2",
+                     "en": "Extreme · ×2"
+                    },
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "diff",
+                     "op": "eq",
+                     "value": 4
+                    }
+                   },
+                   {
+                    "type": "text",
+                    "text": {
+                     "zh": "★",
+                     "en": "★"
+                    },
+                    "size": "s",
+                    "tone": "accent",
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "diff",
+                     "op": "eq",
+                     "value": 1
+                    }
+                   },
+                   {
+                    "type": "text",
+                    "text": {
+                     "zh": "★★",
+                     "en": "★★"
+                    },
+                    "size": "s",
+                    "tone": "accent",
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "diff",
+                     "op": "eq",
+                     "value": 2
+                    }
+                   },
+                   {
+                    "type": "text",
+                    "text": {
+                     "zh": "★★★",
+                     "en": "★★★"
+                    },
+                    "size": "s",
+                    "tone": "accent",
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "diff",
+                     "op": "eq",
+                     "value": 3
+                    }
+                   },
+                   {
+                    "type": "text",
+                    "text": {
+                     "zh": "★★★★",
+                     "en": "★★★★"
+                    },
+                    "size": "s",
+                    "tone": "accent",
+                    "visibleIf": {
+                     "bind": "win",
+                     "name": "diff",
+                     "op": "eq",
+                     "value": 4
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "column",
+              "gap": "s",
+              "pad": "s",
+              "bg": "seal",
+              "border": "rim",
+              "radius": "s",
+              "children": [
+               {
+                "type": "text",
+                "text": {
+                 "zh": "只吃素，不吃肉。",
+                 "en": "Eat only plants, no meat."
+                },
+                "weight": "bold",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 1
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "每天都得喝酒。",
+                 "en": "Drink alcohol every day."
+                },
+                "weight": "bold",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 2
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "不喝酒。",
+                 "en": "No alcohol."
+                },
+                "weight": "bold",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 3
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "不吃零食、不喝饮料。",
+                 "en": "No snacks, no soft drinks."
+                },
+                "weight": "bold",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 4
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "只吃肉，不吃素。",
+                 "en": "Eat only meat, no plants."
+                },
+                "weight": "bold",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 5
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "不制作任何东西。",
+                 "en": "Craft nothing."
+                },
+                "weight": "bold",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 6
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "不在灶台做菜。",
+                 "en": "No cooking at the stove."
+                },
+                "weight": "bold",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 7
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "不播种、不收获。",
+                 "en": "No sowing, no harvesting."
+                },
+                "weight": "bold",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 8
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "不安装防御装置。",
+                 "en": "No defenses."
+                },
+                "weight": "bold",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 9
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "每天去一个探索地点。",
+                 "en": "Visit an exploration site every day."
+                },
+                "weight": "bold",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 10
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "不进探索地点。",
+                 "en": "Never enter an exploration site."
+                },
+                "weight": "bold",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 11
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "天黑后不出门。",
+                 "en": "No going out after dark."
+                },
+                "weight": "bold",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 12
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "不使用任何药品。",
+                 "en": "No medicine."
+                },
+                "weight": "bold",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 13
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "每天 0 点必须在睡。",
+                 "en": "Asleep at midnight every day."
+                },
+                "weight": "bold",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 14
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "不和任何人做交易。",
+                 "en": "Trade with nobody."
+                },
+                "weight": "bold",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 15
+                }
+               }
+              ]
+             },
+             {
+              "type": "divider"
+             },
+             {
+              "type": "column",
+              "gap": "s",
+              "children": [
+               {
+                "type": "badge",
+                "tone": "bad",
+                "text": {
+                 "zh": "算破戒",
+                 "en": "Breach"
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "吃下「肉类」或「鱼」类食物（生肉熟肉、鱼、午餐肉罐头），或者吃下用料里有肉或鱼的菜（比如午餐肉盖饭，它在游戏里归主食）；主角饿急了自己吃的也算。",
+                 "en": "eating any food sorted as Meat or Fish (raw or cooked meat, fish, canned luncheon meat), or a cooked dish made with meat or fish (for example the Luncheon Meat Rice Bowl, which the game sorts as a staple). The protagonist eating on their own when starving counts too."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 1
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "当天 0 点到次日 0 点没喝下任何「酒」类食物（日末判定）。",
+                 "en": "no alcohol drunk between midnight and the next midnight (judged at the end of the day)."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 2
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "喝任何「酒」类食物，含自酿酒。",
+                 "en": "drinking anything sorted as Alcohol, home-brew included."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 3
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "吃「零食」或「软饮料」类：巧克力、薯片、豆干，可乐、速溶咖啡、拿铁、能量饮料、茶、热水。",
+                 "en": "eating anything sorted as Snacks or Soft Drinks: chocolate, chips, dried tofu, cola, instant coffee, latte, energy drinks, tea, hot water."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 4
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "吃下任何不是「肉类」「鱼」类的食物，也就是主食、蛋奶、蔬菜、水果、零食、调味品、软饮料、酒、菌菇九类，主角饿急了自己吃的也算。",
+                 "en": "eating any food that isn't sorted as Meat or Fish: staples, eggs and dairy, vegetables, fruit, snacks, seasonings, soft drinks, alcohol, mushrooms. The protagonist eating on their own when starving counts too."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 5
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "任何制作配方做出一件东西，粉碎、压制也算。",
+                 "en": "finishing any crafting recipe, shredding and pressing included."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 6
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "灶台出锅任意一锅，黑暗料理也算。",
+                 "en": "finishing any pot on a stove, failed dishes included."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 7
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "任何播种、收获，机器人替你做的也算。",
+                 "en": "any sowing or harvesting, robots doing it for you included."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 8
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "装好任意一件：尖刺障碍、电网、电锯、沙包、掩体、防护网、自动短弩、自动钉枪、自动枪、燃油沟、爆炸陷阱、铁丝网、引诱装置、探照灯、弹药库，及各自的升级款；把已有的原地升级成升级款也算。",
+                 "en": "installing any of them: spikes, electric fences, saws, sandbags, bunkers, barrier nets, auto crossbows, nail guns, auto guns, fuel trenches, explosive traps, razor wire, lures, searchlights, ammo crates, and their upgraded versions. Upgrading one in place counts too."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 9
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "当天 0 点到次日 0 点没进过任何探索地点（日末判定）。",
+                 "en": "entering no exploration site between midnight and the next midnight (judged at the end of the day)."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 10
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "进入任意一个探索地点。",
+                 "en": "entering any exploration site."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 11
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "19 点以后进入探索地点。",
+                 "en": "entering an exploration site after 7 pm."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 12
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "自己用任意药品类物品（绷带、医疗包、退烧药；泡茶、功能饮料在游戏里算药品）。",
+                 "en": "using any medicine yourself (bandages, med kits, fever meds; the game counts tea and energy drinks as medicine)."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 13
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "0 点整点时主角醒着。",
+                 "en": "the protagonist awake at the stroke of midnight."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 14
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "任何一笔交易（陌生人交易、当铺典当、家具店购买）；接下并送齐订单、委托；送出邻居吊篮。",
+                 "en": "any trade (stranger deals, pawning, furniture store); completing an order or commission; sending a neighbor basket."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 15
+                }
+               }
+              ]
+             },
+             {
+              "type": "column",
+              "gap": "s",
+              "visibleIf": {
+               "bind": "win",
+               "name": "defer",
+               "op": "eq",
+               "value": 0
+              },
+              "children": [
+               {
+                "type": "badge",
+                "tone": "good",
+                "text": {
+                 "zh": "不算数",
+                 "en": "Exempt"
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "肉和鱼下锅当食材、喂宠物、下饵、拿去交易；同住的人吃；蛋奶算素。",
+                 "en": "using meat or fish as a cooking ingredient, feeding pets, using it as bait, trading it away; other residents eating it. Eggs and dairy count as plants."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 1
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "酒当燃料、交易、送礼、下饵不算喝。",
+                 "en": "alcohol used as fuel, traded, given away or used as bait."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 2
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "酒当燃料、交易、送礼、下饵；同住的人喝。",
+                 "en": "alcohol used as fuel, traded, given away or used as bait; other residents drinking."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 3
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "主食、蔬果、自己做的菜、调味品；喂宠物、下饵。",
+                 "en": "staples, vegetables, fruit, home-cooked dishes, seasonings; feeding pets, using as bait."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 4
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "别的东西下锅当食材、喂宠物、下饵；药品。",
+                 "en": "using other foods as cooking ingredients, feeding pets, using as bait; medicine."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 5
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "做菜、酿酒。",
+                 "en": "cooking, brewing."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 6
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "电火锅涮着吃、榨汁、咖啡。",
+                 "en": "eating at the electric hot pot, juicing, coffee."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 7
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "清理枯萎作物、搜刮时捡到的。",
+                 "en": "clearing withered crops, picking up produce while looting."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 8
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "换门换窗、修门修窗、加固、装门护甲。",
+                 "en": "replacing, repairing or reinforcing doors and windows, fitting door armor."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 9
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "无。",
+                 "en": "nothing."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 11
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "无。",
+                 "en": "nothing."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 12
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "给宠物上药；契约自己的道具。",
+                 "en": "treating pets; the pact's own items."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 13
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "捡拾、搜刮；灾前购物（灾前不计）。",
+                 "en": "picking things up, looting; shopping before the disaster (the pact starts after it)."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 15
+                }
+               }
+              ]
+             },
+             {
+              "type": "column",
+              "gap": "s",
+              "visibleIf": {
+               "bind": "win",
+               "name": "defer",
+               "op": "eq",
+               "value": 1
+              },
+              "children": [
+               {
+                "type": "badge",
+                "tone": "accent",
+                "text": {
+                 "zh": "可顺延",
+                 "en": "Deferred"
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "整天都在打尸潮的日子不计（每个整点都在交战）。",
+                 "en": "days spent entirely fighting a horde don't count (fighting at every hour)."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 10
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "0 点正在打尸潮时不计。",
+                 "en": "not counted while a horde is being fought at midnight."
+                },
+                "size": "s",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 14
+                }
+               }
+              ]
+             },
+             {
+              "type": "column",
+              "gap": "s",
+              "pad": "s",
+              "bg": "card",
+              "border": "line",
+              "radius": "s",
+              "children": [
+               {
+                "type": "badge",
+                "tone": "muted",
+                "text": {
+                 "zh": "小提示",
+                 "en": "Tip"
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "按游戏里的食物分类判，外加一份含肉含鱼的菜的清单；肉和鱼是饱腹大户，先把主食、蔬果备足；拿不准就查契约页的忌口速查表。",
+                 "en": "judged by the game's food categories plus a list of cooked dishes that use meat or fish. Meat and fish are the big satiety items, so stock up on staples, vegetables and fruit. When unsure, check the diet tab on the pact page."
+                },
+                "size": "s",
+                "tone": "muted",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 1
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "酒不便宜，喝了还会醉、掉精力；今天该喝的查忌口速查表。",
+                 "en": "alcohol isn't cheap, and drinking makes you drunk and drains stamina. The diet tab shows today's drink."
+                },
+                "size": "s",
+                "tone": "muted",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 2
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "酒是心态大户。",
+                 "en": "alcohol is the big morale item."
+                },
+                "size": "s",
+                "tone": "muted",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 3
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "按游戏里的食物分类判：苏打饼干算主食可以吃，茶和热水算软饮料不能喝。",
+                 "en": "judged by the game's food categories. Crackers are a staple and are fine; tea and hot water are soft drinks and off limits."
+                },
+                "size": "s",
+                "tone": "muted",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 4
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "只能靠肉和鱼过活，罐头耐放，备灾时多囤；拿不准就查忌口速查表。",
+                 "en": "you live on meat and fish alone. Cans keep, so stock up before the disaster. When unsure, check the diet tab."
+                },
+                "size": "s",
+                "tone": "muted",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 5
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "所有工具和材料只能搜、只能换，备灾时把成品买足。",
+                 "en": "every tool and material has to be found or traded, so buy finished goods before the disaster."
+                },
+                "size": "s",
+                "tone": "muted",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 6
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "只能吃现成的，搜刮和交易压力很大。",
+                 "en": "you can only eat ready-made food, so looting and trading get hard."
+                },
+                "size": "s",
+                "tone": "muted",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 7
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "没有稳定的蔬果来源。",
+                 "en": "no steady source of vegetables and fruit."
+                },
+                "size": "s",
+                "tone": "muted",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 8
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "尸潮只能靠自己和门窗硬扛，慎重。",
+                 "en": "you face hordes with nothing but yourself and your doors and windows. Think twice."
+                },
+                "size": "s",
+                "tone": "muted",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 9
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "刮风下雨、尸潮前后也得出去，留好暴露值。",
+                 "en": "rain or shine, before or after a horde, you still go out. Watch your exposure."
+                },
+                "size": "s",
+                "tone": "muted",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 10
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "一点东西都搜不了，所有物资只能靠交易、种植、制作。",
+                 "en": "no looting at all. Everything comes from trading, gardening or crafting."
+                },
+                "size": "s",
+                "tone": "muted",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 11
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "下午出门要留够时间。",
+                 "en": "leave yourself enough time when going out in the afternoon."
+                },
+                "size": "s",
+                "tone": "muted",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 12
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "受伤生病只能硬扛；拿不准就查忌口速查表。",
+                 "en": "you ride out injuries and illness. When unsure, check the diet tab."
+                },
+                "size": "s",
+                "tone": "muted",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 13
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "尸潮、剧情都会拖到半夜，要提前躺下。",
+                 "en": "hordes and story events keep you up late. Turn in early."
+                },
+                "size": "s",
+                "tone": "muted",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 14
+                }
+               },
+               {
+                "type": "text",
+                "text": {
+                 "zh": "少了几条重要的补给线。",
+                 "en": "you lose several important supply lines."
+                },
+                "size": "s",
+                "tone": "muted",
+                "visibleIf": {
+                 "bind": "win",
+                 "name": "pick",
+                 "op": "eq",
+                 "value": 15
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "title": {
+         "zh": "奖惩说明",
+         "en": "Rewards & Penalties"
+        },
+        "children": [
+         {
+          "type": "row",
+          "gap": "s",
+          "align": "center",
+          "pad": "s",
+          "bg": "seal",
+          "border": "rim",
+          "radius": "m",
+          "children": [
+           {
+            "type": "badge",
+            "tone": "accent",
+            "text": {
+             "zh": "通用规则",
+             "en": "Shared Rules"
+            }
+           },
+           {
+            "type": "text",
+            "text": {
+             "zh": "十五条契约共用这一套奖惩；难度只把数字按倍率放大或缩小。",
+             "en": "All fifteen pacts share these rewards and penalties; difficulty only scales the numbers."
+            },
+            "size": "s",
+            "basis": "grow"
+           }
+          ]
+         },
+         {
+          "type": "grid",
+          "cols": 2,
+          "gap": "m",
+          "children": [
+           {
+            "type": "column",
+            "gap": "s",
+            "pad": "m",
+            "bg": "card",
+            "border": "line",
+            "radius": "m",
+            "children": [
+             {
+              "type": "row",
+              "gap": "s",
+              "align": "center",
+              "children": [
+               {
+                "type": "text",
+                "text": {
+                 "zh": "档位",
+                 "en": "Tiers"
+                },
+                "size": "l",
+                "weight": "bold",
+                "tone": "accent"
+               },
+               {
+                "type": "spacer"
+               },
+               {
+                "type": "badge",
+                "tone": "accent",
+                "text": {
+                 "zh": "1–5 档",
+                 "en": "Tiers 1–5"
+                }
+               }
+              ]
+             },
+             {
+              "type": "text",
+              "text": {
+               "zh": "守约连续 1–2 天一档，3–5 天二档，6–10 天三档，11–20 天四档，21 天起五档。破戒连续第 1、2、3、4、5 天起各一档。",
+               "en": "keeping the pact 1–2 days is tier 1, 3–5 tier 2, 6–10 tier 3, 11–20 tier 4, 21 and up tier 5. Breaching 1, 2, 3, 4, 5 days in a row is tier 1 to 5."
+              },
+              "size": "s"
+             }
+            ]
+           },
+           {
+            "type": "column",
+            "gap": "s",
+            "pad": "m",
+            "bg": "card",
+            "border": "line",
+            "radius": "m",
+            "children": [
+             {
+              "type": "row",
+              "gap": "s",
+              "align": "center",
+              "children": [
+               {
+                "type": "text",
+                "text": {
+                 "zh": "守约",
+                 "en": "Keeping it"
+                },
+                "size": "l",
+                "weight": "bold",
+                "tone": "good"
+               },
+               {
+                "type": "spacer"
+               },
+               {
+                "type": "badge",
+                "tone": "good",
+                "text": {
+                 "zh": "每日增益",
+                 "en": "Daily Buff"
+                }
+               }
+              ]
+             },
+             {
+              "type": "text",
+              "text": {
+               "zh": "每天一瓶契约补剂、一些材料，身上常驻契约庇佑；三档起每天全属性上限 +1，四档 +2，五档 +3，不封顶。首次进二、四、五档各解锁一条配方。",
+               "en": "a Pact Tonic and some materials each day, plus a standing Pact Ward. From tier 3 all four stat caps grow by 1 a day, 2 in tier 4 and 3 in tier 5, with no ceiling. Reaching tier 2, 4 and 5 for the first time unlocks a recipe each."
+              },
+              "size": "s"
+             }
+            ]
+           },
+           {
+            "type": "column",
+            "gap": "s",
+            "pad": "m",
+            "bg": "card",
+            "border": "line",
+            "radius": "m",
+            "children": [
+             {
+              "type": "row",
+              "gap": "s",
+              "align": "center",
+              "children": [
+               {
+                "type": "text",
+                "text": {
+                 "zh": "破戒",
+                 "en": "Breaching"
+                },
+                "size": "l",
+                "weight": "bold",
+                "tone": "bad"
+               },
+               {
+                "type": "spacer"
+               },
+               {
+                "type": "badge",
+                "tone": "bad",
+                "text": {
+                 "zh": "连犯加重",
+                 "en": "Escalating"
+                }
+               }
+              ]
+             },
+             {
+              "type": "text",
+              "text": {
+               "zh": "扣心态、精力、饱腹（最多扣到 30，不扣生命），契约庇佑消失，契约反噬持续到次日结算，属性上限往下扣（最低到 50）。同一天再犯每次再扣一点心态。",
+               "en": "morale, stamina and satiety drop (never below 30, life untouched), the Pact Ward ends, a Pact Backlash lasts until the next settlement, and stat caps shrink (never below 50). Breaching again the same day costs a little more morale each time."
+              },
+              "size": "s"
+             }
+            ]
+           },
+           {
+            "type": "column",
+            "gap": "s",
+            "pad": "m",
+            "bg": "card",
+            "border": "line",
+            "radius": "m",
+            "children": [
+             {
+              "type": "row",
+              "gap": "s",
+              "align": "center",
+              "children": [
+               {
+                "type": "text",
+                "text": {
+                 "zh": "难度",
+                 "en": "Difficulty"
+                },
+                "size": "l",
+                "weight": "bold",
+                "tone": "accent"
+               },
+               {
+                "type": "spacer"
+               },
+               {
+                "type": "badge",
+                "tone": "accent",
+                "text": {
+                 "zh": "×0.5 – ×2",
+                 "en": "×0.5 – ×2"
+                }
+               }
+              ]
+             },
+             {
+              "type": "text",
+              "text": {
+               "zh": "轻度 ×0.5，中度 ×1，重度 ×1.5，极重 ×2。补剂、材料、扣属性、上限扣减和毁约都按难度放大，四舍五入。",
+               "en": "Light ×0.5, Moderate ×1, Severe ×1.5, Extreme ×2. Tonics, materials, attribute loss, cap loss and breaking the pact off all scale with difficulty, rounded."
+              },
+              "size": "s"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "column",
+          "gap": "s",
+          "pad": "m",
+          "bg": "danger",
+          "border": "danger_rim",
+          "radius": "m",
+          "children": [
+           {
+            "type": "row",
+            "gap": "s",
+            "align": "center",
+            "children": [
+             {
+              "type": "text",
+              "text": {
+               "zh": "毁约",
+               "en": "Breaking it off"
+              },
+              "size": "l",
+              "weight": "bold",
+              "tone": "bad"
+             },
+             {
+              "type": "spacer"
+             },
+             {
+              "type": "badge",
+              "tone": "bad",
+              "text": {
+               "zh": "不可逆 · 灾变前免费",
+               "en": "Irreversible · Free Pre-Disaster"
+              }
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": {
+             "zh": "灾变之后可以在契约页毁约：属性上限往下掉，毁约烙印持续 6 天，本局不能再立约。灾变之前放弃或换约不受罚。",
+             "en": "after the disaster you can break the pact on the pact page. Stat caps drop, a Brand lasts 6 days and no new pact can be signed this run. Dropping or switching before the disaster is free."
+            },
+            "size": "s"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "row",
+      "gap": "m",
+      "align": "center",
+      "pad": "s",
+      "bg": "sunken",
+      "border": "line",
+      "radius": "m",
+      "children": [
+       {
+        "type": "badge",
+        "tone": "accent",
+        "text": {
+         "zh": "当前已选",
+         "en": "Selected"
+        }
+       },
+       {
+        "type": "text",
+        "text": {
+         "zh": "素食主义者",
+         "en": "Vegetarian"
+        },
+        "weight": "bold",
+        "visibleIf": {
+         "bind": "win",
+         "name": "pick",
+         "op": "eq",
+         "value": 1
+        }
+       },
+       {
+        "type": "text",
+        "text": {
+         "zh": "嗜酒如命",
+         "en": "Drink Every Day"
+        },
+        "weight": "bold",
+        "visibleIf": {
+         "bind": "win",
+         "name": "pick",
+         "op": "eq",
+         "value": 2
+        }
+       },
+       {
+        "type": "text",
+        "text": {
+         "zh": "戒酒",
+         "en": "No Alcohol"
+        },
+        "weight": "bold",
+        "visibleIf": {
+         "bind": "win",
+         "name": "pick",
+         "op": "eq",
+         "value": 3
+        }
+       },
+       {
+        "type": "text",
+        "text": {
+         "zh": "戒零食饮料",
+         "en": "No Snacks or Soft Drinks"
+        },
+        "weight": "bold",
+        "visibleIf": {
+         "bind": "win",
+         "name": "pick",
+         "op": "eq",
+         "value": 4
+        }
+       },
+       {
+        "type": "text",
+        "text": {
+         "zh": "肉食主义者",
+         "en": "Carnivore"
+        },
+        "weight": "bold",
+        "visibleIf": {
+         "bind": "win",
+         "name": "pick",
+         "op": "eq",
+         "value": 5
+        }
+       },
+       {
+        "type": "text",
+        "text": {
+         "zh": "不做东西",
+         "en": "No Crafting"
+        },
+        "weight": "bold",
+        "visibleIf": {
+         "bind": "win",
+         "name": "pick",
+         "op": "eq",
+         "value": 6
+        }
+       },
+       {
+        "type": "text",
+        "text": {
+         "zh": "不下厨",
+         "en": "No Cooking"
+        },
+        "weight": "bold",
+        "visibleIf": {
+         "bind": "win",
+         "name": "pick",
+         "op": "eq",
+         "value": 7
+        }
+       },
+       {
+        "type": "text",
+        "text": {
+         "zh": "不种地",
+         "en": "No Gardening"
+        },
+        "weight": "bold",
+        "visibleIf": {
+         "bind": "win",
+         "name": "pick",
+         "op": "eq",
+         "value": 8
+        }
+       },
+       {
+        "type": "text",
+        "text": {
+         "zh": "不筑工事",
+         "en": "No Defenses"
+        },
+        "weight": "bold",
+        "visibleIf": {
+         "bind": "win",
+         "name": "pick",
+         "op": "eq",
+         "value": 9
+        }
+       },
+       {
+        "type": "text",
+        "text": {
+         "zh": "每天出门",
+         "en": "Go Out Every Day"
+        },
+        "weight": "bold",
+        "visibleIf": {
+         "bind": "win",
+         "name": "pick",
+         "op": "eq",
+         "value": 10
+        }
+       },
+       {
+        "type": "text",
+        "text": {
+         "zh": "足不出户",
+         "en": "Stay Home"
+        },
+        "weight": "bold",
+        "visibleIf": {
+         "bind": "win",
+         "name": "pick",
+         "op": "eq",
+         "value": 11
+        }
+       },
+       {
+        "type": "text",
+        "text": {
+         "zh": "日落而息",
+         "en": "Home Before Dark"
+        },
+        "weight": "bold",
+        "visibleIf": {
+         "bind": "win",
+         "name": "pick",
+         "op": "eq",
+         "value": 12
+        }
+       },
+       {
+        "type": "text",
+        "text": {
+         "zh": "不吃药",
+         "en": "No Medicine"
+        },
+        "weight": "bold",
+        "visibleIf": {
+         "bind": "win",
+         "name": "pick",
+         "op": "eq",
+         "value": 13
+        }
+       },
+       {
+        "type": "text",
+        "text": {
+         "zh": "不熬夜",
+         "en": "Sleep by Midnight"
+        },
+        "weight": "bold",
+        "visibleIf": {
+         "bind": "win",
+         "name": "pick",
+         "op": "eq",
+         "value": 14
+        }
+       },
+       {
+        "type": "text",
+        "text": {
+         "zh": "自给自足",
+         "en": "Self-Sufficient"
+        },
+        "weight": "bold",
+        "visibleIf": {
+         "bind": "win",
+         "name": "pick",
+         "op": "eq",
+         "value": 15
+        }
+       },
+       {
+        "type": "badge",
+        "tone": "good",
+        "text": {
+         "zh": "轻度 ×0.5",
+         "en": "Light ×0.5"
+        },
+        "visibleIf": {
+         "bind": "win",
+         "name": "diff",
+         "op": "eq",
+         "value": 1
+        }
+       },
+       {
+        "type": "badge",
+        "tone": "muted",
+        "text": {
+         "zh": "中度 ×1",
+         "en": "Moderate ×1"
+        },
+        "visibleIf": {
+         "bind": "win",
+         "name": "diff",
+         "op": "eq",
+         "value": 2
+        }
+       },
+       {
+        "type": "badge",
+        "tone": "warn",
+        "text": {
+         "zh": "重度 ×1.5",
+         "en": "Severe ×1.5"
+        },
+        "visibleIf": {
+         "bind": "win",
+         "name": "diff",
+         "op": "eq",
+         "value": 3
+        }
+       },
+       {
+        "type": "badge",
+        "tone": "bad",
+        "text": {
+         "zh": "极重 ×2",
+         "en": "Extreme ×2"
+        },
+        "visibleIf": {
+         "bind": "win",
+         "name": "diff",
+         "op": "eq",
+         "value": 4
+        }
+       },
+       {
+        "type": "spacer"
+       },
+       {
+        "type": "text",
+        "text": {
+         "zh": "灾变前可随时换约或放弃",
+         "en": "Free to switch or drop before disaster"
+        },
+        "size": "xs",
+        "tone": "muted"
+       },
+       {
+        "type": "button",
+        "id": "later",
+        "tone": "muted",
+        "text": {
+         "zh": "暂不立约",
+         "en": "Not now"
+        },
+        "action": {
+         "do": "script"
+        }
+       },
+       {
+        "type": "button",
+        "id": "sign",
+        "tone": "good",
+        "text": {
+         "zh": "立约",
+         "en": "Sign"
+        },
+        "action": {
+         "do": "script"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

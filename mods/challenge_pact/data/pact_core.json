@@ -1,0 +1,169 @@
+{
+  "items": [
+    {
+      "key": "pact_ration",
+      "kind": "food",
+      "subCategory": 1,
+      "name": { "zh": "守约干粮", "en": "Pact Ration" },
+      "desc": {
+        "zh": "守约者才会做的干粮。饱腹 +30、心态 +5，耐放。",
+        "en": "A ration only a pact-keeper knows how to make. Satiety +30, morale +5. Keeps well."
+      },
+      "appearanceOf": 2101,
+      "food": { "satiety": 30, "morale": 5 },
+      "shelfLifeDays": 60
+    },
+    {
+      "key": "pact_tea",
+      "kind": "medicine",
+      "name": { "zh": "清心茶", "en": "Clear-Mind Tea" },
+      "desc": {
+        "zh": "守约者的手艺。喝下后 12 小时内心态消耗 -30%。",
+        "en": "A pact-keeper's brew. Morale drains 30% slower for 12 hours."
+      },
+      "appearanceOf": 2003,
+      "useTimes": 1,
+      "addBuffs": ["buff:pact_tea_buff"]
+    },
+    {
+      "key": "pact_medal",
+      "kind": "medicine",
+      "name": { "zh": "契约勋章", "en": "Pact Medal" },
+      "desc": {
+        "zh": "守约者的信物。使用后 3 天内心态、精力消耗 -20%。",
+        "en": "A pact-keeper's token. Morale and stamina drain 20% slower for 3 days."
+      },
+      "appearanceOf": 2411,
+      "useTimes": 1,
+      "addBuffs": ["buff:pact_medal_buff"]
+    }
+  ],
+  "buffs": [
+    {
+      "key": "pact_ward_1",
+      "name": { "zh": "契约庇佑（一档）", "en": "Pact Ward (Tier 1)" },
+      "desc": { "zh": "守约的馈赠：心态消耗 -10%。", "en": "The pact's reward: morale drains 10% slower." },
+      "durationSec": 259200,
+      "rates": { "consume": { "morale": -0.1 } }
+    },
+    {
+      "key": "pact_ward_2",
+      "name": { "zh": "契约庇佑（二档）", "en": "Pact Ward (Tier 2)" },
+      "desc": { "zh": "守约的馈赠：心态、精力消耗 -10%。", "en": "The pact's reward: morale and stamina drain 10% slower." },
+      "durationSec": 259200,
+      "rates": { "consume": { "morale": -0.1, "stamina": -0.1 } }
+    },
+    {
+      "key": "pact_ward_3",
+      "name": { "zh": "契约庇佑（三档）", "en": "Pact Ward (Tier 3)" },
+      "desc": { "zh": "守约的馈赠：心态、精力消耗 -15%，移动速度 +10%。", "en": "The pact's reward: morale and stamina drain 15% slower, movement speed +10%." },
+      "durationSec": 259200,
+      "rates": { "consume": { "morale": -0.15, "stamina": -0.15 }, "moveSpeed": 0.1 }
+    },
+    {
+      "key": "pact_ward_4",
+      "name": { "zh": "契约庇佑（四档）", "en": "Pact Ward (Tier 4)" },
+      "desc": { "zh": "守约的馈赠：心态、精力消耗 -20%，移动速度 +15%。", "en": "The pact's reward: morale and stamina drain 20% slower, movement speed +15%." },
+      "durationSec": 259200,
+      "rates": { "consume": { "morale": -0.2, "stamina": -0.2 }, "moveSpeed": 0.15 }
+    },
+    {
+      "key": "pact_ward_5",
+      "name": { "zh": "契约庇佑（五档）", "en": "Pact Ward (Tier 5)" },
+      "desc": { "zh": "守约的馈赠：心态、精力消耗 -25%，饱腹消耗 -10%，移动速度 +20%。", "en": "The pact's reward: morale and stamina drain 25% slower, satiety drains 10% slower, movement speed +20%." },
+      "durationSec": 259200,
+      "rates": { "consume": { "morale": -0.25, "stamina": -0.25, "satiety": -0.1 }, "moveSpeed": 0.2 }
+    },
+    {
+      "key": "pact_backlash_1",
+      "name": { "zh": "契约反噬（一档）", "en": "Pact Backlash (Tier 1)" },
+      "desc": { "zh": "破戒的代价：心态获取 -30%。", "en": "The price of a breach: morale gain -30%." },
+      "durationSec": 86400,
+      "rates": { "gain": { "morale": -0.3 } }
+    },
+    {
+      "key": "pact_backlash_2",
+      "name": { "zh": "契约反噬（二档）", "en": "Pact Backlash (Tier 2)" },
+      "desc": { "zh": "破戒的代价：心态获取 -35%，精力消耗 +15%。", "en": "The price of a breach: morale gain -35%, stamina drains 15% faster." },
+      "durationSec": 86400,
+      "rates": { "gain": { "morale": -0.35 }, "consume": { "stamina": 0.15 } }
+    },
+    {
+      "key": "pact_backlash_3",
+      "name": { "zh": "契约反噬（三档）", "en": "Pact Backlash (Tier 3)" },
+      "desc": { "zh": "破戒的代价：心态获取 -40%，精力消耗 +15%，移动速度 -10%。", "en": "The price of a breach: morale gain -40%, stamina drains 15% faster, movement speed -10%." },
+      "durationSec": 86400,
+      "rates": { "gain": { "morale": -0.4 }, "consume": { "stamina": 0.15 }, "moveSpeed": -0.1 }
+    },
+    {
+      "key": "pact_backlash_4",
+      "name": { "zh": "契约反噬（四档）", "en": "Pact Backlash (Tier 4)" },
+      "desc": { "zh": "破戒的代价：心态获取 -50%，精力消耗 +20%，饱腹消耗 +10%，移动速度 -10%。", "en": "The price of a breach: morale gain -50%, stamina drains 20% faster, satiety drains 10% faster, movement speed -10%." },
+      "durationSec": 86400,
+      "rates": { "gain": { "morale": -0.5 }, "consume": { "stamina": 0.2, "satiety": 0.1 }, "moveSpeed": -0.1 }
+    },
+    {
+      "key": "pact_backlash_5",
+      "name": { "zh": "契约反噬（五档）", "en": "Pact Backlash (Tier 5)" },
+      "desc": { "zh": "破戒的代价：心态获取 -50%，精力消耗 +20%，饱腹消耗 +15%，移动速度 -15%。", "en": "The price of a breach: morale gain -50%, stamina drains 20% faster, satiety drains 15% faster, movement speed -15%." },
+      "durationSec": 86400,
+      "rates": { "gain": { "morale": -0.5 }, "consume": { "stamina": 0.2, "satiety": 0.15 }, "moveSpeed": -0.15 }
+    },
+    {
+      "key": "pact_brand_1",
+      "name": { "zh": "毁约烙印（上）", "en": "Broken-Pact Brand (I)" },
+      "desc": { "zh": "毁约的代价，共 6 天：心态获取 -60%，精力、饱腹消耗 +20%，移动速度 -30%。", "en": "The price of breaking the pact off, 6 days in total: morale gain -60%, stamina and satiety drain 20% faster, movement speed -30%." },
+      "durationSec": 259200,
+      "rates": { "gain": { "morale": -0.6 }, "consume": { "stamina": 0.2, "satiety": 0.2 }, "moveSpeed": -0.3 },
+      "endBuffs": ["buff:pact_brand_2"]
+    },
+    {
+      "key": "pact_brand_2",
+      "name": { "zh": "毁约烙印（下）", "en": "Broken-Pact Brand (II)" },
+      "desc": { "zh": "毁约的代价，后 3 天：心态获取 -60%，精力、饱腹消耗 +20%，移动速度 -30%。", "en": "The price of breaking the pact off, last 3 days: morale gain -60%, stamina and satiety drain 20% faster, movement speed -30%." },
+      "durationSec": 259200,
+      "rates": { "gain": { "morale": -0.6 }, "consume": { "stamina": 0.2, "satiety": 0.2 }, "moveSpeed": -0.3 }
+    },
+    {
+      "key": "pact_tea_buff",
+      "name": { "zh": "清心", "en": "Clear Mind" },
+      "desc": { "zh": "心态消耗 -30%。", "en": "Morale drains 30% slower." },
+      "durationSec": 43200,
+      "rates": { "consume": { "morale": -0.3 } }
+    },
+    {
+      "key": "pact_medal_buff",
+      "name": { "zh": "契约之力", "en": "Pact Power" },
+      "desc": { "zh": "心态、精力消耗 -20%。", "en": "Morale and stamina drain 20% slower." },
+      "durationSec": 259200,
+      "rates": { "consume": { "morale": -0.2, "stamina": -0.2 } }
+    }
+  ],
+  "recipes": [
+    { "key": "pact_ration_recipe", "materials": [2101, 2101, 20001], "products": ["item:pact_ration"], "locked": true },
+    { "key": "pact_tea_recipe", "materials": [2169, 2169], "products": ["item:pact_tea"], "locked": true },
+    { "key": "pact_medal_recipe", "materials": [20004, 20104, 20001], "products": ["item:pact_medal"], "locked": true }
+  ],
+  "texts": [
+    { "key": "brk_eat", "text": { "zh": "破戒：吃了 {0}（连续第 {1} 天破戒）", "en": "Pact broken: ate {0} (day {1} in a row)" } },
+    { "key": "brk_drink", "text": { "zh": "破戒：喝了 {0}（连续第 {1} 天破戒）", "en": "Pact broken: drank {0} (day {1} in a row)" } },
+    { "key": "brk_med", "text": { "zh": "破戒：用了 {0}（连续第 {1} 天破戒）", "en": "Pact broken: used {0} (day {1} in a row)" } },
+    { "key": "brk_craft", "text": { "zh": "破戒：制作了东西（连续第 {0} 天破戒）", "en": "Pact broken: crafted something (day {0} in a row)" } },
+    { "key": "brk_cook", "text": { "zh": "破戒：做了菜（连续第 {0} 天破戒）", "en": "Pact broken: cooked a meal (day {0} in a row)" } },
+    { "key": "brk_plant", "text": { "zh": "破戒：播种或收获（连续第 {0} 天破戒）", "en": "Pact broken: sowed or harvested (day {0} in a row)" } },
+    { "key": "brk_build", "text": { "zh": "破戒：装了防御装置（连续第 {0} 天破戒）", "en": "Pact broken: installed a defense (day {0} in a row)" } },
+    { "key": "brk_explore", "text": { "zh": "破戒：出了门（连续第 {0} 天破戒）", "en": "Pact broken: left home (day {0} in a row)" } },
+    { "key": "brk_night", "text": { "zh": "破戒：天黑后出门（连续第 {0} 天破戒）", "en": "Pact broken: went out after dark (day {0} in a row)" } },
+    { "key": "brk_trade", "text": { "zh": "破戒：做了交易（连续第 {0} 天破戒）", "en": "Pact broken: traded (day {0} in a row)" } },
+    { "key": "brk_awake", "text": { "zh": "破戒：0 点还没睡（连续第 {0} 天破戒）", "en": "Pact broken: still awake at midnight (day {0} in a row)" } },
+    { "key": "brk_no_out", "text": { "zh": "破戒：昨天没出门（连续第 {0} 天破戒）", "en": "Pact broken: stayed in yesterday (day {0} in a row)" } },
+    { "key": "brk_no_drink", "text": { "zh": "破戒：昨天没喝酒（连续第 {0} 天破戒）", "en": "Pact broken: no drink yesterday (day {0} in a row)" } },
+    { "key": "brk_again", "text": { "zh": "再犯：心态 -{0}", "en": "Breach again: morale -{0}" } },
+    { "key": "keep_day", "text": { "zh": "守约第 {0} 天，{1} 档。", "en": "Pact kept, day {0}. Tier {1}." } },
+    { "key": "tier_up", "text": { "zh": "进入 {0} 档，奖励升级。", "en": "Tier {0}: rewards improved." } },
+    { "key": "unlock_ration", "text": { "zh": "解锁配方：守约干粮。", "en": "Recipe unlocked: Pact Ration." } },
+    { "key": "unlock_tea", "text": { "zh": "解锁配方：清心茶。", "en": "Recipe unlocked: Clear-Mind Tea." } },
+    { "key": "unlock_medal", "text": { "zh": "解锁配方：契约勋章。", "en": "Recipe unlocked: Pact Medal." } },
+    { "key": "voided", "text": { "zh": "毁约。上限下降，毁约烙印持续 6 天，本局不能再立约。", "en": "Pact broken off. Stat caps drop, the Brand lasts 6 days, and no new pact this run." } }
+  ]
+}

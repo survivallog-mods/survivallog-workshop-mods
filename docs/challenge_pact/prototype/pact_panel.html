@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>挑战契约</title>
+<style>
+:root{--bg:#0f0f11;--panel:#18181a;--card:#222224;--sunken:#111113;--line:#343436;--edge:#4d4d4e;--text:#e8e6e0;--sub:#a8a49c;--accent:#eba304;
+--good:#6cc070;--warn:#e8893a;--bad:#e5584f;--muted:#a8a49c;--theme-bg:var(--panel);--theme-text:var(--text)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#26282c 0,var(--bg) 70%);color:var(--text);
+font-family:"Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC","PingFang SC",sans-serif;font-size:16px;line-height:1.5;display:flex;justify-content:center;align-items:flex-start;padding:28px 16px}
+.win{width:var(--w);max-width:100%;background:var(--panel);border:1px solid #2c2c2e;border-radius:12px;box-shadow:0 18px 50px #000a;overflow:hidden}
+.bar{position:relative;padding:14px 24px 10px;text-align:center;background:#18181a;border-bottom:1px solid #262628}
+.bar .x{position:absolute;right:18px;top:16px;color:#a8a49c;font-size:20px;line-height:1}
+.bar h1{margin:0;font-size:22px;font-weight:700;color:#eee}
+.bar .mod{font-size:13px;color:#a8a49c}
+.body{max-height:760px;overflow:auto;padding:16px 20px 20px;background:var(--theme-bg);color:var(--theme-text);scrollbar-width:thin;scrollbar-color:#444 transparent}
+.body::-webkit-scrollbar{width:6px;height:6px}.body::-webkit-scrollbar-thumb{background:#444;border-radius:3px}.body::-webkit-scrollbar-track{background:transparent}
+.col,.row,.grid{display:flex;min-width:0}
+.col{flex-direction:column}
+.row{flex-direction:row}
+.grid{display:grid}
+.scroll{overflow:auto;min-width:0;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.scroll.h-s{max-height:200px}.scroll.h-m{max-height:400px}.scroll.h-l{max-height:600px}
+.gap-s{gap:8px}.gap-m{gap:16px}.gap-l{gap:24px}
+.pad-s{padding:8px}.pad-m{padding:16px}.pad-l{padding:24px}
+.bg-card{background:var(--card)}.bg-sunken{background:var(--sunken)}.bg-accent{background:var(--accent-bg, #eba30422)}.bg-good{background:#6cc07022}.bg-warn{background:#e8893a22}.bg-bad{background:#e5584f22}
+.b-line{border:1px solid var(--line)}.b-accent{border:1px solid var(--accent)}
+.r-s{border-radius:4px}.r-m{border-radius:8px}
+.al-start{align-items:flex-start}.al-center{align-items:center}.al-end{align-items:flex-end}
+.basis-auto{flex:0 0 auto}.basis-quarter{flex:1 1 25%}.basis-third{flex:1 1 33.333%}.basis-half{flex:1 1 50%}.basis-twoThirds{flex:1 1 66.667%}.basis-grow{flex:1 1 0}
+.text{min-width:0;white-space:pre-wrap}.t-start{text-align:start}.t-center{text-align:center}.t-end{text-align:end}
+.s-xs{font-size:12px}.s-s{font-size:14px}.s-m{font-size:16px}.s-l{font-size:20px}.s-xl{font-size:26px}.w-bold{font-weight:700}
+.tn-good{color:var(--good)}.tn-warn{color:var(--warn)}.tn-bad{color:var(--bad)}.tn-muted{color:var(--sub)}.tn-accent{color:var(--accent)}
+.badge{display:inline-block;flex-shrink:0;padding:2px 8px;border-radius:6px;font-size:13px;line-height:1.4;background:#343434;color:var(--theme-text);white-space:nowrap}
+.col>.badge{align-self:flex-start}
+.badge.tn-good{background:#6cc07026;color:var(--good)}.badge.tn-warn{background:#e8893a26;color:var(--warn)}
+.badge.tn-bad{background:#e5584f26;color:var(--bad)}.badge.tn-muted{background:#343434;color:var(--sub)}.badge.tn-accent{background:var(--accent-bg, #eba30426);color:var(--accent)}
+button{font:inherit;color:var(--theme-text);background:#343436;border:1px solid var(--edge);border-radius:8px;height:40px;padding:0 16px;cursor:pointer;white-space:nowrap;
+transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease,transform 100ms ease}
+button.basis-grow{min-width:0;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
+button:hover{background:#3d3d40;border-color:#666668}
+button:active:not(:disabled){transform:scale(0.98)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.tn-good{background:#2f8a4a;border-color:#46a862;color:#f5faf6}
+button.tn-good:hover{background:#369c54;border-color:#57bb74}
+button.tn-bad{background:#a83a34;border-color:#c9504a;color:#fff5f5}
+button.tn-bad:hover{background:#be433c;border-color:#dc635d}
+button.tn-accent{background:var(--accent);border-color:var(--accent);color:#15120a;font-weight:700}
+button.tn-accent:hover{filter:brightness(1.08)}
+button.tn-muted{color:var(--sub)}
+button:disabled{opacity:.45;cursor:default}
+.spacer{flex:1 1 auto}.spacer.sz-s{flex:0 0 8px}.spacer.sz-m{flex:0 0 16px}.spacer.sz-l{flex:0 0 24px}
+.divider{height:1px;background:var(--line);margin:2px 0}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tab{background:none;border:none;height:auto;padding:8px 14px 10px;border-radius:0;color:var(--sub);font-size:17px;border-bottom:2px solid transparent}
+.tab:hover{background:none;color:var(--theme-text)}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+.ph{border:1px dashed #4a4a4c;border-radius:8px;padding:10px 14px;color:var(--sub);font-size:14px}
+.bar-prog{height:10px;background:#2a2a2c;border-radius:5px;overflow:hidden;flex:1}.bar-prog i{display:block;height:100%;background:var(--good)}
+.slot{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#232220;border:1px solid #3c3a36;border-radius:8px;min-width:0}
+.slot b{width:34px;height:34px;border-radius:6px;background:#343436;border:1px solid var(--edge);display:inline-flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;font-weight:400}
+.slot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:var(--theme-text)}
+.slot em{font-style:normal;font-size:13px;color:var(--sub);margin-left:auto;flex-shrink:0}
+.rowline{padding:4px 0;border-bottom:1px solid #262628}
+.picon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;line-height:1}
+.picon.s-s{width:32px;height:32px;font-size:24px}.picon.s-m{width:48px;height:48px;font-size:38px}.picon.s-l{width:64px;height:64px;font-size:50px}
+@media (max-width:960px){
+  .body{max-height:none}
+  .row:has(> .basis-twoThirds),.row.wrap-narrow{flex-wrap:wrap}
+  .basis-twoThirds,.basis-third{flex:1 1 100%}
+  .grid{grid-template-columns:repeat(2,1fr) !important}
+}
+@media (max-width:600px){
+  .grid{grid-template-columns:1fr !important}
+}
+@media (prefers-reduced-motion:reduce){
+  button{transition:none}
+  button:active:not(:disabled){transform:none}
+}
+</style></head><body>
+<div class="win" id="app" style="--w:1200px">
+  <div class="bar"><span class="x">✕</span><h1>挑战契约</h1><div class="mod">Mod · 挑战契约</div></div>
+  <div class="body" id="body"></div>
+</div>
+<script>
+const WIN = {"key": "pact_panel", "title": {"zh": "挑战契约", "en": "Challenge Pacts"}, "size": "xl", "theme": {"accent": "#e5a428", "bg": "#151412", "card": "#201e1b", "text": "#efeae0", "textSub": "#a69e91"}, "palette": {"seal": "#2b2419", "gold": "#f0bd4f", "rim": "#52442c", "safe": "#18241b", "safe_rim": "#366340", "danger": "#2b1918", "danger_rim": "#7a3330"}, "gameEntry": true, "script": "pact.windows", "root": {"type": "column", "gap": "s", "children": [{"type": "tabs", "tabs": [{"title": {"zh": "契约", "en": "Pact"}, "children": [{"type": "column", "gap": "s", "pad": "m", "bg": "seal", "border": "rim", "radius": "m", "children": [{"type": "text", "style": "title", "text": {"zh": "素食主义者 ★★", "en": "Vegetarian ★★"}, "visibleIf": {"bind": "win", "name": "ck", "op": "eq", "value": 1}}, {"type": "text", "style": "title", "text": {"zh": "嗜酒如命 ★★", "en": "Drink Every Day ★★"}, "visibleIf": {"bind": "win", "name": "ck", "op": "eq", "value": 2}}, {"type": "text", "style": "title", "text": {"zh": "戒酒 ★", "en": "No Alcohol ★"}, "visibleIf": {"bind": "win", "name": "ck", "op": "eq", "value": 3}}, {"type": "text", "style": "title", "text": {"zh": "戒零食饮料 ★", "en": "No Snacks or Soft Drinks ★"}, "visibleIf": {"bind": "win", "name": "ck", "op": "eq", "value": 4}}, {"type": "text", "style": "title", "text": {"zh": "肉食主义者 ★★★", "en": "Carnivore ★★★"}, "visibleIf": {"bind": "win", "name": "ck", "op": "eq", "value": 5}}, {"type": "text", "style": "title", "text": {"zh": "不做东西 ★★★", "en": "No Crafting ★★★"}, "visibleIf": {"bind": "win", "name": "ck", "op": "eq", "value": 6}}, {"type": "text", "style": "title", "text": {"zh": "不下厨 ★★★", "en": "No Cooking ★★★"}, "visibleIf": {"bind": "win", "name": "ck", "op": "eq", "value": 7}}, {"type": "text", "style": "title", "text": {"zh": "不种地 ★★", "en": "No Gardening ★★"}, "visibleIf": {"bind": "win", "name": "ck", "op": "eq", "value": 8}}, {"type": "text", "style": "title", "text": {"zh": "不筑工事 ★★★★", "en": "No Defenses ★★★★"}, "visibleIf": {"bind": "win", "name": "ck", "op": "eq", "value": 9}}, {"type": "text", "style": "title", "text": {"zh": "每天出门 ★★", "en": "Go Out Every Day ★★"}, "visibleIf": {"bind": "win", "name": "ck", "op": "eq", "value": 10}}, {"type": "text", "style": "title", "text": {"zh": "足不出户 ★★★★", "en": "Stay Home ★★★★"}, "visibleIf": {"bind": "win", "name": "ck", "op": "eq", "value": 11}}, {"type": "text", "style": "title", "text": {"zh": "日落而息 ★", "en": "Home Before Dark ★"}, "visibleIf": {"bind": "win", "name": "ck", "op": "eq", "value": 12}}, {"type": "text", "style": "title", "text": {"zh": "不吃药 ★★★", "en": "No Medicine ★★★"}, "visibleIf": {"bind": "win", "name": "ck", "op": "eq", "value": 13}}, {"type": "text", "style": "title", "text": {"zh": "不熬夜 ★★", "en": "Sleep by Midnight ★★"}, "visibleIf": {"bind": "win", "name": "ck", "op": "eq", "value": 14}}, {"type": "text", "style": "title", "text": {"zh": "自给自足 ★★★", "en": "Self-Sufficient ★★★"}, "visibleIf": {"bind": "win", "name": "ck", "op": "eq", "value": 15}}, {"type": "text", "text": {"zh": "本局还没有立约。", "en": "No pact signed this run."}, "visibleIf": {"bind": "win", "name": "st", "op": "eq", "value": 0}}, {"type": "text", "text": {"zh": "灾变之前可以换一条，也可以放弃，都不受罚。", "en": "Before the disaster you can switch or drop it for free."}, "visibleIf": {"bind": "win", "name": "st", "op": "eq", "value": 1}}, {"type": "text", "tone": "bad", "text": {"zh": "已经毁约，本局不能再立约。", "en": "Broken off. No new pact this run."}, "visibleIf": {"bind": "win", "name": "st", "op": "eq", "value": 3}}, {"type": "text", "text": {"zh": "守约第 {0} 天 · {1} 档", "en": "Kept {0} days · tier {1}"}, "args": [{"bind": "win", "name": "keep"}, {"bind": "win", "name": "tier"}], "visibleIf": {"bind": "win", "name": "live", "op": "has"}}, {"type": "text", "tone": "bad", "text": {"zh": "破戒连续 {0} 天", "en": "Breached {0} days in a row"}, "args": [{"bind": "win", "name": "brk"}], "visibleIf": {"bind": "win", "name": "brk", "op": "has"}}, {"type": "text", "text": {"zh": "契约上限：饱腹 {0}  心态 {1}  精力 {2}  生命 {3}", "en": "Stat caps: satiety {0}, morale {1}, stamina {2}, life {3}"}, "args": [{"bind": "win", "name": "cap_s"}, {"bind": "win", "name": "cap_m"}, {"bind": "win", "name": "cap_t"}, {"bind": "win", "name": "cap_v"}], "visibleIf": {"bind": "win", "name": "live", "op": "has"}}, {"type": "text", "text": {"zh": "距下一档还差 {0} 天", "en": "{0} days to the next tier"}, "args": [{"bind": "win", "name": "next"}], "visibleIf": {"bind": "win", "name": "next", "op": "has"}}, {"type": "text", "text": {"zh": "今天：守约中", "en": "Today: keeping it"}, "visibleIf": {"bind": "win", "name": "today", "op": "eq", "value": 1}}, {"type": "text", "tone": "bad", "text": {"zh": "今天：已破戒", "en": "Today: breached"}, "visibleIf": {"bind": "win", "name": "today", "op": "eq", "value": 2}}]}, {"type": "row", "gap": "m", "align": "start", "visibleIf": {"bind": "win", "name": "live", "op": "has"}, "children": [{"type": "column", "basis": "half", "gap": "s", "pad": "m", "bg": "safe", "border": "safe_rim", "radius": "m", "children": [{"type": "text", "style": "title", "tone": "good", "text": {"zh": "当前档奖励", "en": "Rewards at this tier"}}, {"type": "text", "text": {"zh": "补剂：心态 +{0}、精力 +{1}", "en": "Tonic: morale +{0}, stamina +{1}"}, "args": [{"bind": "win", "name": "p1"}, {"bind": "win", "name": "p2"}], "visibleIf": {"bind": "win", "name": "tier", "op": "eq", "value": 1}}, {"type": "text", "text": {"zh": "补剂：心态 +{0}、精力 +{1}", "en": "Tonic: morale +{0}, stamina +{1}"}, "args": [{"bind": "win", "name": "p1"}, {"bind": "win", "name": "p2"}], "visibleIf": {"bind": "win", "name": "tier", "op": "eq", "value": 2}}, {"type": "text", "text": {"zh": "补剂：心态 +{0}、精力 +{1}、饱腹 +{2}", "en": "Tonic: morale +{0}, stamina +{1}, satiety +{2}"}, "args": [{"bind": "win", "name": "p1"}, {"bind": "win", "name": "p2"}, {"bind": "win", "name": "p3"}], "visibleIf": {"bind": "win", "name": "tier", "op": "eq", "value": 3}}, {"type": "text", "text": {"zh": "补剂：心态 +{0}、精力 +{1}、饱腹 +{2}、生命 +{3}", "en": "Tonic: morale +{0}, stamina +{1}, satiety +{2}, life +{3}"}, "args": [{"bind": "win", "name": "p1"}, {"bind": "win", "name": "p2"}, {"bind": "win", "name": "p3"}, {"bind": "win", "name": "p4"}], "visibleIf": {"bind": "win", "name": "tier", "op": "eq", "value": 4}}, {"type": "text", "text": {"zh": "补剂：心态 +{0}、精力 +{1}、饱腹 +{2}、生命 +{3}", "en": "Tonic: morale +{0}, stamina +{1}, satiety +{2}, life +{3}"}, "args": [{"bind": "win", "name": "p1"}, {"bind": "win", "name": "p2"}, {"bind": "win", "name": "p3"}, {"bind": "win", "name": "p4"}], "visibleIf": {"bind": "win", "name": "tier", "op": "eq", "value": 5}}, {"type": "text", "text": {"zh": "庇佑：心态消耗 -10%", "en": "Ward: morale drains 10% slower"}, "visibleIf": {"bind": "win", "name": "tier", "op": "eq", "value": 1}}, {"type": "text", "text": {"zh": "庇佑：心态、精力消耗 -10%", "en": "Ward: morale and stamina drain 10% slower"}, "visibleIf": {"bind": "win", "name": "tier", "op": "eq", "value": 2}}, {"type": "text", "text": {"zh": "庇佑：心态、精力消耗 -15%，移动速度 +10%", "en": "Ward: morale and stamina drain 15% slower, movement speed +10%"}, "visibleIf": {"bind": "win", "name": "tier", "op": "eq", "value": 3}}, {"type": "text", "text": {"zh": "庇佑：心态、精力消耗 -20%，移动速度 +15%", "en": "Ward: morale and stamina drain 20% slower, movement speed +15%"}, "visibleIf": {"bind": "win", "name": "tier", "op": "eq", "value": 4}}, {"type": "text", "text": {"zh": "庇佑：心态、精力消耗 -25%，饱腹消耗 -10%，移动速度 +20%", "en": "Ward: morale and stamina drain 25% slower, satiety drains 10% slower, movement speed +20%"}, "visibleIf": {"bind": "win", "name": "tier", "op": "eq", "value": 5}}, {"type": "text", "text": {"zh": "材料：无", "en": "Materials: none"}, "visibleIf": {"bind": "win", "name": "mats", "op": "not"}}, {"type": "text", "text": {"zh": "材料：常见 {0} 件、中级 {1} 件", "en": "Materials: {0} common, {1} mid-grade"}, "args": [{"bind": "win", "name": "m_c"}, {"bind": "win", "name": "m_m"}], "visibleIf": {"bind": "win", "name": "mats", "op": "has"}}, {"type": "text", "text": {"zh": "上限：不涨", "en": "Stat caps: no growth"}, "visibleIf": {"bind": "win", "name": "gain", "op": "not"}}, {"type": "text", "text": {"zh": "上限：每天全属性 +{0}", "en": "Stat caps: all four +{0} a day"}, "args": [{"bind": "win", "name": "capg"}], "visibleIf": {"bind": "win", "name": "gain", "op": "has"}}, {"type": "text", "tone": "good", "text": {"zh": "进阶奖：解锁配方「守约干粮」", "en": "Milestone: unlocks the Pact Ration recipe"}, "visibleIf": {"bind": "win", "name": "tier", "op": "eq", "value": 2}}, {"type": "text", "tone": "good", "text": {"zh": "进阶奖：解锁配方「清心茶」", "en": "Milestone: unlocks the Clear-Mind Tea recipe"}, "visibleIf": {"bind": "win", "name": "tier", "op": "eq", "value": 4}}, {"type": "text", "tone": "good", "text": {"zh": "进阶奖：解锁配方「契约勋章」", "en": "Milestone: unlocks the Pact Medal recipe"}, "visibleIf": {"bind": "win", "name": "tier", "op": "eq", "value": 5}}]}, {"type": "column", "basis": "half", "gap": "s", "pad": "m", "bg": "danger", "border": "danger_rim", "radius": "m", "children": [{"type": "text", "style": "title", "tone": "bad", "text": {"zh": "再破戒会怎样", "en": "If you breach again"}}, {"type": "text", "tone": "bad", "text": {"zh": "扣心态 {0}", "en": "Morale {0}"}, "args": [{"bind": "win", "name": "h1"}], "visibleIf": {"bind": "win", "name": "bt", "op": "eq", "value": 1}}, {"type": "text", "tone": "bad", "text": {"zh": "扣心态 {0}、精力 {1}", "en": "Morale {0}, stamina {1}"}, "args": [{"bind": "win", "name": "h1"}, {"bind": "win", "name": "h2"}], "visibleIf": {"bind": "win", "name": "bt", "op": "eq", "value": 2}}, {"type": "text", "tone": "bad", "text": {"zh": "扣心态 {0}、精力 {1}、饱腹 {2}", "en": "Morale {0}, stamina {1}, satiety {2}"}, "args": [{"bind": "win", "name": "h1"}, {"bind": "win", "name": "h2"}, {"bind": "win", "name": "h3"}], "visibleIf": {"bind": "win", "name": "bt", "op": "eq", "value": 3}}, {"type": "text", "tone": "bad", "text": {"zh": "扣心态 {0}、精力 {1}、饱腹 {2}", "en": "Morale {0}, stamina {1}, satiety {2}"}, "args": [{"bind": "win", "name": "h1"}, {"bind": "win", "name": "h2"}, {"bind": "win", "name": "h3"}], "visibleIf": {"bind": "win", "name": "bt", "op": "eq", "value": 4}}, {"type": "text", "tone": "bad", "text": {"zh": "扣心态 {0}、精力 {1}、饱腹 {2}", "en": "Morale {0}, stamina {1}, satiety {2}"}, "args": [{"bind": "win", "name": "h1"}, {"bind": "win", "name": "h2"}, {"bind": "win", "name": "h3"}], "visibleIf": {"bind": "win", "name": "bt", "op": "eq", "value": 5}}, {"type": "text", "tone": "bad", "text": {"zh": "饱腹、心态、精力上限 −{0}", "en": "Satiety, morale and stamina caps −{0}"}, "args": [{"bind": "win", "name": "capl"}]}, {"type": "text", "text": {"zh": "反噬：心态获取 -30%", "en": "Backlash: morale gain -30%"}, "visibleIf": {"bind": "win", "name": "bt", "op": "eq", "value": 1}}, {"type": "text", "text": {"zh": "反噬：心态获取 -35%，精力消耗 +15%", "en": "Backlash: morale gain -35%, stamina drains 15% faster"}, "visibleIf": {"bind": "win", "name": "bt", "op": "eq", "value": 2}}, {"type": "text", "text": {"zh": "反噬：心态获取 -40%，精力消耗 +15%，移动速度 -10%", "en": "Backlash: morale gain -40%, stamina drains 15% faster, movement speed -10%"}, "visibleIf": {"bind": "win", "name": "bt", "op": "eq", "value": 3}}, {"type": "text", "text": {"zh": "反噬：心态获取 -50%，精力消耗 +20%，饱腹消耗 +10%，移动速度 -10%", "en": "Backlash: morale gain -50%, stamina drains 20% faster, satiety drains 10% faster, movement speed -10%"}, "visibleIf": {"bind": "win", "name": "bt", "op": "eq", "value": 4}}, {"type": "text", "text": {"zh": "反噬：心态获取 -50%，精力消耗 +20%，饱腹消耗 +15%，移动速度 -15%", "en": "Backlash: morale gain -50%, stamina drains 20% faster, satiety drains 15% faster, movement speed -15%"}, "visibleIf": {"bind": "win", "name": "bt", "op": "eq", "value": 5}}, {"type": "text", "text": {"zh": "同一天再犯，每次再扣心态 {0}", "en": "Breaching again the same day costs a further {0} morale each time"}, "args": [{"bind": "win", "name": "again"}]}]}]}]}, {"title": {"zh": "忌口速查", "en": "Diet Check"}, "children": [{"type": "row", "gap": "s", "align": "center", "pad": "s", "bg": "seal", "border": "rim", "radius": "m", "visibleIf": {"bind": "win", "name": "qr", "op": "eq", "value": 1}, "children": [{"type": "badge", "tone": "accent", "text": {"zh": "速查范围", "en": "Scope"}}, {"type": "text", "size": "s", "basis": "grow", "text": {"zh": "背包和家里够得着的柜子、冰箱。点右侧「刷新」更新。", "en": "Covers your bag, home cabinets and fridges. Press Refresh to update."}}, {"type": "button", "id": "refresh", "tone": "accent", "text": {"zh": "刷新", "en": "Refresh"}, "action": {"do": "script"}}]}, {"type": "column", "pad": "m", "bg": "card", "border": "line", "radius": "m", "visibleIf": {"bind": "win", "name": "qr", "op": "eq", "value": 0}, "children": [{"type": "text", "tone": "muted", "text": {"zh": "这条契约没有忌口速查表。", "en": "This pact has no diet check."}}]}, {"type": "column", "pad": "m", "bg": "card", "border": "line", "radius": "m", "visibleIf": {"bind": "win", "name": "empty", "op": "eq", "value": 1}, "children": [{"type": "text", "tone": "muted", "text": {"zh": "背包和家里没有食物或药品。", "en": "No food or medicine in the bag or at home."}}]}, {"type": "row", "gap": "m", "align": "start", "visibleIf": {"bind": "win", "name": "list_mode", "op": "has"}, "children": [{"type": "column", "basis": "half", "gap": "s", "pad": "m", "bg": "safe", "border": "safe_rim", "radius": "m", "visibleIf": {"bind": "win", "name": "ban_mode", "op": "has"}, "children": [{"type": "row", "gap": "s", "align": "center", "children": [{"type": "badge", "tone": "good", "text": {"zh": "✓ 能吃", "en": "✓ Fine to eat"}}, {"type": "text", "size": "s", "weight": "bold", "tone": "good", "text": {"zh": "共 {0} 种", "en": "{0} types"}, "args": [{"bind": "win", "name": "cnt_a"}]}, {"type": "spacer"}, {"type": "text", "size": "xs", "tone": "muted", "text": {"zh": "另有 {0} 种", "en": "+{0} more"}, "args": [{"bind": "win", "name": "more_a"}], "visibleIf": {"bind": "win", "name": "more_a", "op": "has"}}]}, {"type": "divider"}, {"type": "text", "size": "s", "tone": "muted", "text": {"zh": "当前没有可食用的存货。", "en": "No safe items found."}, "visibleIf": {"bind": "win", "name": "cnt_a", "op": "eq", "value": 0}}, {"type": "scroll", "maxHeight": "m", "children": [{"type": "list", "bind": "win", "name": "allowed", "maxRows": 15, "template": [{"type": "row", "gap": "s", "align": "center", "children": [{"type": "itemSlot", "basis": "half", "itemBind": {"bind": "row", "name": "item"}, "countBind": {"bind": "row", "name": "count"}}, {"type": "itemSlot", "basis": "half", "itemBind": {"bind": "row", "name": "item2"}, "countBind": {"bind": "row", "name": "count2"}, "visibleIf": {"bind": "row", "name": "has2", "op": "has"}}]}]}]}]}, {"type": "column", "basis": "half", "gap": "s", "pad": "m", "bg": "danger", "border": "danger_rim", "radius": "m", "visibleIf": {"bind": "win", "name": "list_mode", "op": "has"}, "children": [{"type": "row", "gap": "s", "align": "center", "children": [{"type": "badge", "tone": "bad", "text": {"zh": "✕ 不能吃", "en": "✕ Off limits"}, "visibleIf": {"bind": "win", "name": "ban_mode", "op": "has"}}, {"type": "badge", "tone": "accent", "text": {"zh": "今天该喝的", "en": "Today's drink"}, "visibleIf": {"bind": "win", "name": "drink_mode", "op": "has"}}, {"type": "badge", "tone": "good", "text": {"zh": "今日已喝", "en": "Done today"}, "visibleIf": {"bind": "win", "name": "done", "op": "eq", "value": 1}}, {"type": "badge", "tone": "bad", "text": {"zh": "今日未喝", "en": "Not yet"}, "visibleIf": {"bind": "win", "name": "done", "op": "eq", "value": 0}}, {"type": "text", "size": "s", "weight": "bold", "tone": "bad", "text": {"zh": "共 {0} 种", "en": "{0} types"}, "args": [{"bind": "win", "name": "cnt_b"}]}, {"type": "spacer"}, {"type": "text", "size": "xs", "tone": "muted", "text": {"zh": "另有 {0} 种", "en": "+{0} more"}, "args": [{"bind": "win", "name": "more_b"}], "visibleIf": {"bind": "win", "name": "more_b", "op": "has"}}]}, {"type": "divider"}, {"type": "text", "size": "s", "tone": "muted", "text": {"zh": "当前没有相关存货。", "en": "No matching items found."}, "visibleIf": {"bind": "win", "name": "cnt_b", "op": "eq", "value": 0}}, {"type": "scroll", "maxHeight": "m", "children": [{"type": "list", "bind": "win", "name": "banned", "maxRows": 15, "template": [{"type": "row", "gap": "s", "align": "center", "children": [{"type": "itemSlot", "basis": "half", "itemBind": {"bind": "row", "name": "item"}, "countBind": {"bind": "row", "name": "count"}}, {"type": "itemSlot", "basis": "half", "itemBind": {"bind": "row", "name": "item2"}, "countBind": {"bind": "row", "name": "count2"}, "visibleIf": {"bind": "row", "name": "has2", "op": "has"}}]}]}]}]}]}]}, {"title": {"zh": "契约日志", "en": "Log"}, "children": [{"type": "row", "gap": "s", "align": "center", "pad": "s", "bg": "seal", "border": "rim", "radius": "m", "children": [{"type": "badge", "tone": "accent", "text": {"zh": "契约日志", "en": "Pact Log"}}, {"type": "text", "size": "s", "text": {"zh": "最近 {0} 条（最新在前）", "en": "Latest {0} entries (newest first)"}, "args": [{"bind": "win", "name": "log_cnt"}]}, {"type": "spacer"}, {"type": "text", "size": "s", "weight": "bold", "tone": "gold", "text": {"zh": "最长连续守约 {0} 天", "en": "Best streak: {0} days"}, "args": [{"bind": "win", "name": "best"}], "visibleIf": {"bind": "win", "name": "best", "op": "has"}}]}, {"type": "column", "pad": "m", "bg": "card", "border": "line", "radius": "m", "visibleIf": {"bind": "win", "name": "log_cnt", "op": "eq", "value": 0}, "children": [{"type": "text", "size": "s", "tone": "muted", "text": {"zh": "还没有契约日志。立约后每天守约或破戒都会记在这里。", "en": "No log entries yet. Daily keeps and breaches will appear here."}}]}, {"type": "scroll", "maxHeight": "m", "visibleIf": {"bind": "win", "name": "log_cnt", "op": "has"}, "children": [{"type": "list", "bind": "win", "name": "log", "maxRows": 10, "template": [{"type": "row", "gap": "s", "align": "center", "pad": "s", "bg": "card", "border": "line", "radius": "s", "children": [{"type": "text", "size": "s", "weight": "bold", "tone": "muted", "text": {"zh": "第 {0} 天", "en": "Day {0}"}, "args": [{"bind": "row", "name": "day"}]}, {"type": "badge", "tone": "good", "text": {"zh": "守约", "en": "Kept"}, "visibleIf": {"bind": "row", "name": "k", "op": "eq", "value": 1}}, {"type": "badge", "tone": "bad", "text": {"zh": "破戒", "en": "Breached"}, "visibleIf": {"bind": "row", "name": "k", "op": "eq", "value": 2}}, {"type": "badge", "tone": "accent", "text": {"zh": "进档", "en": "Tier up"}, "visibleIf": {"bind": "row", "name": "k", "op": "eq", "value": 3}}, {"type": "badge", "tone": "good", "text": {"zh": "解锁", "en": "Unlocked"}, "visibleIf": {"bind": "row", "name": "k", "op": "eq", "value": 4}}, {"type": "badge", "tone": "bad", "text": {"zh": "毁约", "en": "Broken off"}, "visibleIf": {"bind": "row", "name": "k", "op": "eq", "value": 5}}, {"type": "text", "size": "s", "tone": "muted", "text": {"zh": "{0} 档", "en": "Tier {0}"}, "args": [{"bind": "row", "name": "n"}], "visibleIf": {"bind": "row", "name": "tiered", "op": "has"}}, {"type": "text", "size": "s", "tone": "warn", "text": {"zh": "· {0}", "en": "· {0}"}, "args": [{"bind": "row", "name": "item_name"}], "visibleIf": {"bind": "row", "name": "has_item", "op": "has"}}]}]}]}]}]}, {"type": "row", "gap": "m", "align": "center", "pad": "s", "bg": "sunken", "border": "line", "radius": "m", "children": [{"type": "button", "id": "sign_entry", "tone": "good", "text": {"zh": "立约", "en": "Sign a pact"}, "action": {"do": "script"}, "visibleIf": {"bind": "win", "name": "can_sign", "op": "eq", "value": 1}}, {"type": "button", "id": "swap", "text": {"zh": "换一条", "en": "Switch"}, "action": {"do": "script"}, "visibleIf": {"bind": "win", "name": "st", "op": "eq", "value": 1}}, {"type": "button", "id": "drop", "text": {"zh": "放弃", "en": "Drop"}, "action": {"do": "script"}, "visibleIf": {"bind": "win", "name": "st", "op": "eq", "value": 1}}, {"type": "button", "id": "void", "tone": "bad", "text": {"zh": "毁约", "en": "Break it off"}, "action": {"do": "script"}, "visibleIf": {"bind": "win", "name": "st", "op": "eq", "value": 2}}, {"type": "spacer"}, {"type": "button", "id": "close", "tone": "muted", "text": {"zh": "关闭", "en": "Close"}, "action": {"do": "close"}}]}]}}, STATE = {"st": 2, "live": 1, "can_sign": 0, "ck": 1, "tier": 2, "bt": 1, "keep": 4, "brk": 0, "today": 1, "next": 2, "best": 9, "cap_s": "+0", "cap_m": "+0", "cap_t": "+0", "cap_v": "+0", "p1": 10, "p2": 10, "p3": 0, "p4": 0, "mats": 1, "m_c": 2, "m_m": 0, "gain": 0, "capg": 0, "h1": -5, "h2": 0, "h3": 0, "capl": 1, "again": 3, "qr": 1, "list_mode": 1, "ban_mode": 1, "drink_mode": 0, "done": -1, "empty": 0, "cnt_a": 12, "cnt_b": 10, "more_a": 0, "more_b": 0, "allowed": [{"item": 2101, "count": 1, "has2": 1, "item2": 2102, "count2": 3}, {"item": 2103, "count": 1, "has2": 1, "item2": 2104, "count2": 1}, {"item": 2105, "count": 1, "has2": 1, "item2": 2106, "count2": 1}, {"item": 2522, "count": 1, "has2": 1, "item2": 2107, "count2": 1}, {"item": 2108, "count": 4, "has2": 1, "item2": 2109, "count2": 6}, {"item": 2118, "count": 2, "has2": 1, "item2": 2536, "count2": 3}], "banned": [{"item": 2110, "count": 2, "has2": 1, "item2": 2111, "count2": 1}, {"item": 2112, "count": 3, "has2": 1, "item2": 2113, "count2": 1}, {"item": 2114, "count": 2, "has2": 1, "item2": 2115, "count2": 1}, {"item": 2116, "count": 4, "has2": 1, "item2": 2117, "count2": 1}, {"item": 2119, "count": 2, "has2": 1, "item2": 2120, "count2": 3}], "log_cnt": 4, "log": [{"day": 4, "k": 1, "n": 4, "tiered": 0, "has_item": 0, "item_name": ""}, {"day": 3, "k": 3, "n": 2, "tiered": 1, "has_item": 0, "item_name": ""}, {"day": 2, "k": 2, "n": 1, "tiered": 1, "has_item": 1, "item_name": "\u9762\u5305"}, {"day": 1, "k": 1, "n": 1, "tiered": 0, "has_item": 0, "item_name": ""}]}, PICK = ["vegetarian", "boozer", "teetotal", "nosnack", "carnivore", "nocraft", "nocook", "nogarden", "nodefense", "goout", "stayhome", "earlybird", "nomed", "nomidnight", "selfsufficient"], DIFFS = [2, 2, 1, 1, 3, 3, 3, 2, 4, 2, 4, 1, 3, 2, 3], DEFERS = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0];
+const PICT = { 2522: "🥕", 2158: "🍺", 2156: "🍷", 2130: "🥤", 2305: "🥩", 20362: "🔩", 2128: "🍲", 2536: "🌽", 20387: "🛡", 2401: "🩹", 26141: "🚪", 20384: "🔦", 2406: "💊", 2118: "🥛", 2167: "🍓", 2101: "🌾", 2102: "🍜", 2103: "🍑", 2104: "🥬", 2105: "🍦", 2106: "🍩", 2107: "🎃", 2108: "🍎", 2109: "🥚", 2110: "🥩", 2111: "🐟", 2112: "🥓", 2113: "🍗", 2114: "🦐", 2115: "🍱", 2116: "🥟", 2117: "🍖", 2119: "🌭", 2120: "🥫" };
+const ITEM_NAMES = { 2101: "生态香米", 2102: "挂面", 2103: "黄桃罐头", 2104: "榨菜丝", 2105: "香草冰淇淋", 2106: "甜甜圈", 2522: "胡萝卜", 2107: "南瓜", 2108: "红富士苹果", 2109: "鸡蛋", 2118: "纯牛奶", 2536: "玉米", 2110: "冷冻牛排", 2111: "鲜鱼", 2112: "培根", 2113: "烤鸡腿", 2114: "鲜虾鱼板面", 2115: "午餐肉盖饭", 2116: "猪肉水饺", 2117: "酱大骨", 2119: "烤肠", 2120: "午餐肉罐头" };
+const SAMPLE = { keep: 6, tier: 3, brk: 0, today: 1, next: 5, best: 9, cap_s: "+3", cap_m: "+3", cap_t: "+3", cap_v: "+3", depth: 10 };
+const L = navigator.language.startsWith("zh") ? "zh" : "en";
+const txt = t => (t && typeof t === "object") ? (t[L] ?? t.zh) : t;
+const el = (tag, cls, css) => { const n = document.createElement(tag); if (cls) n.className = cls; if (css) n.style.cssText = css; return n; };
+const STD_TONES = new Set(["normal", "muted", "good", "warn", "bad", "accent"]);
+const STD_BGS = new Set(["none", "card", "sunken", "accent", "good", "warn", "bad"]);
+const STD_BORDERS = new Set(["none", "line", "accent"]);
+const pal = name => (WIN.palette && name && WIN.palette[name]) || null;
+const tone = n => n && n.tone && STD_TONES.has(n.tone) ? "tn-" + n.tone : "";
+function darken(hex, factor) {
+  const m = /^#([0-9a-f]{6})$/i.exec(hex || "");
+  if (!m) return null;
+  const v = parseInt(m[1], 16);
+  const c = [v >> 16, (v >> 8) & 255, v & 255].map(x => Math.max(0, Math.round(x * factor)).toString(16).padStart(2, "0"));
+  return "#" + c.join("");
+}
+function applyTheme() {
+  const b = document.getElementById("body");
+  const th = WIN.theme || {};
+  if (th.bg) { b.style.setProperty("--theme-bg", th.bg); b.style.setProperty("--sunken", darken(th.bg, 0.78) || "#111113"); }
+  if (th.card) b.style.setProperty("--card", th.card);
+  if (th.accent) { b.style.setProperty("--accent", th.accent); b.style.setProperty("--accent-bg", th.accent + "26"); }
+  if (th.text) b.style.setProperty("--theme-text", th.text);
+  if (th.textSub) b.style.setProperty("--sub", th.textSub);
+}
+function readBind(src, row) {
+  if (!src) return undefined;
+  if (src.bind === "row") return row ? row[src.name] : undefined;
+  return src.bind === "win" ? STATE[src.name] : SAMPLE[src.name];
+}
+function cond(c, row) {
+  if (!c) return true;
+  const v = readBind(c, row);
+  if (v === undefined || v === null) return false;
+  return { has: v > 0, not: !(v > 0), eq: v === c.value, ne: v !== c.value, gte: v >= c.value, lte: v <= c.value }[c.op];
+}
+function fill(text, args, row) {
+  return (args || []).reduce((s, a, i) => s.replaceAll("{" + i + "}", readBind(a, row) ?? "—"), text);
+}
+function render(node, parent, depth, row) {
+  if (!cond(node.visibleIf, row)) return;
+  let n, cls = "", css = "";
+  switch (node.type) {
+    case "column": case "row":
+      cls = node.type === "row" ? "row" : "col"; break;
+    case "scroll":
+      cls = "col scroll h-" + (node.maxHeight || "m"); break;
+    case "grid":
+      cls = "grid"; css = `grid-template-columns:repeat(${node.cols ?? 2},1fr)`; break;
+    case "tabs": return tabs(node, parent, depth);
+    case "list": {
+      const box = el("div", "col gap-s");
+      const items = STATE[node.name] || [];
+      items.forEach(r => (node.template || []).forEach(tpl => render(tpl, box, depth + 1, r)));
+      parent.appendChild(box);
+      return;
+    }
+    case "itemSlot": {
+      const itemId = node.itemBind ? readBind(node.itemBind, row) : node.item;
+      const cnt = node.countBind ? readBind(node.countBind, row) : node.count;
+      const slot = el("div", "slot" + (node.basis ? " basis-" + node.basis : ""));
+      const ic = el("b"); ic.textContent = PICT[itemId] ?? "📦";
+      const nm = el("span"); nm.textContent = ITEM_NAMES[itemId] ?? ("物品 #" + itemId);
+      slot.appendChild(ic); slot.appendChild(nm);
+      if (cnt !== undefined && cnt !== null) { const em = el("em"); em.textContent = "×" + cnt; slot.appendChild(em); }
+      parent.appendChild(slot);
+      return;
+    }
+    case "text":
+      cls = "text " + (node.style === "title" ? "s-l w-bold" : node.style === "caption" ? "s-s tn-muted" : "s-m");
+      css = ""; break;
+    case "badge": cls = "badge " + tone(node); break;
+    case "button": n = document.createElement("button"); break;
+    case "spacer": cls = "spacer" + (node.size ? " sz-" + node.size : ""); break;
+    case "icon":
+      n = el("span", "picon s-" + (node.size || "m")); n.textContent = PICT[node.item] ?? "□";
+      if (node.tip) n.title = txt(node.tip);
+      parent.appendChild(n); return;
+    case "divider": cls = "divider"; break;
+    default:
+      parent.appendChild(el("div", "ph")).textContent = "（" + node.type + " 组件的示意位）"; return;
+  }
+  if (!n) n = el("div", cls, css);
+  if (node.gap) n.classList.add("gap-" + node.gap); else if (node.type !== "spacer") n.style.gap ||= "16px";
+  if (node.align && (node.type === "column" || node.type === "row")) n.classList.add("al-" + node.align);
+  if (node.wrap) n.style.flexWrap = "wrap";
+  if (node.pad) n.classList.add("pad-" + node.pad);
+  if (node.bg) {
+    if (STD_BGS.has(node.bg)) n.classList.add("bg-" + node.bg);
+    else if (pal(node.bg)) n.style.backgroundColor = pal(node.bg);
+  }
+  if (node.border) {
+    if (STD_BORDERS.has(node.border)) n.classList.add("b-" + node.border);
+    else if (pal(node.border)) n.style.border = "1px solid " + pal(node.border);
+  }
+  if (node.radius) n.classList.add("r-" + node.radius);
+  if (node.basis) n.classList.add("basis-" + node.basis);
+  if (node.tip) n.title = txt(node.tip);
+  const pc = pal(node.tone);
+  if (node.type === "text") {
+    if (node.size) n.classList.add("s-" + node.size);
+    if (node.weight) n.classList.add("w-bold");
+    if (node.tone) { if (tone(node)) n.classList.add(tone(node)); else if (pc) n.style.color = pc; }
+    if (node.align) n.classList.add("t-" + node.align);
+    n.textContent = node.textBind ? (STATE[node.textBind.name] ?? "—") : fill(txt(node.text), node.args, row);
+  }
+  if (node.type === "badge") {
+    n.textContent = txt(node.text);
+    if (pc) { n.style.color = pc; n.style.backgroundColor = pc + "26"; }
+  }
+  if (node.type === "button") {
+    n.textContent = txt(node.text);
+    if (node.tone) {
+      if (tone(node)) n.classList.add(tone(node));
+      else if (pc) { n.style.backgroundColor = pc; n.style.borderColor = pc; }
+    }
+    n.disabled = !cond(node.enabledIf, row);
+    n.onclick = () => click(node);
+  }
+  if (node.type === "row" && !node.wrap && node.children && node.children.some(c => c.type === "spacer")) {
+    n.classList.add("wrap-narrow");
+  }
+  parent.appendChild(n);
+  (node.children || []).forEach(c => render(c, n, depth + 1, row));
+}
+function tabs(node, parent) {
+  const on = node.tabs.findIndex(t => t.__on);
+  const bar = el("div", "tabs");
+  node.tabs.forEach((t, i) => {
+    const b = el("button", "tab" + (i === (on < 0 ? 0 : on) ? " on" : ""));
+    b.textContent = txt(t.title);
+    b.onclick = () => { node.tabs.forEach(x => delete x.__on); t.__on = true; draw(); };
+    bar.appendChild(b);
+  });
+  parent.appendChild(bar);
+  const page = el("div", "col gap-m");
+  parent.appendChild(page);
+  (node.tabs[on < 0 ? 0 : on].children || []).forEach(c => render(c, page, 2));
+}
+function click(node) {
+  const m = /^pick_(\w+)$/.exec(node.id || "");
+  if (m) {
+    const idx = PICK.indexOf(m[1]);
+    if (idx >= 0) {
+      STATE.pick = idx + 1;
+      STATE.diff = DIFFS[idx];
+      STATE.defer = DEFERS[idx];
+      draw();
+    }
+    return;
+  }
+  if (/^sel_(\w+)$/.test(node.id || "")) return;
+  if (node.action && node.action.do !== "script") document.getElementById("body").appendChild(el("div", "ph")).textContent = "动作：" + node.action.do;
+}
+function draw() {
+  applyTheme();
+  const body = document.getElementById("body");
+  body.innerHTML = "";
+  const root = el("div", "col gap-m");
+  body.appendChild(root);
+  render(WIN.root, root, 1);
+}
+draw();
+</script></body></html>

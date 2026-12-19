@@ -1,0 +1,40 @@
+local J = require("pact.judge")
+local C = require("pact.contracts")
+eq(#C.ORDER, 15); eq(C.key(C.index("carnivore")), "carnivore"); eq(C.DIFF.nodefense, 4)
+eq(#C.DEFENSE, 29); eq(C.MODE.boozer, "eod"); eq(C.MODE.goout, "eod"); eq(C.MODE.vegetarian, "instant")
+
+local meat = { kind = "food", sub = 2 }
+local fish = { kind = "food", sub = 4 }
+local rice = { kind = "food", sub = 1 }
+eq(J.item_verdict("vegetarian", 2110, meat), "banned")
+eq(J.item_verdict("vegetarian", 13836, rice), "banned", "午餐肉盖饭算肉")
+eq(J.item_verdict("vegetarian", 2117, { kind = "food", sub = 3 }), nil, "蛋奶算素")
+eq(J.item_verdict("carnivore", 2502, rice), "banned")
+eq(J.item_verdict("carnivore", 2110, meat), nil)
+eq(J.item_verdict("carnivore", 2110, fish), nil)
+eq(J.item_verdict("nosnack", 2913, { kind = "food", sub = 9 }), "banned", "热水是软饮料")
+eq(J.item_verdict("nosnack", 2101, rice), nil, "压缩饼干是主食")
+eq(J.item_verdict("teetotal", 2158, { kind = "food", sub = 10 }), "banned")
+eq(J.item_verdict("boozer", 2158, { kind = "food", sub = 10 }), "met")
+eq(J.item_verdict("nomed", 2400, { kind = "medicine", sub = 0 }), "banned")
+eq(J.item_verdict("nomed", "item:pact_tonic_t1_d2", { kind = "medicine", sub = 0 }), nil, "契约自己的道具")
+
+eq(J.craft_verdict("nocraft"), "banned"); eq(J.craft_verdict("nocook"), nil)
+eq(J.cook_verdict("nocook", 15001), "banned")
+eq(J.cook_verdict("nocook", 50004), nil, "榨汁机不算下厨"); eq(J.cook_verdict("nocook", 50005), nil)
+eq(J.plant_verdict("nogarden"), "banned")
+eq(J.build_verdict("nodefense", 36027), "banned")
+eq(J.build_verdict("nodefense", 30000), nil, "门不算防御装置")
+eq(J.explore_verdict("stayhome", 10), "banned")
+eq(J.explore_verdict("earlybird", 19), "banned"); eq(J.explore_verdict("earlybird", 18), nil)
+eq(J.explore_verdict("goout", 10), "met")
+for _, ev in ipairs({ "trade_done", "order_done", "neighbor_gift" }) do
+  eq(J.trade_verdict("selfsufficient", ev), "banned")
+end
+eq(J.midnight_verdict("nomidnight", false, false), "banned")
+eq(J.midnight_verdict("nomidnight", false, true), nil, "0 点在打尸潮顺延")
+eq(J.midnight_verdict("nomidnight", true, false), nil)
+eq(J.at_eod("goout", false, false), "break"); eq(J.at_eod("goout", false, true), "pass")
+eq(J.at_eod("goout", true, false), "keep")
+eq(J.own("item:pact_ration"), true); eq(J.own(2110), false)
+eq(J.text_key("vegetarian", "item_used"), "brk_eat"); eq(J.text_key("goout", "eod"), "brk_no_out")

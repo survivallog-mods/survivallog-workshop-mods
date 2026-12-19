@@ -1,0 +1,404 @@
+{
+  "items": [
+    {
+      "key": "pact_tonic_t1_d1",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（一档·轻度）",
+        "en": "Pact Tonic (Tier 1 · Light)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +3、精力 +3。",
+        "en": "The pact's reward. On use: morale +3, stamina +3."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 3,
+        "stamina": 3
+      }
+    },
+    {
+      "key": "pact_tonic_t1_d2",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（一档·中度）",
+        "en": "Pact Tonic (Tier 1 · Moderate)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +5、精力 +5。",
+        "en": "The pact's reward. On use: morale +5, stamina +5."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 5,
+        "stamina": 5
+      }
+    },
+    {
+      "key": "pact_tonic_t1_d3",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（一档·重度）",
+        "en": "Pact Tonic (Tier 1 · Severe)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +8、精力 +8。",
+        "en": "The pact's reward. On use: morale +8, stamina +8."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 8,
+        "stamina": 8
+      }
+    },
+    {
+      "key": "pact_tonic_t1_d4",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（一档·极重）",
+        "en": "Pact Tonic (Tier 1 · Extreme)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +10、精力 +10。",
+        "en": "The pact's reward. On use: morale +10, stamina +10."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 10,
+        "stamina": 10
+      }
+    },
+    {
+      "key": "pact_tonic_t2_d1",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（二档·轻度）",
+        "en": "Pact Tonic (Tier 2 · Light)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +5、精力 +5。",
+        "en": "The pact's reward. On use: morale +5, stamina +5."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 5,
+        "stamina": 5
+      }
+    },
+    {
+      "key": "pact_tonic_t2_d2",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（二档·中度）",
+        "en": "Pact Tonic (Tier 2 · Moderate)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +10、精力 +10。",
+        "en": "The pact's reward. On use: morale +10, stamina +10."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 10,
+        "stamina": 10
+      }
+    },
+    {
+      "key": "pact_tonic_t2_d3",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（二档·重度）",
+        "en": "Pact Tonic (Tier 2 · Severe)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +15、精力 +15。",
+        "en": "The pact's reward. On use: morale +15, stamina +15."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 15,
+        "stamina": 15
+      }
+    },
+    {
+      "key": "pact_tonic_t2_d4",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（二档·极重）",
+        "en": "Pact Tonic (Tier 2 · Extreme)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +20、精力 +20。",
+        "en": "The pact's reward. On use: morale +20, stamina +20."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 20,
+        "stamina": 20
+      }
+    },
+    {
+      "key": "pact_tonic_t3_d1",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（三档·轻度）",
+        "en": "Pact Tonic (Tier 3 · Light)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +5、精力 +5、饱腹 +5。",
+        "en": "The pact's reward. On use: morale +5, stamina +5, satiety +5."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 5,
+        "stamina": 5,
+        "satiety": 5
+      }
+    },
+    {
+      "key": "pact_tonic_t3_d2",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（三档·中度）",
+        "en": "Pact Tonic (Tier 3 · Moderate)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +10、精力 +10、饱腹 +10。",
+        "en": "The pact's reward. On use: morale +10, stamina +10, satiety +10."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 10,
+        "stamina": 10,
+        "satiety": 10
+      }
+    },
+    {
+      "key": "pact_tonic_t3_d3",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（三档·重度）",
+        "en": "Pact Tonic (Tier 3 · Severe)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +15、精力 +15、饱腹 +15。",
+        "en": "The pact's reward. On use: morale +15, stamina +15, satiety +15."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 15,
+        "stamina": 15,
+        "satiety": 15
+      }
+    },
+    {
+      "key": "pact_tonic_t3_d4",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（三档·极重）",
+        "en": "Pact Tonic (Tier 3 · Extreme)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +20、精力 +20、饱腹 +20。",
+        "en": "The pact's reward. On use: morale +20, stamina +20, satiety +20."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 20,
+        "stamina": 20,
+        "satiety": 20
+      }
+    },
+    {
+      "key": "pact_tonic_t4_d1",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（四档·轻度）",
+        "en": "Pact Tonic (Tier 4 · Light)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +8、精力 +8、饱腹 +8、生命 +3。",
+        "en": "The pact's reward. On use: morale +8, stamina +8, satiety +8, life +3."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 8,
+        "stamina": 8,
+        "satiety": 8,
+        "vitality": 3
+      }
+    },
+    {
+      "key": "pact_tonic_t4_d2",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（四档·中度）",
+        "en": "Pact Tonic (Tier 4 · Moderate)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +15、精力 +15、饱腹 +15、生命 +5。",
+        "en": "The pact's reward. On use: morale +15, stamina +15, satiety +15, life +5."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 15,
+        "stamina": 15,
+        "satiety": 15,
+        "vitality": 5
+      }
+    },
+    {
+      "key": "pact_tonic_t4_d3",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（四档·重度）",
+        "en": "Pact Tonic (Tier 4 · Severe)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +23、精力 +23、饱腹 +23、生命 +8。",
+        "en": "The pact's reward. On use: morale +23, stamina +23, satiety +23, life +8."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 23,
+        "stamina": 23,
+        "satiety": 23,
+        "vitality": 8
+      }
+    },
+    {
+      "key": "pact_tonic_t4_d4",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（四档·极重）",
+        "en": "Pact Tonic (Tier 4 · Extreme)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +30、精力 +30、饱腹 +30、生命 +10。",
+        "en": "The pact's reward. On use: morale +30, stamina +30, satiety +30, life +10."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 30,
+        "stamina": 30,
+        "satiety": 30,
+        "vitality": 10
+      }
+    },
+    {
+      "key": "pact_tonic_t5_d1",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（五档·轻度）",
+        "en": "Pact Tonic (Tier 5 · Light)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +8、精力 +8、饱腹 +8、生命 +5。",
+        "en": "The pact's reward. On use: morale +8, stamina +8, satiety +8, life +5."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 8,
+        "stamina": 8,
+        "satiety": 8,
+        "vitality": 5
+      }
+    },
+    {
+      "key": "pact_tonic_t5_d2",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（五档·中度）",
+        "en": "Pact Tonic (Tier 5 · Moderate)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +15、精力 +15、饱腹 +15、生命 +10。",
+        "en": "The pact's reward. On use: morale +15, stamina +15, satiety +15, life +10."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 15,
+        "stamina": 15,
+        "satiety": 15,
+        "vitality": 10
+      }
+    },
+    {
+      "key": "pact_tonic_t5_d3",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（五档·重度）",
+        "en": "Pact Tonic (Tier 5 · Severe)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +23、精力 +23、饱腹 +23、生命 +15。",
+        "en": "The pact's reward. On use: morale +23, stamina +23, satiety +23, life +15."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 23,
+        "stamina": 23,
+        "satiety": 23,
+        "vitality": 15
+      }
+    },
+    {
+      "key": "pact_tonic_t5_d4",
+      "kind": "medicine",
+      "name": {
+        "zh": "契约补剂（五档·极重）",
+        "en": "Pact Tonic (Tier 5 · Extreme)"
+      },
+      "desc": {
+        "zh": "守约的馈赠。使用后：心态 +30、精力 +30、饱腹 +30、生命 +20。",
+        "en": "The pact's reward. On use: morale +30, stamina +30, satiety +30, life +20."
+      },
+      "appearanceOf": 2413,
+      "useTimes": 1,
+      "shelfLifeDays": 5,
+      "food": {
+        "morale": 30,
+        "stamina": 30,
+        "satiety": 30,
+        "vitality": 20
+      }
+    }
+  ]
+}
