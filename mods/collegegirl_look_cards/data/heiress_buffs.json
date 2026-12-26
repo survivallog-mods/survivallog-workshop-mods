@@ -1,0 +1,129 @@
+{
+  "buffs": [
+    {
+      "key": "heiress_fine_food",
+      "name": {
+        "zh": "锦衣玉食",
+        "en": "Fine Food"
+      },
+      "desc": {
+        "zh": "饱腹、精力、生命上限各 +15。吃主食饱腹少涨 30%，吃肉类、鱼、水果心态 +30%。",
+        "en": "Satiety, stamina and life caps +15 each. Staple food raises satiety 30% less; meat, fish and fruit give 30% more morale."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "stamina": 15,
+        "vitality": 15
+      },
+      "gainFromFood": {
+        "satiety": { "staple": -0.3 },
+        "morale": { "meat": 0.3, "fish": 0.3, "fruit": 0.3 }
+      }
+    },
+    {
+      "key": "heiress_horsemanship",
+      "name": {
+        "zh": "常年马术",
+        "en": "Lifelong Horsemanship"
+      },
+      "desc": {
+        "zh": "饱腹、精力、生命上限各 +15，精力消耗 -50%。",
+        "en": "Satiety, stamina and life caps +15 each. Stamina drains 50% slower."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "stamina": 15,
+        "vitality": 15
+      },
+      "rates": { "consume": { "stamina": -0.5 } }
+    },
+    {
+      "key": "heiress_family_doctor",
+      "name": {
+        "zh": "家庭医生",
+        "en": "Family Doctor"
+      },
+      "desc": {
+        "zh": "饱腹、精力、生命上限各 +15，之后得的疾病持续时间 -10%。",
+        "en": "Satiety, stamina and life caps +15 each. Diseases caught from now on last 10% shorter."
+      },
+      "permanent": true,
+      "maxStats": {
+        "satiety": 15,
+        "stamina": 15,
+        "vitality": 15
+      },
+      "durationMod": { "disease": -0.1 }
+    },
+    {
+      "key": "heiress_glass_heart",
+      "name": {
+        "zh": "玻璃心",
+        "en": "Glass Heart"
+      },
+      "desc": {
+        "zh": "心态上限 -20，心态消耗 +20%，心态获取 -60%。夜里（19 点到次日 7 点）更糟：心态消耗再 +20%。",
+        "en": "Morale cap -20. Morale drains 20% faster and morale gain -60%. Worse at night (19:00 to 7:00): morale drains 20% faster still."
+      },
+      "permanent": true,
+      "maxStats": {
+        "morale": -20
+      },
+      "rates": {
+        "consume": { "morale": 0.2 },
+        "gain": { "morale": -0.6 }
+      },
+      "when": { "night": true, "rates": { "consume": { "morale": 0.2 } } }
+    },
+    {
+      "key": "heiress_tipsy",
+      "name": {
+        "zh": "微醺",
+        "en": "Tipsy"
+      },
+      "desc": {
+        "zh": "心态获取 +100%，移动速度 -10%，持续 6 小时。",
+        "en": "Morale gain +100%, movement speed -10%. Lasts 6 hours."
+      },
+      "durationSec": 21600,
+      "rates": { "gain": { "morale": 1.0 }, "moveSpeed": -0.1 }
+    },
+    {
+      "key": "heiress_scarred_heart",
+      "name": {
+        "zh": "结痂的心",
+        "en": "Scarred Heart"
+      },
+      "desc": {
+        "zh": "心态上限 -15，心态消耗 +10%，心态获取 -40%。",
+        "en": "Morale cap -15. Morale drains 10% faster and morale gain -40%."
+      },
+      "permanent": true,
+      "maxStats": {
+        "morale": -15
+      },
+      "rates": {
+        "consume": { "morale": 0.1 },
+        "gain": { "morale": -0.4 }
+      }
+    },
+    {
+      "key": "heiress_grown_heart",
+      "name": {
+        "zh": "长出来的心",
+        "en": "A Heart That Grew"
+      },
+      "desc": {
+        "zh": "心态上限 -10，心态获取 -20%。",
+        "en": "Morale cap -10. Morale gain -20%."
+      },
+      "permanent": true,
+      "maxStats": {
+        "morale": -10
+      },
+      "rates": { "gain": { "morale": -0.2 } }
+    }
+  ]
+}

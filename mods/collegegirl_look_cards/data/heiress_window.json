@@ -1,0 +1,496 @@
+{
+  "settings": [
+    {
+      "key": "opening_cash",
+      "type": "select",
+      "default": 4,
+      "label": {
+        "zh": "开局应急现金",
+        "en": "Starting Cash"
+      },
+      "desc": {
+        "zh": "打开晚宴手包时取出的现金档位（受游戏单日给钱上限限制，最高 200,000）。",
+        "en": "Cash tier taken from the gala clutch (capped at 200,000 by the game's daily limit)."
+      },
+      "options": [
+        "100",
+        "500",
+        "1,000",
+        { "zh": "2,000（默认）", "en": "2,000 (Default)" },
+        "5,000",
+        "10,000",
+        "20,000",
+        "50,000",
+        "100,000",
+        "200,000"
+      ]
+    }
+  ],
+  "windows": [
+    {
+      "key": "heiress_bag",
+      "title": {
+        "zh": "晚宴手包",
+        "en": "Gala Clutch"
+      },
+      "size": "l",
+      "script": "heiress.bag",
+      "gameEntry": true,
+      "theme": {
+        "accent": "#d4af6a",
+        "bg": "#161311",
+        "card": "#211c18",
+        "text": "#f3ece0",
+        "textSub": "#a99c89"
+      },
+      "palette": {
+        "champagne": "#e8cf9d",
+        "gold_line": "#5c4a2e",
+        "velvet": "#28211b",
+        "silk": "#30261d",
+        "rose": "#c98c7c",
+        "obsidian": "#161517",
+        "jade": "#7fa886"
+      },
+      "ambience": {
+        "preset": "glow",
+        "color": "gold",
+        "speed": "slow"
+      },
+      "root": {
+        "type": "column",
+        "gap": "m",
+        "children": [
+          {
+            "type": "column",
+            "gap": "m",
+            "pad": "m",
+            "bg": "velvet",
+            "border": "gold_line",
+            "radius": "m",
+            "visibleIf": { "bind": "tag", "name": "heiress", "op": "not" },
+            "children": [
+              {
+                "type": "text",
+                "style": "caption",
+                "tone": "muted",
+                "text": {
+                  "zh": "此手包仅在「香槟千金」新开存档中出现。",
+                  "en": "This clutch only appears in new runs started as Champagne Heiress."
+                }
+              },
+              {
+                "type": "row",
+                "gap": "s",
+                "align": "center",
+                "children": [
+                  { "type": "spacer" },
+                  {
+                    "type": "button",
+                    "id": "not_heiress_close",
+                    "tone": "muted",
+                    "text": { "zh": "关闭", "en": "Close" },
+                    "action": { "do": "close" }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "column",
+            "gap": "m",
+            "visibleIf": { "bind": "tag", "name": "heiress", "op": "has" },
+            "children": [
+              {
+                "type": "column",
+                "gap": "m",
+                "visibleIf": { "bind": "tag", "name": "heiress_bag_claimed", "op": "not" },
+                "children": [
+                  {
+                    "type": "row",
+                    "gap": "m",
+                    "align": "start",
+                    "children": [
+                      {
+                        "type": "column",
+                        "basis": "third",
+                        "gap": "s",
+                        "align": "center",
+                        "pad": "s",
+                        "bg": "obsidian",
+                        "border": "gold_line",
+                        "radius": "m",
+                        "children": [
+                          {
+                            "type": "image",
+                            "image": "icons/card_evening_dress.jpg",
+                            "width": "full",
+                            "maxHeight": "m",
+                            "fit": "contain"
+                          },
+                          {
+                            "type": "badge",
+                            "tone": "champagne",
+                            "text": {
+                              "zh": "林氏酒庄 · 晚宴手包",
+                              "en": "Maison Lin · Gala Clutch"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "column",
+                        "basis": "grow",
+                        "gap": "m",
+                        "children": [
+                          {
+                            "type": "column",
+                            "gap": "s",
+                            "pad": "m",
+                            "bg": "velvet",
+                            "border": "gold_line",
+                            "radius": "m",
+                            "children": [
+                              {
+                                "type": "row",
+                                "gap": "s",
+                                "align": "center",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "size": "l",
+                                    "weight": "bold",
+                                    "tone": "champagne",
+                                    "text": {
+                                      "zh": "昨晚遗落在柜角的晚宴手包",
+                                      "en": "Last Night's Gala Clutch"
+                                    }
+                                  },
+                                  { "type": "spacer" },
+                                  {
+                                    "type": "badge",
+                                    "tone": "champagne",
+                                    "text": {
+                                      "zh": "陈伯寄存",
+                                      "en": "From Uncle Chen"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "size": "s",
+                                "text": {
+                                  "zh": "拉链半敞着，一沓叠得整整齐齐的应急现金压在缎面夹层里。旁边搁着陈伯连夜替你收好的随身物件，字条上只留了一行小字：「趁街上的店还开着，多备些耐放的。」",
+                                  "en": "Half unzipped in the corner of the cabinet: a neat stack of emergency cash tucked inside the satin lining, beside the belongings Uncle Chen packed overnight. A small note reads: \"Stock up while the shops are still open.\""
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "gap": "m",
+                            "align": "center",
+                            "pad": "m",
+                            "bg": "silk",
+                            "border": "accent",
+                            "radius": "m",
+                            "children": [
+                              {
+                                "type": "column",
+                                "basis": "grow",
+                                "gap": "s",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "size": "xs",
+                                    "tone": "muted",
+                                    "text": {
+                                      "zh": "手包夹层 · 应急现金",
+                                      "en": "Clutch Lining · Emergency Cash"
+                                    }
+                                  },
+                                  {
+                                    "type": "text",
+                                    "size": "xl",
+                                    "weight": "bold",
+                                    "tone": "champagne",
+                                    "text": {
+                                      "zh": "¥ {0}",
+                                      "en": "$ {0}"
+                                    },
+                                    "args": [
+                                      { "bind": "win", "name": "cash" }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "column",
+                                "align": "end",
+                                "gap": "s",
+                                "children": [
+                                  {
+                                    "type": "badge",
+                                    "tone": "champagne",
+                                    "text": {
+                                      "zh": "随时可用",
+                                      "en": "Ready to Spend"
+                                    }
+                                  },
+                                  {
+                                    "type": "text",
+                                    "size": "xs",
+                                    "tone": "muted",
+                                    "text": {
+                                      "zh": "金额可在 Mod 设置页预设",
+                                      "en": "Configure in Mod Settings"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "column",
+                    "gap": "s",
+                    "pad": "m",
+                    "bg": "velvet",
+                    "border": "gold_line",
+                    "radius": "m",
+                    "children": [
+                      {
+                        "type": "row",
+                        "gap": "s",
+                        "align": "center",
+                        "children": [
+                          {
+                            "type": "text",
+                            "size": "xs",
+                            "weight": "bold",
+                            "tone": "champagne",
+                            "text": {
+                              "zh": "随身物件",
+                              "en": "Personal Belongings"
+                            }
+                          },
+                          { "type": "spacer" },
+                          {
+                            "type": "text",
+                            "size": "xs",
+                            "tone": "muted",
+                            "text": {
+                              "zh": "3 样 · 共 7 件",
+                              "en": "3 kinds · 7 items"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "grid",
+                        "cols": 3,
+                        "gap": "s",
+                        "children": [
+                          {
+                            "type": "column",
+                            "gap": "s",
+                            "pad": "s",
+                            "bg": "obsidian",
+                            "border": "gold_line",
+                            "radius": "m",
+                            "children": [
+                              { "type": "itemSlot", "item": "item:heiress_champagne", "count": 5 },
+                              {
+                                "type": "row",
+                                "gap": "s",
+                                "align": "center",
+                                "children": [
+                                  { "type": "badge", "tone": "champagne", "text": { "zh": "自家酒庄", "en": "Vintage" } },
+                                  { "type": "spacer" },
+                                  { "type": "text", "size": "xs", "tone": "muted", "text": { "zh": "心态 +60", "en": "Morale +60" } }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "gap": "s",
+                            "pad": "s",
+                            "bg": "obsidian",
+                            "border": "gold_line",
+                            "radius": "m",
+                            "children": [
+                              { "type": "itemSlot", "item": "item:heiress_pearls", "count": 1 },
+                              {
+                                "type": "row",
+                                "gap": "s",
+                                "align": "center",
+                                "children": [
+                                  { "type": "badge", "tone": "rose", "text": { "zh": "妈妈所赠", "en": "Keepsake" } },
+                                  { "type": "spacer" },
+                                  { "type": "text", "size": "xs", "tone": "muted", "text": { "zh": "剧情信物", "en": "Story Item" } }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "gap": "s",
+                            "pad": "s",
+                            "bg": "obsidian",
+                            "border": "gold_line",
+                            "radius": "m",
+                            "children": [
+                              { "type": "itemSlot", "item": "item:heiress_blackcard", "count": 1 },
+                              {
+                                "type": "row",
+                                "gap": "s",
+                                "align": "center",
+                                "children": [
+                                  { "type": "badge", "tone": "muted", "text": { "zh": "旧日名片", "en": "Old World" } },
+                                  { "type": "spacer" },
+                                  { "type": "text", "size": "xs", "tone": "muted", "text": { "zh": "林氏黑卡", "en": "Lin Black Card" } }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "gap": "m",
+                    "align": "center",
+                    "pad": "s",
+                    "bg": "obsidian",
+                    "border": "gold_line",
+                    "radius": "m",
+                    "children": [
+                      {
+                        "type": "text",
+                        "size": "xs",
+                        "tone": "muted",
+                        "text": {
+                          "zh": "确认取出后将放进背包，装不下的会落在脚边。",
+                          "en": "Items go to your bag; overflow drops neatly at your feet."
+                        }
+                      },
+                      { "type": "spacer" },
+                      {
+                        "type": "button",
+                        "id": "later",
+                        "tone": "muted",
+                        "text": { "zh": "先放回柜子", "en": "Put Back" },
+                        "action": { "do": "script" }
+                      },
+                      {
+                        "type": "button",
+                        "id": "claim",
+                        "tone": "accent",
+                        "text": { "zh": "全部取出收好", "en": "Take Everything" },
+                        "action": { "do": "script" }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "column",
+                "gap": "m",
+                "visibleIf": { "bind": "tag", "name": "heiress_bag_claimed", "op": "has" },
+                "children": [
+                  {
+                    "type": "row",
+                    "gap": "m",
+                    "align": "center",
+                    "children": [
+                      {
+                        "type": "column",
+                        "basis": "third",
+                        "gap": "s",
+                        "align": "center",
+                        "pad": "s",
+                        "bg": "obsidian",
+                        "border": "gold_line",
+                        "radius": "m",
+                        "children": [
+                          {
+                            "type": "image",
+                            "image": "icons/card_evening_dress.jpg",
+                            "width": "full",
+                            "maxHeight": "m",
+                            "fit": "contain"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "column",
+                        "basis": "grow",
+                        "gap": "m",
+                        "pad": "m",
+                        "bg": "velvet",
+                        "border": "gold_line",
+                        "radius": "m",
+                        "children": [
+                          {
+                            "type": "row",
+                            "gap": "s",
+                            "align": "center",
+                            "children": [
+                              {
+                                "type": "text",
+                                "size": "l",
+                                "weight": "bold",
+                                "tone": "champagne",
+                                "text": { "zh": "晚宴手包", "en": "Gala Clutch" }
+                              },
+                              { "type": "spacer" },
+                              {
+                                "type": "badge",
+                                "tone": "jade",
+                                "text": { "zh": "已整理完毕", "en": "Collected" }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "size": "s",
+                            "tone": "muted",
+                            "text": {
+                              "zh": "手包已经清空，应急现金、香槟、妈妈的珍珠项链和黑卡都妥帖收好了。",
+                              "en": "The clutch is empty; the emergency cash, champagne, Mom's pearls and the black card are all safely with you."
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "gap": "s",
+                    "align": "center",
+                    "children": [
+                      { "type": "spacer" },
+                      {
+                        "type": "button",
+                        "id": "done_close",
+                        "tone": "muted",
+                        "text": { "zh": "关闭", "en": "Close" },
+                        "action": { "do": "close" }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

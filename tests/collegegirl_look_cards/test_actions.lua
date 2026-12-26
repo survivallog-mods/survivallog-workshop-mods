@@ -1,0 +1,66 @@
+local A = require("heiress.actions")
+local CARD = "card:evening_dress"
+
+reset(); stub.protagonist = CARD
+event.on("plant_harvest", function(e) A.on_harvest(e) end)
+event.on("craft_done", function(e) A.on_craft(e) end)
+event.on("story_fire", function(e) A.on_story_fire(e) end)
+
+fire("plant_harvest", { by = "robot" })
+eq(tag.has("heiress_first_harvest"), false, "机器人收的不算")
+fire("plant_harvest", { by = "player" })
+eq(tag.has("heiress_first_harvest"), true); eq(tag.has("heiress_diy_h1"), false, "任务还没开")
+fire("craft_done", { success = true })
+eq(counter.get("heiress_crafts"), 0, "任务没开不数")
+fire("story_fire", { event = "event:heiress_afterparty" })
+eq(tag.has("heiress_diy_open"), false, "别的事件不开任务")
+fire("story_fire", { event = "event:heiress_diy" })
+eq(tag.has("heiress_diy_open"), true)
+fire("plant_harvest", { by = "player" })
+eq(tag.has("heiress_diy_h1"), true); eq(stub.hints[#stub.hints][1], "heiress_hint_diy_h")
+fire("craft_done", { success = false })
+eq(counter.get("heiress_crafts"), 0, "失败的不数")
+fire("craft_done", { success = true })
+fire("craft_done", { success = true })
+eq(tag.has("heiress_diy_c2"), true); eq(stub.hints[#stub.hints][1], "heiress_hint_diy_c")
+fire("craft_done", { success = true })
+eq(counter.get("heiress_crafts"), 2, "够了就不再数")
+
+-- 雨夜忍耐坚韧上限 2 次
+reset(); stub.protagonist = CARD
+event.on("story_done", function(e) A.on_result(e) end)
+fire("story_done", { event = "heiress_rain_endure" })
+eq(counter.get("tough"), 1, "第 1 次雨夜忍耐坚韧 +1")
+fire("story_done", { event = "heiress_rain_endure" })
+eq(counter.get("tough"), 2, "第 2 次雨夜忍耐坚韧 +1")
+fire("story_done", { event = "heiress_rain_endure" })
+eq(counter.get("tough"), 2, "第 3 次雨夜忍耐不再加坚韧")
+eq(counter.get("heiress_rain_tough"), 2, "雨夜计数封顶为 2")
+fire("story_done", { event = "heiress_rain_mom" })
+eq(counter.get("tough"), 2, "别的事件不触发雨夜坚韧")
+
+reset()
+event.on("story_done", function(e) A.on_result(e) end)
+fire("story_done", { event = "heiress_rain_endure" })
+eq(counter.get("tough"), 0, "不是这张卡不加雨夜坚韧")
+
+reset()
+event.on("plant_harvest", function(e) A.on_harvest(e) end)
+fire("plant_harvest", { by = "player" })
+eq(tag.has("heiress_first_harvest"), false, "不是这张卡不记")
+
+reset()
+event.on("craft_done", function(e) A.on_craft(e) end)
+event.on("story_fire", function(e) A.on_story_fire(e) end)
+tag.add("heiress_diy_open")
+fire("craft_done", { success = true })
+eq(counter.get("heiress_crafts"), 0, "不是这张卡：制作不数")
+tag.remove("heiress_diy_open")
+fire("story_fire", { event = "event:heiress_diy" })
+eq(tag.has("heiress_diy_open"), false, "不是这张卡：不开任务")
+
+reset(); stub.protagonist = CARD
+event.on("plant_harvest", function(e) A.on_harvest(e) end)
+tag.add("heiress_first_harvest"); tag.add("heiress_diy_open"); tag.add("heiress_diy_h1")
+fire("plant_harvest", { by = "player" })
+eq(#stub.hints, 0, "已经有 heiress_diy_h1 就不再飘字")

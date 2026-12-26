@@ -1,0 +1,267 @@
+{
+  "contacts": [
+    {
+      "key": "heiress_mom",
+      "name": {
+        "zh": "妈妈",
+        "en": "Mom"
+      },
+      "history": [
+        {
+          "from": "them",
+          "text": {
+            "zh": "机票陈伯订好了，晚宴让别人去，你回国。",
+            "en": "Uncle Chen has booked your ticket. Send someone else to the gala and come home."
+          }
+        },
+        {
+          "from": "me",
+          "text": {
+            "zh": "妈，票退了吧。那是自家品牌的晚宴，我答应过爸要上台。",
+            "en": "Mom, refund the ticket. It's our own brand's gala, and I promised Dad I'd go on stage."
+          }
+        },
+        {
+          "from": "them",
+          "text": {
+            "zh": "你爸只是舍不得说你。你一个人在那边撑场面，他夜里睡不好。",
+            "en": "Dad just can't bring himself to say it. You're holding up the family's name over there all alone; he can't sleep at night."
+          }
+        },
+        {
+          "from": "me",
+          "text": {
+            "zh": "不是一个人。礼服、车、人手，陈伯都替我安排好了。",
+            "en": "I'm not alone. Uncle Chen has sorted out the gown, the car and the staff for me."
+          }
+        },
+        {
+          "from": "them",
+          "text": {
+            "zh": "你要读园艺，我依了你。你要留在那边，我也依了你。这回你听我一句。",
+            "en": "You wanted to study horticulture, and I let you. You wanted to stay over there, and I let you. This time, listen to me."
+          }
+        },
+        {
+          "from": "me",
+          "text": {
+            "zh": "这学期一结束我就回去。我保证。",
+            "en": "I'll come home the moment the term ends. I promise."
+          }
+        },
+        {
+          "from": "them",
+          "text": {
+            "zh": "你从小就这样，什么都定下了才来告诉我。",
+            "en": "You've been like this since you were little: everything is decided before you tell me."
+          }
+        },
+        {
+          "from": "me",
+          "text": {
+            "zh": "妈，对不起。这场晚宴我真的推不掉。",
+            "en": "Mom, I'm sorry. I really can't get out of this gala."
+          }
+        },
+        {
+          "from": "them",
+          "text": {
+            "zh": "算了，说不过你。披肩带上，那边晚上凉。去吧，注意安全。",
+            "en": "Fine, I can't win against you. Take your shawl; it gets cold there at night. Go, and stay safe."
+          }
+        }
+      ]
+    },
+    {
+      "key": "heiress_steward",
+      "name": {
+        "zh": "陈伯",
+        "en": "Uncle Chen"
+      },
+      "history": [
+        {
+          "from": "them",
+          "text": {
+            "zh": "小姐，机票订好了，晚宴第二天一早的直飞。礼服也送到了，香槟色那件已经挂烫过。",
+            "en": "Miss, your ticket is booked: a direct flight the morning after the gala. The gown has arrived too; the champagne one has been steamed and pressed."
+          }
+        },
+        {
+          "from": "me",
+          "text": {
+            "zh": "回程先别定死。学期还没完，我还有几门课的实验要做。",
+            "en": "Leave the return open for now. The term isn't over, and I still have lab work for my classes."
+          }
+        },
+        {
+          "from": "them",
+          "text": {
+            "zh": "明白，回程留着不取。安保另请了一组人，晚宴前后跟着您，这是老爷的吩咐。",
+            "en": "Understood, I'll leave the return open. For security I've hired a separate team to stay with you before and after the gala. Your father's instructions."
+          }
+        },
+        {
+          "from": "me",
+          "text": {
+            "zh": "用不着这么大阵仗吧，我又不是去打仗。",
+            "en": "Isn't that a bit much? I'm not going to a war."
+          }
+        },
+        {
+          "from": "them",
+          "text": {
+            "zh": "小姐，老爷就您这么一位。多个人跟着，他夜里睡得踏实。",
+            "en": "Miss, you are all your father has. With someone at your side, he sleeps better at night."
+          }
+        },
+        {
+          "from": "me",
+          "text": {
+            "zh": "好吧，随你。对了，家里温室那批新苗怎么样了？",
+            "en": "Fine, have it your way. By the way, how are the new seedlings in the greenhouse at home?"
+          }
+        },
+        {
+          "from": "them",
+          "text": {
+            "zh": "按您出国前留的单子浇水、通风，都活着，等您回来验收。",
+            "en": "Watered and aired exactly as you instructed before you left. All alive, waiting for you to inspect them."
+          }
+        },
+        {
+          "from": "me",
+          "text": {
+            "zh": "等这学期结束就回去。课上刚教的嫁接法，正想回去试。",
+            "en": "I'll go home once this term ends. We just learned grafting in class, and I can't wait to try it there."
+          }
+        },
+        {
+          "from": "them",
+          "text": {
+            "zh": "是。老爷嘴上不说，逢人就夸：我女儿读的是园艺，最懂侍弄花草。",
+            "en": "Very good, Miss. Your father never says so to you, but he tells everyone: my daughter studies horticulture, no one knows plants better."
+          }
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "key": "heiress_sms_steward_intro",
+      "from": "contact:heiress_steward",
+      "text": {
+        "zh": "小姐，昨晚的晚宴手包和应急现金我帮您收进屋里柜子了。趁超市还开着多买些耐放的，今晚别再出门。",
+        "en": "Miss, I tucked last night's clutch and emergency cash into a cabinet at home. Stock up while the shops are still open, and stay in tonight."
+      }
+    },
+    {
+      "key": "heiress_sms_mom_intro",
+      "from": "contact:heiress_mom",
+      "text": {
+        "zh": "宝贝，电话怎么打不通？看到回我。",
+        "en": "Baby, why can't I get through? Text me back when you see this."
+      }
+    },
+    {
+      "key": "heiress_sms_mom_worried",
+      "from": "contact:heiress_mom",
+      "text": {
+        "zh": "新闻说你们那边出事了。你没事吧？回我一个字也好。",
+        "en": "The news says something's happened where you are. Are you all right? Even one word would do."
+      }
+    },
+    {
+      "key": "heiress_sms_steward_pack1",
+      "from": "contact:heiress_steward",
+      "text": {
+        "zh": "都安排好了。老爷吩咐，您缺什么就写单子。",
+        "en": "Everything is arranged. Your father says: write a list of whatever you need."
+      }
+    },
+    {
+      "key": "heiress_sms_steward_pack2",
+      "from": "contact:heiress_steward",
+      "text": {
+        "zh": "路上不太平，东西少了些。单子上的酒没有，先欠着。",
+        "en": "The roads aren't safe, so there's less this time. No wine from your list, I'm afraid; I owe you that."
+      }
+    },
+    {
+      "key": "heiress_sms_steward_pack3",
+      "from": "contact:heiress_steward",
+      "text": {
+        "zh": "老爷把海边的房子卖了。小姐，东西还够吗？",
+        "en": "Your father has sold the house by the sea. Miss, do you still have enough?"
+      },
+      "replies": [
+        {
+          "text": {
+            "zh": "够了，别再卖房子了",
+            "en": "Enough. Stop selling."
+          }
+        },
+        {
+          "text": {
+            "zh": "你们自己留够了吗",
+            "en": "Keep enough for you?"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heiress_sms_steward_pack4",
+      "from": "contact:heiress_steward",
+      "text": {
+        "zh": "这次只凑到这些。",
+        "en": "This is all I could scrape together this time."
+      },
+      "replies": [
+        {
+          "text": {
+            "zh": "路上危险，别再送了",
+            "en": "Too risky. Stay safe."
+          }
+        },
+        {
+          "text": {
+            "zh": "陈伯，谢谢你",
+            "en": "Thank you, Uncle Chen."
+          }
+        }
+      ]
+    },
+    {
+      "key": "heiress_sms_mom_reply",
+      "from": "contact:heiress_mom",
+      "text": {
+        "zh": "妈妈在。宝贝，妈妈在。",
+        "en": "Mom's here. Baby, Mom's here."
+      }
+    },
+    {
+      "key": "heiress_sms_steward_route",
+      "from": "contact:heiress_steward",
+      "text": {
+        "zh": "老爷把能变的都变成了东西。这条路，快断了。",
+        "en": "Your father has turned everything he could into supplies. This route is almost cut off."
+      }
+    },
+    {
+      "key": "heiress_sms_mom_letter",
+      "from": "contact:heiress_mom",
+      "event": "heiress_mom_letter",
+      "text": {
+        "zh": "宝贝，这是妈妈头一回给你写长信，你慢慢看。你爸把海边的房子卖了，能变的都变成了东西。他不是不心疼，是不会说。温室我照你留下的单子浇着，新苗都活着，等你回来看。从前总催你回国，是怕你一个人在外头受委屈。现在才明白，你比妈妈想的结实。往后东西会越来越少，我们也未必赶得过去。好好吃饭，别等我们，好好活。",
+        "en": "Baby, read slowly. Dad sold the seaside house and turned all he could into supplies. He cares more than he says. The greenhouse seedlings are alive, waiting for you. I was wrong to call you home; you're stronger than I thought. Less will come; we may not get through. Don't wait for us. Live well."
+      }
+    },
+    {
+      "key": "heiress_sms_steward_sorry",
+      "from": "contact:heiress_steward",
+      "text": {
+        "zh": "小姐，对不起。",
+        "en": "Miss, I'm sorry."
+      }
+    }
+  ]
+}

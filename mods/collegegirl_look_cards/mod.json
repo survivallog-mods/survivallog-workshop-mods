@@ -1,11 +1,14 @@
 {
-  "format": 12,
+  "format": 23,
+  "api": 8,
   "id": "com.local.survivallog.collegegirl_look_cards",
-  "version": "1.0.0",
-  "name": { "zh": "大学生外观卡包", "en": "College Girl Look Cards" },
+  "version": "1.1.0",
+  "name": { "zh": "香槟千金·大学生选人卡", "en": "Champagne Heiress: College Girl Card" },
   "author": "Night",
   "description": {
-    "zh": "在选人页给大学生增加新的造型卡，各有自己的名字、立绘和 3D 模型，剧情与原版大学生完全相同。原版大学生不受影响。",
-    "en": "Adds new look cards for the College Girl on the character select screen, each with its own name, portrait and 3D model. The story is identical to the original College Girl, which stays unchanged."
-  }
+    "zh": "在选人页给大学生加一张「香槟千金」卡：自己的名字、立绘和 3D 模型，还有完整的玩法。\n四条永久特质：饱腹、精力、生命上限各 +45 左右，精力消耗减半，心态又脆又难恢复。开局在屋里柜子翻出晚宴手包，可确认领取可配置的开局应急现金（默认 2,000，可在设置页调整 100–200,000）、5 瓶香槟、珍珠项链和黑卡。一条从灾变当天讲到第 41 天的五幕支线，结局按你的选择换掉「玻璃心」。手机里有妈妈和陈伯两位联系人。\n以大学生的经历为底，主线与原版相同，成绩记在原版大学生名下。只在这张卡开的局里生效，原版大学生不受影响；更新前用这张卡开的存档不补发。需游戏版本 v1.2.24613 及以上。\n含脚本：会改主角属性、加删本 Mod 的 Buff、经确认后发钱并往背包和脚边放本 Mod 的道具、结识本 Mod 的联系人并发短信。玩家自制，与游戏官方无关。",
+    "en": "Adds a \"Champagne Heiress\" card for the College Girl: custom name, portrait, 3D model and full gameplay.\nFour permanent traits: +45 satiety, stamina and health caps, half stamina drain, and fragile morale. Find your gala clutch in a home cabinet to claim configurable starting cash (default 2,000; 100–200,000 in settings), 5 champagne, a pearl necklace and a black card. A five-act side story runs to day 41, swapping \"Glass Heart\" by your choices. Mom and Uncle Chen are on her phone.\nBuilt on the College Girl's story; only affects new runs with this card (no retroactive grant on old saves). Requires game v1.2.24613+.\nContains scripts: modifies stats and buffs, grants cash and mod items after confirmation, adds contacts and sends texts. Fan-made, not affiliated with the developers."
+  },
+  "tags": ["Balance"],
+  "workshopItem": "3858166437"
 }

@@ -3,11 +3,11 @@
     {
       "key": "evening_dress",
       "storyOf": "neighborgirl",
-      "name": { "zh": "晚礼裙大学生", "en": "Evening Dress" },
-      "summary": { "zh": "换上晚礼裙的大学生，剧情与原版相同", "en": "The College Girl in an evening dress" },
+      "name": { "zh": "香槟千金", "en": "Champagne Heiress" },
+      "summary": { "zh": "钱不是问题的留学生，心是。", "en": "Has everything but the nerve for the end of the world." },
       "description": {
-        "zh": "还是那位拥有“绿手指”的留学生，只是换上了一身香槟色晚礼裙。\n以大学生的经历为底，剧情、特质和开局都与原版相同。",
-        "en": "The same exchange student with a green thumb, now in a champagne evening dress.\nBuilt on the College Girl's story: same traits and same start."
+        "zh": "林家做香槟和酒店生意，她是被捧在手心养大的独生女：马术、网球、家庭医生、营养师，什么都要最好的。来这边念园艺，一半因为真喜欢，一半因为家里那座温室。\n灾变前夜，她穿着香槟色晚礼裙站在自家品牌的慈善晚宴上。凌晨的电话再也打不通，裙子上还沾着彩带。\n她不缺钱，家里的管家陈伯会想办法把东西送进来。她缺的是一颗扛得住末日的心：从小到大，没人教过她怎么面对「不行」。\n以大学生的经历为底，主线剧情与原版相同。",
+        "en": "The Lin family makes champagne and runs hotels, and she is their only child, raised in the palm of their hand: horseback riding, tennis, a family doctor and a nutritionist, nothing but the best. She came here to study horticulture, half because she truly loves it and half because of the greenhouse back home.\nThe night before the disaster, she stood at a charity gala for her family's brand in a champagne-colored evening gown. By early morning her calls would no longer go through, and streamers still clung to her dress.\nMoney is not her problem; the family butler, Chen, will find a way to get things in. What she lacks is a heart that can take the end of the world: growing up, no one ever taught her how to face \"no\".\nBuilt on the College Girl's story; the main plot is the same as the original."
       },
       "portrait": "icons/card_evening_dress.jpg",
       "model": "models/collegegirl_evening_dress.glb"

@@ -1,0 +1,311 @@
+{
+  "dialogues": [
+    {
+      "key": "heiress_hardware",
+      "npc": 32,
+      "conditions": { "tagsAll": ["heiress"], "tagsNone": ["heiress_hw_done"] },
+      "start": {
+        "lines": [
+          {
+            "who": "me",
+            "text": {
+              "zh": "门、窗、墙，我要最结实的那套。刷这张黑卡，钱不是问题。",
+              "en": "Doors, windows, walls: I want the sturdiest set you have. Put it on this black card; money is no object."
+            }
+          },
+          {
+            "who": "npc",
+            "text": {
+              "zh": "哟，少见这么痛快的客人。姑娘，您这是要修房子，还是要盖碉堡？",
+              "en": "Well, don't see a spender like you every day. Miss, are you fixing up a house or building a bunker?"
+            }
+          },
+          {
+            "who": "me",
+            "text": {
+              "zh": "我不懂这些。别人家装一层，我家就装两层。",
+              "en": "I don't know a thing about this. Other houses get one layer; mine gets two."
+            }
+          },
+          {
+            "who": "npc",
+            "text": {
+              "zh": "大宗的待会儿挑完一起结。看您这么爽快，柜台底下剩的几套加固和修补件，先算我送您的添头。",
+              "en": "Pick out the rest in the shop later. For a VIP like you, take these extra strengtheners and repair kits on me."
+            }
+          }
+        ],
+        "options": [
+          {
+            "text": {
+              "zh": "收下赠品",
+              "en": "Take the extras"
+            },
+            "rewards": {
+              "giveItems": [20310, 20310, 20300, 20300, 20301, 20301],
+              "addTags": ["heiress_hw_done"]
+            },
+            "end": true
+          },
+          {
+            "text": {
+              "zh": "再看看",
+              "en": "I'll think about it"
+            },
+            "end": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "heiress_market",
+      "npc": 25,
+      "conditions": { "tagsAll": ["heiress"], "tagsNone": ["heiress_mk_done"] },
+      "start": {
+        "lines": [
+          {
+            "who": "npc",
+            "text": {
+              "zh": "姑娘，您这一出手就要清我半个摊子，还亮出黑卡，我这小摊都快刷不动啦。",
+              "en": "Miss, you're about to clear half my stall and flashing a black card—my little register can barely handle it."
+            }
+          },
+          {
+            "who": "me",
+            "text": {
+              "zh": "你家东西看着比超市的顺眼。待会儿多装些，我家冰箱大。",
+              "en": "Yours looks better than what the supermarket has. I'll load up plenty; my fridge is big."
+            }
+          },
+          {
+            "who": "npc",
+            "text": {
+              "zh": "冲您这句话，摊子里头这只最甜的西瓜和两盒鲜奶算我附赠的，大头您进摊慢慢挑。",
+              "en": "For saying that, this sweetest watermelon and two cartons of milk are on me. Take your time picking the rest."
+            }
+          }
+        ],
+        "options": [
+          {
+            "text": {
+              "zh": "收下心意",
+              "en": "Take the gift"
+            },
+            "rewards": {
+              "giveItems": [2539, 2118, 2118],
+              "addTags": ["heiress_mk_done"]
+            },
+            "end": true
+          },
+          {
+            "text": {
+              "zh": "再看看",
+              "en": "I'll think about it"
+            },
+            "end": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "heiress_supermarket",
+      "npc": 14,
+      "conditions": { "tagsAll": ["heiress"], "tagsNone": ["heiress_sm_done"] },
+      "start": {
+        "lines": [
+          {
+            "who": "npc",
+            "text": {
+              "zh": "姑娘，要是来囤货的，速食和特价区都在里头那排货架。",
+              "en": "Miss, if you're stocking up, the instant meals are right on that shelf."
+            }
+          },
+          {
+            "who": "me",
+            "text": {
+              "zh": "那些看着没什么胃口。店里最好的黑巧和牛肉干拿来，刷这张黑卡。",
+              "en": "Those don't look appealing. Show me your best dark chocolate and beef jerky—put it on this black card."
+            }
+          },
+          {
+            "who": "npc",
+            "text": {
+              "zh": "哟，难得来位大客户！这几份留给熟客的好货算我先送您的赠品，剩下的您慢慢挑。",
+              "en": "Oh, a VIP! Let me grab a few packs from our reserve stock as a complimentary treat; feel free to shop the rest."
+            }
+          }
+        ],
+        "options": [
+          {
+            "text": {
+              "zh": "收下赠品",
+              "en": "Take the extras"
+            },
+            "rewards": {
+              "giveItems": [2132, 2132, 2120, 2120],
+              "addTags": ["heiress_sm_done"]
+            },
+            "end": true
+          },
+          {
+            "text": {
+              "zh": "再看看",
+              "en": "I'll think about it"
+            },
+            "end": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "heiress_renovation",
+      "npc": 16,
+      "conditions": { "tagsAll": ["heiress"], "tagsNone": ["heiress_rn_done"] },
+      "start": {
+        "lines": [
+          {
+            "who": "me",
+            "text": {
+              "zh": "家里屋子和温室要配齐备用电和隔音玻璃，最好的方案直接刷这张黑卡。",
+              "en": "I need backup power parts and tempered glass for my home and greenhouse. Put it on this black card."
+            }
+          },
+          {
+            "who": "npc",
+            "text": {
+              "zh": "小姐真是爽快！像您这样的VIP单子，店里最高规格的电器和建材都能优先配齐。",
+              "en": "You certainly know what you want, miss! For an order like yours, we can arrange top-grade fixtures right away."
+            }
+          },
+          {
+            "who": "npc",
+            "text": {
+              "zh": "大件待会儿您进店选，这几套常用的电器元件和钢化玻璃，先算我送您的见面礼。",
+              "en": "Before you pick out the big items, take these spare electrical parts and glass panes on the house."
+            }
+          }
+        ],
+        "options": [
+          {
+            "text": {
+              "zh": "收下备件",
+              "en": "Take the spares"
+            },
+            "rewards": {
+              "giveItems": [20210, 20210, 20312, 20312],
+              "addTags": ["heiress_rn_done"]
+            },
+            "end": true
+          },
+          {
+            "text": {
+              "zh": "再看看",
+              "en": "I'll think about it"
+            },
+            "end": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "heiress_convenience",
+      "npc": 31,
+      "conditions": { "tagsAll": ["heiress"], "tagsNone": ["heiress_cv_done"] },
+      "start": {
+        "lines": [
+          {
+            "who": "npc",
+            "text": {
+              "zh": "在社区小店掏黑卡……姑娘，您可是我值班以来头一回见着这么讲究的客人。",
+              "en": "A black card at a corner shop? Miss, you're the first VIP we've had all shift."
+            }
+          },
+          {
+            "who": "me",
+            "text": {
+              "zh": "折腾了一整晚，给我拿点提神的咖啡和黑巧，能撑住精神就行。",
+              "en": "It's been a long night. Give me your best coffee and dark chocolate—whatever keeps me awake."
+            }
+          },
+          {
+            "who": "npc",
+            "text": {
+              "zh": "看您也累坏了。这两盒速溶咖啡和一块黑巧算我请客，别的货您自己随便逛。",
+              "en": "Long night indeed. Take these two packs of coffee and a bar of dark chocolate on me, and browse the rest."
+            }
+          }
+        ],
+        "options": [
+          {
+            "text": {
+              "zh": "谢谢，收下了",
+              "en": "Thanks, I'll take it"
+            },
+            "rewards": {
+              "giveItems": [2136, 2136, 2132],
+              "addTags": ["heiress_cv_done"]
+            },
+            "end": true
+          },
+          {
+            "text": {
+              "zh": "再看看",
+              "en": "I'll think about it"
+            },
+            "end": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "heiress_carlot",
+      "npc": 41,
+      "conditions": { "tagsAll": ["heiress"], "tagsNone": ["heiress_cl_done"] },
+      "start": {
+        "lines": [
+          {
+            "who": "npc",
+            "text": {
+              "zh": "小姐，您是不是走错地儿了？咱们这儿可没有配司机的豪华轿车。",
+              "en": "Miss, are you sure you have the right lot? We don't carry chauffeur sedans here."
+            }
+          },
+          {
+            "who": "me",
+            "text": {
+              "zh": "我不要轿车，要底盘结实、能拉货耐造的。刷这张黑卡，快点。",
+              "en": "I don't need a sedan. I want something tough that hauls cargo. Take this black card."
+            }
+          },
+          {
+            "who": "npc",
+            "text": {
+              "zh": "够果断，我佩服！这套随车应急绷带和铁制零件先送您当见面礼，看中哪台直接提。",
+              "en": "Decisive—I respect that. Take this roadside kit of bandages and iron parts on me while you look around."
+            }
+          }
+        ],
+        "options": [
+          {
+            "text": {
+              "zh": "收下应急件",
+              "en": "Take the kit"
+            },
+            "rewards": {
+              "giveItems": [2400, 2400, 20362],
+              "addTags": ["heiress_cl_done"]
+            },
+            "end": true
+          },
+          {
+            "text": {
+              "zh": "再看看",
+              "en": "I'll think about it"
+            },
+            "end": true
+          }
+        ]
+      }
+    }
+  ]
+}

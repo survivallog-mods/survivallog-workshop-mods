@@ -1,0 +1,1251 @@
+{
+  "events": [
+    {
+      "key": "heiress_afterparty",
+      "trigger": {
+        "dayMin": 1,
+        "dayMax": 1,
+        "chance": 1,
+        "hourMin": 8,
+        "hourMax": 12,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress"] }
+      },
+      "name": {
+        "zh": "晚宴的余温",
+        "en": "After the Gala"
+      },
+      "desc": {
+        "zh": "你醒在沙发上，香槟色的礼服没脱，彩带还沾在裙子上。回国的航班断了，银行也停了，手包里剩下的钱和黑卡一夜之间成了废纸。手机里四十七条未读，陈伯只回了一句：「渠道还在。」门口搁着一小箱药和罐头，妈妈的追问又跳了出来。",
+        "en": "You wake on the sofa, still in the champagne gown, party streamers stuck to the skirt. No flights home, the banks are shut, and the cash and black card in your clutch turned into scraps overnight. Forty-seven unread messages, and from Uncle Chen a single line: \"The route is still open.\" A small box of medicine and cans sits by the door, and Mom's question pops up again."
+      },
+      "ok": {
+        "zh": "收进屋里",
+        "en": "Take it inside"
+      },
+      "rewards": {
+        "giveItems": [2409, 2409, 2409, 2402, 2402, 2115, 2115],
+        "sms": ["heiress_sms_mom_worried"]
+      }
+    },
+    {
+      "key": "heiress_neighbor_sandbags",
+      "trigger": {
+        "dayMin": 1,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress", "official:TAG_COMPANION_ACTIVATE"], "tagsNone": ["heiress_neighbor_gone"] }
+      },
+      "name": {
+        "zh": "对门的人",
+        "en": "The Neighbor Across the Hall"
+      },
+      "desc": {
+        "zh": "对门那人在门口码沙袋，一只压着一只，垒得很齐。他抬头朝你点了一下，又低头接着干。你摸出手机，陈伯的对话框还开着。多要一份，只是一句话的事。",
+        "en": "The neighbor across the hall is stacking sandbags at his door, one pressed on the next, neat as brickwork. He nods at you and bends back to it. You pull out your phone; Uncle Chen's chat is still open. One more share is only a sentence."
+      },
+      "options": [
+        {
+          "text": {
+            "zh": "让陈伯多送一份",
+            "en": "Ask Uncle Chen for one more share"
+          },
+          "event": "heiress_share_on"
+        },
+        {
+          "text": {
+            "zh": "我自己都顾不上",
+            "en": "I can barely look after myself"
+          },
+          "event": "heiress_share_off"
+        }
+      ]
+    },
+    {
+      "key": "heiress_share_on",
+      "name": {
+        "zh": "多送一份",
+        "en": "One Extra Share"
+      },
+      "desc": {
+        "zh": "你打了一行字发过去：「陈伯，以后每次，多备一份。」他回得很快：「明白，小姐。」对门的人没有抬头，沙袋又高了一层。",
+        "en": "You type it out and send it: \"Uncle Chen, from now on, pack one extra every time.\" The reply comes back at once: \"Understood, miss.\" The neighbor doesn't look up. The sandbags rise another course."
+      },
+      "rewards": {
+        "addTags": ["heiress_share_on"]
+      }
+    },
+    {
+      "key": "heiress_share_off",
+      "name": {
+        "zh": "先顾自己",
+        "en": "Myself First"
+      },
+      "desc": {
+        "zh": "你把手机揣回兜里，进了屋，把门带上。沙袋蹭地的声音隔着门响了一阵，停了。你给自己倒了杯水。自己的门口还乱着，自己的日子还没过明白，先顾自己吧。",
+        "en": "You slide the phone back into your pocket, step inside and shut the door. The scrape of sandbags goes on a while behind it, then stops. You pour yourself a glass of water. Your own doorway is still a mess, your own days aren't in order. Yourself first."
+      },
+      "rewards": {
+        "attributes": { "morale": 5 }
+      }
+    },
+    {
+      "key": "heiress_gown_case",
+      "trigger": {
+        "dayMin": 2,
+        "dayMax": 2,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress"] }
+      },
+      "name": {
+        "zh": "一箱子晚礼服",
+        "en": "A Suitcase of Gowns"
+      },
+      "desc": {
+        "zh": "你翻遍行李箱，想找件能干活的衣服。晚礼服，晚礼服，还是晚礼服，一层压着一层，香槟色那条还沾着彩带。窗外有人在喊缺人手。你翻了半天，手里只有一箱裙摆。",
+        "en": "You dig through the suitcase for something you can work in. Gowns, gowns, more gowns, layer on layer, and the champagne one still has streamers on it. Outside, someone is shouting for hands. After all that digging, all you hold is a suitcase of hems."
+      },
+      "options": [
+        {
+          "text": {
+            "zh": "剪两条做绷带",
+            "en": "Cut two strips for bandages"
+          },
+          "event": "heiress_gown_cut"
+        },
+        {
+          "text": {
+            "zh": "一条都不剪",
+            "en": "Not one strip"
+          },
+          "event": "heiress_gown_kept"
+        }
+      ]
+    },
+    {
+      "key": "heiress_gown_cut",
+      "name": {
+        "zh": "剪了两条",
+        "en": "Two Strips Cut"
+      },
+      "desc": {
+        "zh": "你挑了条最不心疼的，从下摆剪下两条长布，洗净，卷紧。缎面很软，吸水，绑上比你想的结实。剩下的裙子摊在床上，你看了一眼，把它叠好，收了起来。",
+        "en": "You pick the one you'll miss least and cut two long strips off the hem, wash them, roll them tight. Satin is soft, it soaks, and it binds better than you expected. The rest of the gown lies on the bed. You glance at it, fold it, put it away."
+      },
+      "ok": {
+        "zh": "收好绷带",
+        "en": "Keep bandages"
+      },
+      "rewards": {
+        "giveItems": [2400, 2400],
+        "counter": { "key": "tough", "add": 1 }
+      }
+    },
+    {
+      "key": "heiress_gown_kept",
+      "name": {
+        "zh": "一条没剪",
+        "en": "Not One Strip"
+      },
+      "desc": {
+        "zh": "你合上了箱子，一条都没动。这些裙子是陈伯一件一件挂烫过的。只要它们还在，你就还是晚宴上的那个人。你把箱子推回墙角，听了一会儿窗外的动静，就当不是在喊你。",
+        "en": "You close the suitcase. Not one strip. Uncle Chen steamed and pressed every one of these gowns. As long as they are here, you are still the girl from the gala. You push the case back into the corner, listen to the noise outside for a while, and decide it isn't you they're calling."
+      },
+      "rewards": {
+        "attributes": { "morale": 5 },
+        "counter": { "key": "escape", "add": 1 }
+      }
+    },
+    {
+      "key": "heiress_blackcard_dead",
+      "trigger": {
+        "dayMin": 3,
+        "dayMax": 4,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress"] },
+        "recheck": true
+      },
+      "name": {
+        "zh": "刷不出去的黑卡",
+        "en": "A Dead Black Card"
+      },
+      "desc": {
+        "zh": "你收拾桌面时摸出了那张黑卡。三天前逛遍街上那些店，只要亮出它，什么都能送到门口。如今信号断了，商店关了，它轻飘飘地躺在你掌心，只剩一块印着烫金字母的硬塑料。",
+        "en": "Tidying the table, you find the black card. Three days ago across every shop on the street, flashing it put anything at your door. Now the lines are down and the shops are shut. It rests light in your palm, nothing left but stiff plastic with gold lettering."
+      },
+      "options": [
+        {
+          "text": {
+            "zh": "折断扔掉",
+            "en": "Snap it and toss it"
+          },
+          "event": "heiress_card_snap",
+          "requires": { "items": [{ "item": "item:heiress_blackcard", "count": 1 }] }
+        },
+        {
+          "text": {
+            "zh": "收进抽屉",
+            "en": "Put it in a drawer"
+          },
+          "event": "heiress_card_keep"
+        }
+      ]
+    },
+    {
+      "key": "heiress_card_snap",
+      "name": {
+        "zh": "折成两半",
+        "en": "Snapped in Half"
+      },
+      "desc": {
+        "zh": "你捏着卡面用力一折，塑料脆响了一声，断成两截。没有刷卡机，没有账单，也没有谁再认上面的名字。你把碎卡扔进垃圾桶，拍了拍手。那套规矩结束了。",
+        "en": "You bend the card until it snaps cleanly in two. No card reader, no statement, and no one left who cares about the name stamped on it. You drop the pieces in the bin and dust your hands. Those rules are over."
+      },
+      "ok": {
+        "zh": "扔进垃圾桶",
+        "en": "Toss it out"
+      },
+      "rewards": {
+        "takeItems": ["item:heiress_blackcard"],
+        "attributes": { "morale": -5 },
+        "counter": { "key": "tough", "add": 1 }
+      }
+    },
+    {
+      "key": "heiress_card_keep",
+      "name": {
+        "zh": "收进抽屉",
+        "en": "Tucked Away"
+      },
+      "desc": {
+        "zh": "你没舍得扔，把卡擦干净，放进了抽屉最里层。说不定过几天银行就恢复了，说不定商店明天就开门了。你把抽屉推紧，没有再去想。",
+        "en": "You can't bring yourself to throw it out. You wipe it clean and slide it to the back of the drawer. Maybe the banks will come back in a few days; maybe the shops will open tomorrow. You push the drawer shut and stop thinking about it."
+      },
+      "rewards": {
+        "attributes": { "morale": 3 },
+        "counter": { "key": "escape", "add": 1 }
+      }
+    },
+    {
+      "key": "heiress_first_bloom",
+      "trigger": {
+        "dayMin": 1,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress", "heiress_first_harvest"] }
+      },
+      "name": {
+        "zh": "第一朵花开",
+        "en": "The First Bloom"
+      },
+      "desc": {
+        "zh": "家里的温室从来有花匠侍弄，你只负责赏花。这一盆是你自己下的种、自己浇的水，头一茬熟了，是你亲手摘的。结的东西不大，样子也一般。你把它捧在手心，闻了很久。自己种出来的，原来是这个味道。",
+        "en": "The greenhouse at home always had a gardener; your job was only to admire. This pot you seeded yourself, watered yourself. Its first crop has come in, picked by your own hand. Small, and plain to look at. You cup it in your palms and breathe it in for a long time. So this is what something you grew yourself smells like."
+      },
+      "illustrationOf": 51707,
+      "rewards": {
+        "attributes": { "morale": 10 },
+        "counter": { "key": "tough", "add": 1 }
+      }
+    },
+    {
+      "key": "heiress_dark_door",
+      "trigger": {
+        "dayMin": 1,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress", "official:TAG_COMPANION_MAN_DEAD"] }
+      },
+      "name": {
+        "zh": "对门的那扇门",
+        "en": "The Door Across the Hall"
+      },
+      "desc": {
+        "zh": "对门那扇门开了一道缝，半天没有人进出。你走过去，从门缝里看了一眼，马上退了回来。他没有撑过去。走廊里静得很，他门口那盏灯还亮着，风一过就晃。",
+        "en": "The door across the hall stands ajar. Nobody has gone in or out all day. You step over, look through the gap, and back away at once. He didn't make it. The corridor is very quiet. The light by his door is still on, swaying whenever a draft comes through."
+      },
+      "options": [
+        {
+          "text": {
+            "zh": "替他把门关好",
+            "en": "Close his door for him"
+          },
+          "event": "heiress_dark_close"
+        },
+        {
+          "text": {
+            "zh": "装作不知道",
+            "en": "Pretend you didn't see"
+          },
+          "event": "heiress_dark_ignore"
+        }
+      ]
+    },
+    {
+      "key": "heiress_dark_close",
+      "name": {
+        "zh": "门关好了",
+        "en": "The Door Is Shut"
+      },
+      "desc": {
+        "zh": "你推开门，替他把屋里的窗关严，又把门带上，扣好。你没有多看第二眼。做这些的时候你的手一直在抖，可你还是做完了。他门口那盏灯，你留着没关。",
+        "en": "You push the door open, shut the window inside for him, pull the door to and latch it. You don't look a second time. Your hands shake the whole while, but you finish. The light by his door you leave on."
+      },
+      "rewards": {
+        "attributes": { "morale": -10 }
+      }
+    },
+    {
+      "key": "heiress_dark_ignore",
+      "name": {
+        "zh": "没看见",
+        "en": "Saw Nothing"
+      },
+      "desc": {
+        "zh": "你回到自己屋里，把门锁上，音乐放到最响。可那道门缝一直在你眼前，怎么也合不上。第二天它还开着，再过一天也开着，你都没有再过去。",
+        "en": "You go back inside, lock your door, turn the music up as loud as it goes. But the gap in his door stays in front of your eyes and won't close. It is open the next day, and the day after, and you never go over."
+      },
+      "rewards": {
+        "attributes": { "morale": -5 },
+        "counter": { "key": "escape", "add": 1 }
+      }
+    },
+    {
+      "key": "heiress_pack1",
+      "trigger": {
+        "dayMin": 4,
+        "dayMax": 5,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress"], "tagsNone": ["heiress_share_on", "heiress_pack1_got"] },
+        "recheck": true
+      },
+      "name": {
+        "zh": "沉甸甸的包裹",
+        "en": "A Heavy Parcel"
+      },
+      "desc": {
+        "zh": "门口蹲着一只纸箱，沉得你拖不动，只好拆开了一样样往屋里搬。一瓶 XO，一只军用医疗包，罐头、猪肘塞得满满的，上头还卧着一只西瓜。字条上只有一句：「都安排好了。」手机跟着响了一声。",
+        "en": "A carton squats by the door, too heavy to drag, so you unpack it and carry things in one at a time. A bottle of XO, a military medkit, cans and cold cuts crammed to the top, a watermelon nestled among them. The note says one thing: \"Everything is arranged.\" Your phone buzzes a moment later."
+      },
+      "ok": {
+        "zh": "搬进屋里",
+        "en": "Carry inside"
+      },
+      "rewards": {
+        "giveItems": [2915, 2401, 2115, 2115, 2115, 2115, 2115, 2115, 2123, 2123, 2123, 2123, 2111, 2111, 2539, 2409, 2409, 2409],
+        "addTags": ["heiress_pack1_got"],
+        "sms": ["heiress_sms_steward_pack1"]
+      }
+    },
+    {
+      "key": "heiress_pack1_shared",
+      "trigger": {
+        "dayMin": 4,
+        "dayMax": 5,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress", "heiress_share_on"], "tagsNone": ["heiress_neighbor_gone", "heiress_pack1_got"] },
+        "recheck": true
+      },
+      "name": {
+        "zh": "沉甸甸的包裹",
+        "en": "A Heavy Parcel"
+      },
+      "desc": {
+        "zh": "门口蹲着一只纸箱，沉得你拖不动，只好拆开了一样样往屋里搬。一瓶 XO，一只军用医疗包，罐头、猪肘塞得满满的，上头还卧着一只西瓜。字条上只有一句：「都安排好了。」多出来的一份挂在了对门的门把上。手机跟着响了一声。",
+        "en": "A carton squats by the door, too heavy to drag, so you unpack it and carry things in one at a time. A bottle of XO, a military medkit, cans and cold cuts crammed to the top, a watermelon nestled among them. The note says one thing: \"Everything is arranged.\" The extra share hangs on the doorknob across the hall. Your phone buzzes a moment later."
+      },
+      "ok": {
+        "zh": "搬进屋里",
+        "en": "Carry inside"
+      },
+      "rewards": {
+        "giveItems": [2915, 2401, 2115, 2115, 2115, 2115, 2115, 2123, 2123, 2123, 2123, 2111, 2111, 2539, 2409, 2409, 2409],
+        "addTags": ["heiress_pack1_got"],
+        "sms": ["heiress_sms_steward_pack1"]
+      }
+    },
+    {
+      "key": "heiress_pack1_lost",
+      "trigger": {
+        "dayMin": 4,
+        "dayMax": 5,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress", "heiress_share_on", "heiress_neighbor_gone"], "tagsNone": ["heiress_pack1_got"] },
+        "recheck": true
+      },
+      "name": {
+        "zh": "沉甸甸的包裹",
+        "en": "A Heavy Parcel"
+      },
+      "desc": {
+        "zh": "门口蹲着一只纸箱，沉得你拖不动，只好拆开了一样样往屋里搬。一瓶 XO，一只军用医疗包，罐头、猪肘塞得满满的，上头还卧着一只西瓜。字条上只有一句：「都安排好了。」对门的门把空着，多出来的一份，你收了回来。手机跟着响了一声。",
+        "en": "A carton squats by the door, too heavy to drag, so you unpack it and carry things in one at a time. A bottle of XO, a military medkit, cans and cold cuts crammed to the top, a watermelon nestled among them. The note says one thing: \"Everything is arranged.\" The doorknob across the hall is empty, so you take the extra share back inside. Your phone buzzes a moment later."
+      },
+      "ok": {
+        "zh": "搬进屋里",
+        "en": "Carry inside"
+      },
+      "rewards": {
+        "giveItems": [2915, 2401, 2115, 2115, 2115, 2115, 2115, 2115, 2123, 2123, 2123, 2123, 2111, 2111, 2539, 2409, 2409, 2409],
+        "addTags": ["heiress_pack1_got"],
+        "sms": ["heiress_sms_steward_pack1"]
+      }
+    },
+    {
+      "key": "heiress_rainy_night",
+      "trigger": {
+        "dayMin": 6,
+        "chance": 1,
+        "hourMin": 19,
+        "hourMax": 23,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress", "official:RAIN_ACTIVE"] },
+        "repeat": { "cooldownDays": 3 },
+        "recheck": true
+      },
+      "name": {
+        "zh": "雨夜",
+        "en": "Rainy Night"
+      },
+      "desc": {
+        "zh": "雨砸在窗上，一声比一声急。你缩在沙发角落，心口发紧，喘不上气来。你想起爸爸的话：香槟，留到最值得庆祝的那天再开。今天有什么值得庆祝的？你想不出来。",
+        "en": "Rain hammers the window, harder with every gust. You curl up in the corner of the sofa, chest tight, hardly able to breathe. You remember what Dad said: save the champagne for the day that most deserves a celebration. What is there to celebrate today? Nothing comes to mind."
+      },
+      "illustrationOf": 52725,
+      "options": [
+        {
+          "text": {
+            "zh": "开一瓶香槟",
+            "en": "Open a bottle of champagne"
+          },
+          "event": "heiress_rain_drink",
+          "requires": { "items": [{ "item": "item:heiress_champagne", "count": 1 }] }
+        },
+        {
+          "text": {
+            "zh": "忍着",
+            "en": "Hold out"
+          },
+          "event": "heiress_rain_endure"
+        },
+        {
+          "text": {
+            "zh": "给妈妈发消息",
+            "en": "Text Mom"
+          },
+          "event": "heiress_rain_mom",
+          "requires": { "tagsNone": ["heiress_mom_gone", "heiress_steward_gone"] }
+        }
+      ]
+    },
+    {
+      "key": "heiress_rain_drink",
+      "name": {
+        "zh": "开了那瓶",
+        "en": "The Bottle Opens"
+      },
+      "desc": {
+        "zh": "软木塞弹上天花板，掉下来滚到桌底。你抱着瓶子喝，气泡呛得你眼睛发酸。雨声还在，可它退到很远的地方去了。不值得庆祝的一天，你照样庆祝了。",
+        "en": "The cork flies up, bounces off the ceiling, drops and rolls under the table. You drink straight from the bottle, the fizz stinging your eyes. The rain is still there, but it has backed off a long way. A day with nothing to celebrate, and you celebrated anyway."
+      },
+      "rewards": {
+        "takeItems": ["item:heiress_champagne"],
+        "addBuffs": ["buff:heiress_tipsy"],
+        "attributes": { "morale": 50 }
+      }
+    },
+    {
+      "key": "heiress_rain_endure",
+      "name": {
+        "zh": "忍过去了",
+        "en": "Held Out"
+      },
+      "desc": {
+        "zh": "你数雨点，数到三百就重头数。手一直在抖，你把手塞到膝盖底下压着。没有人来，你也没去找谁。雨小下去的时候，你发现自己挺过来了，只是脸上有泪，不知道什么时候流的。",
+        "en": "You count the raindrops, start over at three hundred. Your hands won't stop shaking, so you tuck them under your knees. Nobody comes, and you go to nobody. When the rain thins out, you find you got through it. Your face is wet. You don't know when that started."
+      },
+      "rewards": {
+        "attributes": { "morale": -8 },
+        "script": "heiress.actions"
+      }
+    },
+    {
+      "key": "heiress_rain_mom",
+      "name": {
+        "zh": "妈妈在",
+        "en": "Mom Is Here"
+      },
+      "desc": {
+        "zh": "你的手指在屏幕上悬了很久，最后只打下一句：「妈，我害怕。」发出去。回信来得比你想的快：「妈妈在。宝贝，妈妈在。」你把这一句读了一遍又一遍，雨声像是小了。",
+        "en": "Your thumb hovers over the screen for a long time. In the end you type only this: \"Mom, I'm scared.\" Send. The reply comes sooner than you expected: \"Mom's here. Baby, Mom's here.\" You read it over and over, and the rain seems to ease."
+      },
+      "rewards": {
+        "attributes": { "morale": 3 },
+        "sms": ["heiress_sms_mom_reply"]
+      }
+    },
+    {
+      "key": "heiress_pack2",
+      "trigger": {
+        "dayMin": 9,
+        "dayMax": 10,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress"], "tagsNone": ["heiress_share_on", "heiress_pack2_got"] },
+        "recheck": true
+      },
+      "name": {
+        "zh": "轻了一些的包裹",
+        "en": "A Lighter Parcel"
+      },
+      "desc": {
+        "zh": "门口的纸箱比上次小了一圈，你掂了掂，一只手就能提起来。军用医疗包、复合维生素、罐头、两罐槐花蜂蜜、几包压缩饼干，酒没有了。字条上的字写得比往常急：「路上不太平，东西少了些。」手机跟着响了一声。",
+        "en": "The carton at the door is smaller than last time. You heft it; one hand lifts it now. A military medkit, multivitamins, cans, two jars of honey, a few packs of hardtack. No cognac this time. The note is written in a hurry: \"The roads aren't safe, so there's less this time.\" Your phone buzzes a moment later."
+      },
+      "ok": {
+        "zh": "拆开纸箱",
+        "en": "Open the box"
+      },
+      "rewards": {
+        "giveItems": [2401, 2402, 2402, 2115, 2115, 2115, 2115, 2115, 2123, 2123, 2123, 2146, 2146, 2101, 2101],
+        "addTags": ["heiress_pack2_got"],
+        "sms": ["heiress_sms_steward_pack2"]
+      }
+    },
+    {
+      "key": "heiress_pack2_shared",
+      "trigger": {
+        "dayMin": 9,
+        "dayMax": 10,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress", "heiress_share_on"], "tagsNone": ["heiress_neighbor_gone", "heiress_pack2_got"] },
+        "recheck": true
+      },
+      "name": {
+        "zh": "轻了一些的包裹",
+        "en": "A Lighter Parcel"
+      },
+      "desc": {
+        "zh": "门口的纸箱比上次小了一圈，你掂了掂，一只手就能提起来。军用医疗包、复合维生素、罐头、两罐槐花蜂蜜、几包压缩饼干，酒没有了。字条上的字写得比往常急：「路上不太平，东西少了些。」多出来的一份挂在了对门的门把上。手机跟着响了一声。",
+        "en": "The carton at the door is smaller than last time. You heft it; one hand lifts it now. A military medkit, multivitamins, cans, two jars of honey, a few packs of hardtack. No cognac this time. The note is written in a hurry: \"The roads aren't safe, so there's less this time.\" The extra share hangs on the doorknob across the hall. Your phone buzzes a moment later."
+      },
+      "ok": {
+        "zh": "拆开纸箱",
+        "en": "Open the box"
+      },
+      "rewards": {
+        "giveItems": [2401, 2402, 2402, 2115, 2115, 2115, 2115, 2123, 2123, 2123, 2146, 2146, 2101, 2101],
+        "addTags": ["heiress_pack2_got"],
+        "sms": ["heiress_sms_steward_pack2"]
+      }
+    },
+    {
+      "key": "heiress_pack2_lost",
+      "trigger": {
+        "dayMin": 9,
+        "dayMax": 10,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress", "heiress_share_on", "heiress_neighbor_gone"], "tagsNone": ["heiress_pack2_got"] },
+        "recheck": true
+      },
+      "name": {
+        "zh": "轻了一些的包裹",
+        "en": "A Lighter Parcel"
+      },
+      "desc": {
+        "zh": "门口的纸箱比上次小了一圈，你掂了掂，一只手就能提起来。军用医疗包、复合维生素、罐头、两罐槐花蜂蜜、几包压缩饼干，酒没有了。字条上的字写得比往常急：「路上不太平，东西少了些。」对门的门把空着，多出来的一份，你收了回来。手机跟着响了一声。",
+        "en": "The carton at the door is smaller than last time. You heft it; one hand lifts it now. A military medkit, multivitamins, cans, two jars of honey, a few packs of hardtack. No cognac this time. The note is written in a hurry: \"The roads aren't safe, so there's less this time.\" The doorknob across the hall is empty, so you take the extra share back inside. Your phone buzzes a moment later."
+      },
+      "ok": {
+        "zh": "拆开纸箱",
+        "en": "Open the box"
+      },
+      "rewards": {
+        "giveItems": [2401, 2402, 2402, 2115, 2115, 2115, 2115, 2115, 2123, 2123, 2123, 2146, 2146, 2101, 2101],
+        "addTags": ["heiress_pack2_got"],
+        "sms": ["heiress_sms_steward_pack2"]
+      }
+    },
+    {
+      "key": "heiress_mirror",
+      "trigger": {
+        "dayMin": 12,
+        "dayMax": 12,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress"] }
+      },
+      "name": {
+        "zh": "镜子",
+        "en": "The Mirror"
+      },
+      "desc": {
+        "zh": "镜子里的那个人，发根长出来两指长，指甲缝里嵌着黑泥，手背上有道划痕。墙角那箱晚礼服很久没有打开了。你盯着她看了很久，她也看着你。这个人，你认得吗？",
+        "en": "The person in the mirror has two inches of dark roots, soil packed under the nails, a scratch across the back of one hand. The suitcase of gowns in the corner hasn't been opened in a long time. You stare at her for a long time. She stares back. Do you know her?"
+      },
+      "illustrationOf": 51725,
+      "options": [
+        {
+          "text": {
+            "zh": "这才是我",
+            "en": "This is me"
+          },
+          "event": "heiress_mirror_accept"
+        },
+        {
+          "text": {
+            "zh": "我不认识她",
+            "en": "I don't know her"
+          },
+          "event": "heiress_mirror_deny"
+        }
+      ]
+    },
+    {
+      "key": "heiress_mirror_accept",
+      "name": {
+        "zh": "这才是我",
+        "en": "This Is Me"
+      },
+      "desc": {
+        "zh": "你抬手把碎发别到耳后，指甲缝里的泥没有去抠。这是一双干过活的手。晚宴上那个让人替她提裙摆的人，就留在晚宴上吧。你对镜子里的人点了点头。",
+        "en": "You tuck the loose hair behind your ear and leave the soil under your nails. These are hands that have done work. The girl at the gala who had someone else hold her train can stay at the gala. You nod at the person in the mirror."
+      },
+      "rewards": {
+        "counter": { "key": "tough", "add": 1 }
+      }
+    },
+    {
+      "key": "heiress_mirror_deny",
+      "name": {
+        "zh": "我不认识她",
+        "en": "I Don't Know Her"
+      },
+      "desc": {
+        "zh": "你别开脸，用袖子把镜面擦糊。那不是你。你是香槟酒庄的小姐，是要上台讲话的人，手是用来举杯子的。你在屋里站了一会儿，把脸洗了又洗，没敢再看镜子。",
+        "en": "You turn away and smear the glass with your sleeve. That isn't you. You're the daughter of a champagne house, the one who was meant to take the stage; your hands are for raising a glass. You stand there a while, wash your face again and again, and don't dare look back at the mirror."
+      },
+      "rewards": {
+        "attributes": { "morale": -5 },
+        "counter": { "key": "escape", "add": 1 }
+      }
+    },
+    {
+      "key": "heiress_pack3",
+      "trigger": {
+        "dayMin": 14,
+        "dayMax": 15,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress"], "tagsNone": ["heiress_share_on", "heiress_pack3_got"] },
+        "recheck": true
+      },
+      "name": {
+        "zh": "又轻了一些",
+        "en": "Lighter Still"
+      },
+      "desc": {
+        "zh": "这一次的箱子，你一只手就拎进了屋。军用医疗包、抗生素、两包茶叶，罐头和饼干比上次又少了。字条上的字有点抖：「老爷把海边的房子卖了。」小时候每个夏天，你都在那栋房子里。手机跟着响了一声。",
+        "en": "This time you carry the box inside with one hand. A military medkit, antibiotics, two packets of loose tea; fewer cans and hardtack than last time. The handwriting on the note trembles: \"Your father has sold the house by the sea.\" Every summer when you were small, you were in that house. Your phone buzzes a moment later."
+      },
+      "ok": {
+        "zh": "拎进屋里",
+        "en": "Bring inside"
+      },
+      "rewards": {
+        "giveItems": [2401, 2405, 2405, 2169, 2169, 2115, 2115, 2115, 2115, 2101, 2101, 2101],
+        "addTags": ["heiress_pack3_got"],
+        "sms": ["heiress_sms_steward_pack3"]
+      }
+    },
+    {
+      "key": "heiress_pack3_shared",
+      "trigger": {
+        "dayMin": 14,
+        "dayMax": 15,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress", "heiress_share_on"], "tagsNone": ["heiress_neighbor_gone", "heiress_pack3_got"] },
+        "recheck": true
+      },
+      "name": {
+        "zh": "又轻了一些",
+        "en": "Lighter Still"
+      },
+      "desc": {
+        "zh": "这一次的箱子，你一只手就拎进了屋。军用医疗包、抗生素、两包茶叶，罐头和饼干比上次又少了。字条上的字有点抖：「老爷把海边的房子卖了。」小时候每个夏天，你都在那栋房子里。多出来的一份挂在了对门的门把上。手机跟着响了一声。",
+        "en": "This time you carry the box inside with one hand. A military medkit, antibiotics, two packets of loose tea; fewer cans and hardtack than last time. The handwriting on the note trembles: \"Your father has sold the house by the sea.\" Every summer when you were small, you were in that house. The extra share hangs on the doorknob across the hall. Your phone buzzes a moment later."
+      },
+      "ok": {
+        "zh": "拎进屋里",
+        "en": "Bring inside"
+      },
+      "rewards": {
+        "giveItems": [2401, 2405, 2405, 2169, 2169, 2115, 2115, 2115, 2101, 2101, 2101],
+        "addTags": ["heiress_pack3_got"],
+        "sms": ["heiress_sms_steward_pack3"]
+      }
+    },
+    {
+      "key": "heiress_pack3_lost",
+      "trigger": {
+        "dayMin": 14,
+        "dayMax": 15,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress", "heiress_share_on", "heiress_neighbor_gone"], "tagsNone": ["heiress_pack3_got"] },
+        "recheck": true
+      },
+      "name": {
+        "zh": "又轻了一些",
+        "en": "Lighter Still"
+      },
+      "desc": {
+        "zh": "这一次的箱子，你一只手就拎进了屋。军用医疗包、抗生素、两包茶叶，罐头和饼干比上次又少了。字条上的字有点抖：「老爷把海边的房子卖了。」小时候每个夏天，你都在那栋房子里。对门的门把空着，多出来的一份，你收了回来。手机跟着响了一声。",
+        "en": "This time you carry the box inside with one hand. A military medkit, antibiotics, two packets of loose tea; fewer cans and hardtack than last time. The handwriting on the note trembles: \"Your father has sold the house by the sea.\" Every summer when you were small, you were in that house. The doorknob across the hall is empty, so you take the extra share back inside. Your phone buzzes a moment later."
+      },
+      "ok": {
+        "zh": "拎进屋里",
+        "en": "Bring inside"
+      },
+      "rewards": {
+        "giveItems": [2401, 2405, 2405, 2169, 2169, 2115, 2115, 2115, 2115, 2101, 2101, 2101],
+        "addTags": ["heiress_pack3_got"],
+        "sms": ["heiress_sms_steward_pack3"]
+      }
+    },
+    {
+      "key": "heiress_pack4",
+      "trigger": {
+        "dayMin": 18,
+        "dayMax": 19,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress"], "tagsNone": ["heiress_share_on", "heiress_pack4_got"] },
+        "recheck": true
+      },
+      "name": {
+        "zh": "薄薄的一只包裹",
+        "en": "A Thin Parcel"
+      },
+      "desc": {
+        "zh": "门口的包裹薄薄的，一只手就抱住了。几只午餐肉罐头，两盒强效镇定剂，一瓶复合维生素。你把箱子翻过来抖了抖，确实没有了。字条很短：「这次只凑到这些。」手机跟着响了一声。你抱着箱子，在门口站了很久。",
+        "en": "The parcel at the door is thin; one arm is enough to hold it. A few cans of luncheon meat, two boxes of strong sedative, a bottle of multivitamins. You turn the box over and shake it. Nothing more. The note is short: \"This is all I could scrape together this time.\" Your phone buzzes a moment later. You stand in the doorway a long time, holding the box."
+      },
+      "ok": {
+        "zh": "抱进屋里",
+        "en": "Take it in"
+      },
+      "rewards": {
+        "giveItems": [2115, 2115, 2115, 2409, 2409, 2402],
+        "addTags": ["heiress_pack4_got"],
+        "sms": ["heiress_sms_steward_pack4"]
+      }
+    },
+    {
+      "key": "heiress_pack4_shared",
+      "trigger": {
+        "dayMin": 18,
+        "dayMax": 19,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress", "heiress_share_on"], "tagsNone": ["heiress_neighbor_gone", "heiress_pack4_got"] },
+        "recheck": true
+      },
+      "name": {
+        "zh": "薄薄的一只包裹",
+        "en": "A Thin Parcel"
+      },
+      "desc": {
+        "zh": "门口的包裹薄薄的，一只手就抱住了。几只午餐肉罐头，两盒强效镇定剂，一瓶复合维生素。你把箱子翻过来抖了抖，确实没有了。字条很短：「这次只凑到这些。」多出来的一份挂在了对门的门把上。手机跟着响了一声。你抱着箱子，在门口站了很久。",
+        "en": "The parcel at the door is thin; one arm is enough to hold it. A few cans of luncheon meat, two boxes of strong sedative, a bottle of multivitamins. You turn the box over and shake it. Nothing more. The note is short: \"This is all I could scrape together this time.\" The extra share hangs on the doorknob across the hall. Your phone buzzes a moment later. You stand in the doorway a long time, holding the box."
+      },
+      "ok": {
+        "zh": "抱进屋里",
+        "en": "Take it in"
+      },
+      "rewards": {
+        "giveItems": [2115, 2115, 2409, 2409, 2402],
+        "addTags": ["heiress_pack4_got"],
+        "sms": ["heiress_sms_steward_pack4"]
+      }
+    },
+    {
+      "key": "heiress_pack4_lost",
+      "trigger": {
+        "dayMin": 18,
+        "dayMax": 19,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress", "heiress_share_on", "heiress_neighbor_gone"], "tagsNone": ["heiress_pack4_got"] },
+        "recheck": true
+      },
+      "name": {
+        "zh": "薄薄的一只包裹",
+        "en": "A Thin Parcel"
+      },
+      "desc": {
+        "zh": "门口的包裹薄薄的，一只手就抱住了。几只午餐肉罐头，两盒强效镇定剂，一瓶复合维生素。你把箱子翻过来抖了抖，确实没有了。字条很短：「这次只凑到这些。」对门的门把空着，多出来的一份，你收了回来。手机跟着响了一声。你抱着箱子，在门口站了很久。",
+        "en": "The parcel at the door is thin; one arm is enough to hold it. A few cans of luncheon meat, two boxes of strong sedative, a bottle of multivitamins. You turn the box over and shake it. Nothing more. The note is short: \"This is all I could scrape together this time.\" The doorknob across the hall is empty, so you take the extra share back inside. Your phone buzzes a moment later. You stand in the doorway a long time, holding the box."
+      },
+      "ok": {
+        "zh": "抱进屋里",
+        "en": "Take it in"
+      },
+      "rewards": {
+        "giveItems": [2115, 2115, 2115, 2409, 2409, 2402],
+        "addTags": ["heiress_pack4_got"],
+        "sms": ["heiress_sms_steward_pack4"]
+      }
+    },
+    {
+      "key": "heiress_last_route",
+      "trigger": {
+        "dayMin": 21,
+        "dayMax": 22,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress"] }
+      },
+      "name": {
+        "zh": "最后的通道",
+        "en": "The Last Route"
+      },
+      "desc": {
+        "zh": "手机震了，是陈伯：「老爷把能变的都变成了东西。这条路，快断了。」你盯着「快断了」三个字看了很久，回了个「好」。房子、酒窖、酒店，一样一样都变成了门口的纸箱，送到你手上。往后，要靠自己了。",
+        "en": "The phone buzzes. Uncle Chen: \"Your father has turned everything he could into supplies. This route is almost cut off.\" You stare at \"almost cut off\" for a long time and text back: \"Okay.\" The houses, the cellars, the hotels, one by one they have become the cartons at your door. From here on, you're on your own."
+      },
+      "rewards": {
+        "attributes": { "morale": -10 },
+        "addTags": ["heiress_route_cut"],
+        "sms": ["heiress_sms_steward_route"]
+      }
+    },
+    {
+      "key": "heiress_mom_letter",
+      "trigger": {
+        "dayMin": 23,
+        "dayMax": 24,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress"] }
+      },
+      "name": {
+        "zh": "妈妈的最后一条消息",
+        "en": "Mom's Last Message"
+      },
+      "desc": {
+        "zh": "妈妈的信你看完了三遍。温室的新苗都活着，爸爸不是不心疼。最后一句你没法跳过去：「别等我们，好好活。」输入框的光标一闪一闪。你有一肚子的话，也有一句最省事的谎。",
+        "en": "You've read Mom's letter three times. The seedlings in the greenhouse are alive; Dad does care, in his way. The last line won't let you skip it: \"Don't wait for us. Live well.\" The cursor blinks in the reply box. You have a bellyful of things to say, and one very convenient lie."
+      },
+      "options": [
+        {
+          "text": {
+            "zh": "回一句：我很好",
+            "en": "Reply: I'm fine"
+          },
+          "event": "heiress_mom_short"
+        },
+        {
+          "text": {
+            "zh": "写一封长信",
+            "en": "Write a long letter"
+          },
+          "event": "heiress_mom_long"
+        }
+      ]
+    },
+    {
+      "key": "heiress_mom_short",
+      "name": {
+        "zh": "我很好",
+        "en": "I'm Fine"
+      },
+      "desc": {
+        "zh": "你打了一句：「妈，我很好，你们保重。」按了发送。这句话有一半是真的：你还活着，饭也好好吃着。另一半不是真的，只是不想让他们担心。手机安静下来，你把它扣在桌上，起身去找点活干。",
+        "en": "You type one line: \"Mom, I'm fine. Take care of yourselves.\" Send. Half of it is true: you're alive, and you eat your meals. The other half isn't true; it's only so they won't worry. The phone goes quiet. You turn it face-down and get up to find something to do."
+      },
+      "rewards": {
+        "attributes": { "morale": 5 },
+        "addTags": ["heiress_mom_gone"]
+      }
+    },
+    {
+      "key": "heiress_mom_long",
+      "name": {
+        "zh": "没发出去的信",
+        "en": "The Unsent Letter"
+      },
+      "desc": {
+        "zh": "你写了很久。写晚宴，写下雨的晚上，写对门的人，写自己这一个月是怎么过的。删了又写，写了又删，手都酸了还没写完。最后你盯着输入框里那一大段字，一个字都没有发出去。",
+        "en": "You write for a long time. About the gala, the rainy nights, the neighbor across the hall, how you got through this month. Delete, rewrite, rewrite, delete; your hand aches and it still isn't done. In the end you stare at the long block of text in the box, and not one word of it gets sent."
+      },
+      "rewards": {
+        "attributes": { "morale": -5 },
+        "addTags": ["heiress_mom_gone"]
+      }
+    },
+    {
+      "key": "heiress_pearls",
+      "trigger": {
+        "dayMin": 25,
+        "dayMax": 26,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress"], "tagsNone": ["heiress_pearls_traded"] },
+        "recheck": true
+      },
+      "name": {
+        "zh": "珍珠项链",
+        "en": "The Pearl Necklace"
+      },
+      "desc": {
+        "zh": "有人托话过来：听说你有一条珍珠项链，他愿意拿物资来换，医疗包、抗生素、罐头，给得很足。那是妈妈的珍珠，出国前她亲手替你戴上的。你想起她说过，珍珠要贴着皮肤养。",
+        "en": "Word reaches you through someone: he's heard you have a pearl necklace, and he'll pay in supplies for it. Medkits, antibiotics, canned food, and plenty of each. Those are Mom's pearls; she fastened them on you herself before you went abroad. You remember her saying that pearls have to be worn against the skin."
+      },
+      "options": [
+        {
+          "text": {
+            "zh": "换物资",
+            "en": "Trade it for supplies"
+          },
+          "event": "heiress_pearls_sold",
+          "requires": { "items": [{ "item": "item:heiress_pearls", "count": 1 }] }
+        },
+        {
+          "text": {
+            "zh": "留着",
+            "en": "Keep it"
+          },
+          "event": "heiress_pearls_kept"
+        }
+      ]
+    },
+    {
+      "key": "heiress_pearls_sold",
+      "name": {
+        "zh": "换了物资",
+        "en": "Traded for Supplies"
+      },
+      "desc": {
+        "zh": "项链从你手里递过去，换回来两只军用医疗包、三盒抗生素，还有一堆罐头和饼干，够吃小半个月。东西确实很足。你数了两遍，数得很仔细，好像数清楚了就不亏。锁骨上凉了一块，你没有去摸。",
+        "en": "The necklace passes out of your hand. In return: two military medkits, three boxes of antibiotics, a pile of cans and hardtack, nearly half a month of food. It is a generous price. You count it all twice, carefully, as if counting made it even. A patch of skin below your collarbone feels cold. You don't touch it."
+      },
+      "ok": {
+        "zh": "清点物资",
+        "en": "Count supplies"
+      },
+      "rewards": {
+        "takeItems": ["item:heiress_pearls"],
+        "giveItems": [2401, 2401, 2405, 2405, 2405, 2115, 2115, 2115, 2115, 2115, 2115, 2115, 2115, 2123, 2123, 2123, 2101, 2101, 2101, 2101],
+        "addTags": ["heiress_pearls_sold"]
+      }
+    },
+    {
+      "key": "heiress_pearls_kept",
+      "name": {
+        "zh": "回绝了",
+        "en": "Turned Down"
+      },
+      "desc": {
+        "zh": "你让人带话回去：不换。那些物资有多实在，你比谁都清楚，所以这一句你说得很慢。对方没有再劝。你关上门，屋里安静下来，你有一点后悔，又觉得只能这样。",
+        "en": "You send word back: it's not for trade. How real those supplies would have been, you know better than anyone, so you say it slowly. He doesn't press. You shut the door. The room goes quiet. Part of you regrets it; part of you knows it was the only way."
+      },
+      "rewards": {
+        "attributes": { "morale": -5 },
+        "addTags": ["heiress_pearls_kept"]
+      }
+    },
+    {
+      "key": "heiress_empty_parcel",
+      "trigger": {
+        "dayMin": 27,
+        "dayMax": 28,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress"] }
+      },
+      "name": {
+        "zh": "空包裹",
+        "en": "The Empty Parcel"
+      },
+      "desc": {
+        "zh": "门口只有一只信封，扁的，里面什么都没有。字条上只有一句：「小姐，对不起。」你把信封翻过来，又翻回去，摸遍了每一道折缝。字条上没有让你写单子，也没有说下一次。你在门口站了很久，一个人也没有来。",
+        "en": "By the door there is only an envelope, flat, with nothing inside. The note says one thing: \"Miss, I'm sorry.\" You turn the envelope over and over, feel along every seam. The note doesn't ask you to write a list this time, and gives no word of a next time. You stand at the door a long time. No one comes."
+      },
+      "rewards": {
+        "attributes": { "morale": -10 },
+        "addTags": ["heiress_steward_gone"],
+        "sms": ["heiress_sms_steward_sorry"]
+      }
+    },
+    {
+      "key": "heiress_diy",
+      "trigger": {
+        "dayMin": 29,
+        "dayMax": 30,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress"] }
+      },
+      "name": {
+        "zh": "靠自己",
+        "en": "On My Own"
+      },
+      "desc": {
+        "zh": "门口已经两天没有东西了。你数了数剩下的罐头，又把妈妈信里「新苗都活着」那一句读了一遍。从前有人替你浇水、替你做饭、替你把一切都送到手上，现在这条路断了。你学的是园艺。往后要吃的，自己种；要用的，自己做。",
+        "en": "Nothing has come to the door for two days. You count the cans you have left, then read Mom's line in her letter once more: the greenhouse seedlings are alive. There used to be someone to water for you, to cook for you, to put everything in your hands. That route is cut now. You studied horticulture. From here on, what you eat, you grow; what you use, you make."
+      },
+      "illustrationOf": 10206,
+      "task": {
+        "hours": 168,
+        "conditions": { "tagsAll": ["heiress_diy_h1", "heiress_diy_c2"] },
+        "info": { "zh": "收获 1 次自己种的东西，亲手制作 2 次", "en": "Harvest something you grew once, and craft twice by hand" },
+        "resultDesc": {
+          "zh": "这一次，从下种到收获，都是你一个人的事。亲手做出来的东西不好看，可是能用。你盯着自己的手看了一会儿，手背上那道划痕已经淡了。没有人送，也没有人替，这两样都是从你手里长出来的。",
+          "en": "This time, from sowing to harvest, it was all you. The things you made by hand are not pretty, but they work. You study your own hands for a while; the scratch on the back of one has faded. Nobody delivered these, nobody stood in. Both of them grew out of your hands."
+        },
+        "failRewards": { "attributes": { "morale": -5 }, "counter": { "key": "escape", "add": 1 }, "addTags": ["heiress_diy_failed"], "removeTags": ["heiress_diy_open", "heiress_diy_h1"] }
+      },
+      "rewards": {
+        "attributes": { "morale": 10 },
+        "counter": { "key": "tough", "add": 2 },
+        "addTags": ["heiress_diy_done"],
+        "removeTags": ["heiress_diy_open"]
+      }
+    },
+    {
+      "key": "heiress_neighbor_gift",
+      "trigger": {
+        "dayMin": 30,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress", "heiress_diy_done", "heiress_share_on"], "tagsNone": ["heiress_neighbor_gone"] },
+        "recheck": true
+      },
+      "name": {
+        "zh": "对门的回礼",
+        "en": "A Gift in Return from Across the Hall"
+      },
+      "desc": {
+        "zh": "门把上挂着一只吊篮。你愣了一下才想起来，你让陈伯多备的那一份，从前都挂在对门的门把上。这一回，篮子里是两罐午餐肉罐头、三罐黄桃罐头，没有字条。对门那扇门关着，里头有动静。你把篮子提进屋，手上还留着罐头沉沉的分量。",
+        "en": "A basket hangs on your doorknob. It takes you a moment to remember: the share you asked Uncle Chen to add always used to hang on the doorknob across the hall. This time the basket holds two cans of luncheon meat and three cans of yellow peaches, and no note. The door across the hall is shut; there's a sound inside. You carry the basket in, and the heavy feel of the cans stays on your hands."
+      },
+      "illustrationOf": 40531,
+      "ok": {
+        "zh": "收下回礼",
+        "en": "Take the gift"
+      },
+      "rewards": {
+        "giveItems": [2115, 2115, 2123, 2123, 2123],
+        "attributes": { "morale": 10 }
+      }
+    },
+    {
+      "key": "heiress_quiet_evening",
+      "trigger": {
+        "dayMin": 34,
+        "dayMax": 35,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress"] }
+      },
+      "name": {
+        "zh": "没有快递的夜晚",
+        "en": "An Evening Without Parcels"
+      },
+      "desc": {
+        "zh": "屋里静得出奇，门口一连好几天什么都没送来。你把晾干的香槟色晚礼服重新抖开，裙摆上那几片干掉的彩带簌簌落在地板上。晚饭是自己做的，味道一般，但够热。你站着看了一会儿这条裙子。",
+        "en": "The flat is unusually quiet; nothing has arrived at the door for days. You shake out the champagne gown; the last dry streamers flutter to the floor. Dinner was your own cooking—plain, but hot. You stand looking at the dress for a while."
+      },
+      "options": [
+        {
+          "text": {
+            "zh": "叠好压进箱底",
+            "en": "Fold it away"
+          },
+          "event": "heiress_quiet_fold"
+        },
+        {
+          "text": {
+            "zh": "披着坐一会儿",
+            "en": "Wear it a while"
+          },
+          "event": "heiress_quiet_wear"
+        }
+      ]
+    },
+    {
+      "key": "heiress_quiet_fold",
+      "name": {
+        "zh": "压进箱底",
+        "en": "Folded Away"
+      },
+      "desc": {
+        "zh": "你把香槟色礼服仔细叠齐，压到箱子最底下，又拿扫帚把地上的彩带扫干净。明天还要浇水、检查门窗。晚宴是真的散了，现在过的是你自己的日子。",
+        "en": "You fold the champagne gown neatly and lay it at the bottom of the suitcase, then sweep the streamers off the floor. Tomorrow there is watering to do and doors to check. The gala really is over; this life is yours now."
+      },
+      "rewards": {
+        "counter": { "key": "tough", "add": 1 }
+      }
+    },
+    {
+      "key": "heiress_quiet_wear",
+      "name": {
+        "zh": "披着坐一会儿",
+        "en": "Worn for a While"
+      },
+      "desc": {
+        "zh": "你把裙子披在肩上，在沙发角缩了一会儿。缎面还是凉滑的，好像还能闻到一点香槟和香水的余味。你就这样坐到夜深，假装外头还是晚宴散场前的那条街。",
+        "en": "You drape the gown over your shoulders and curl up in the corner of the sofa. The satin is still cool and smooth, holding a faint trace of champagne and perfume. You sit like that deep into the night, pretending the street outside is still waiting for the gala to end."
+      },
+      "rewards": {
+        "attributes": { "morale": 5 },
+        "counter": { "key": "escape", "add": 1 }
+      }
+    },
+    {
+      "key": "heiress_last_bottle",
+      "trigger": {
+        "dayMin": 38,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress"], "tagsNone": ["heiress_diy_open"] },
+        "recheck": true
+      },
+      "name": {
+        "zh": "留到最后的那瓶",
+        "en": "The Last Bottle"
+      },
+      "desc": {
+        "zh": "你打开墙角那箱晚礼服，香槟色那条还在。爸爸说过：香槟，留到最值得庆祝的那天再开。你扳着手指数了数这一个多月：陈伯的通道断了，妈妈的信停在了最后一句，你一个人撑到了今天。这算不算最值得庆祝的一天？",
+        "en": "You open the suitcase of gowns in the corner; the champagne one is still there. Dad said: save the champagne for the day that most deserves a celebration. You count off this past month and more on your fingers. Uncle Chen's route is cut, Mom's letter stopped at its last line, and you have made it to today on your own. Does today count as the day that most deserves a celebration?"
+      },
+      "options": [
+        {
+          "text": {
+            "zh": "一个人喝",
+            "en": "Drink alone"
+          },
+          "event": "heiress_finale_alone",
+          "requires": { "items": [{ "item": "item:heiress_champagne", "count": 1 }] }
+        },
+        {
+          "text": {
+            "zh": "和对门的人喝",
+            "en": "Drink with the neighbor across the hall"
+          },
+          "event": "heiress_finale_shared",
+          "requires": { "items": [{ "item": "item:heiress_champagne", "count": 1 }], "tagsAll": ["heiress_neighbor_close"], "tagsNone": ["heiress_neighbor_gone"] }
+        },
+        {
+          "text": {
+            "zh": "不开了",
+            "en": "Don't open it"
+          },
+          "event": "heiress_finale_keep"
+        }
+      ]
+    },
+    {
+      "key": "heiress_finale_alone",
+      "name": {
+        "zh": "一个人喝",
+        "en": "Drinking Alone"
+      },
+      "desc": {
+        "zh": "从前这种场合，有人替你开瓶，有人替你递杯子。这一回你自己拧开铁丝，软木塞闷闷地响了一声。你对着空屋子举了举瓶：「爸，妈，敬你们。」酒很凉，屋子很静。一个人喝，也是庆祝。",
+        "en": "At occasions like this there used to be someone to open the bottle and someone to hand you a glass. This time you untwist the wire yourself; the cork gives a muffled pop. You raise the bottle to the empty room: \"Dad, Mom, this is to you.\" The wine is cold. The room is quiet. Drinking alone counts as celebrating too."
+      },
+      "rewards": {
+        "takeItems": ["item:heiress_champagne"],
+        "addBuffs": ["buff:heiress_tipsy"],
+        "attributes": { "morale": 30 },
+        "script": "heiress.finale"
+      }
+    },
+    {
+      "key": "heiress_finale_shared",
+      "name": {
+        "zh": "和对门的人喝",
+        "en": "Drinking with the Neighbor Across the Hall"
+      },
+      "desc": {
+        "zh": "你敲了对门的门，瓶子藏在身后。他看了你一眼，让开身子。没有杯子，他把两只茶缸洗了洗。你倒酒，泡沫漫过缸口，流到了手背上。你们没有多说话，茶缸碰在一起，声音很脆。这一天，是两个人一起庆祝的。",
+        "en": "You knock on the door across the hall, the bottle hidden behind your back. He looks at you, then steps aside. There are no glasses; he rinses out two mugs. You pour, the foam climbs over the rim and runs down the back of your hand. Neither of you says much. The mugs knock together with a bright clink. Today there were two of you celebrating."
+      },
+      "rewards": {
+        "takeItems": ["item:heiress_champagne"],
+        "addBuffs": ["buff:heiress_tipsy"],
+        "attributes": { "morale": 50 },
+        "script": "heiress.finale"
+      }
+    },
+    {
+      "key": "heiress_finale_keep",
+      "name": {
+        "zh": "不开了",
+        "en": "Not Opening It"
+      },
+      "desc": {
+        "zh": "你把箱子合上了。不开了。最值得庆祝的那天还没到，你愿意这样信着：往后还有更好的日子。不管柜子里还剩几瓶，还是早就一瓶不剩，爸爸这句话你总算是听懂了。今天就这样过，明天也这样过。",
+        "en": "You close the suitcase. Not opening it. The day that most deserves a celebration hasn't come yet, and you choose to believe that: better days are still ahead. Whether a few bottles are left in the cabinet or none at all, you finally understand what Dad meant. Today will pass like this, and so will tomorrow."
+      },
+      "rewards": {
+        "attributes": { "morale": 15 },
+        "script": "heiress.finale"
+      }
+    },
+    {
+      "key": "heiress_windowsill_kept",
+      "trigger": {
+        "dayMin": 41,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress", "heiress_finale_done"], "tagsNone": ["heiress_pearls_sold", "heiress_pearls_traded"] },
+        "recheck": true
+      },
+      "name": {
+        "zh": "窗台",
+        "en": "The Windowsill"
+      },
+      "desc": {
+        "zh": "你把几粒花种按进窗台上的花盆里，浇了水。家里的温室有花匠侍弄，这里只有一扇窗，可你学过这个，知道它们会醒。你想起出国那天，妈妈替你戴上珍珠的样子，她的手在你颈后停了一下。你把花盆往光里挪了挪。往后的事，一件一件来。",
+        "en": "You press a few flower seeds into a pot on the windowsill and water them. The greenhouse at home had a gardener; here there is only one window, but you studied this, and you know they will wake. You remember the day you went abroad, the way Mom fastened the pearls on you, her hand pausing a moment at the back of your neck. You nudge the pot toward the light. Whatever comes next, one thing at a time."
+      },
+      "rewards": {
+        "attributes": { "morale": 10 },
+        "addTags": ["heiress_story_done"]
+      }
+    },
+    {
+      "key": "heiress_windowsill_sold",
+      "trigger": {
+        "dayMin": 41,
+        "chance": 1,
+        "protagonists": ["card:evening_dress"],
+        "conditions": { "tagsAll": ["heiress", "heiress_finale_done"], "tagsAny": ["heiress_pearls_sold", "heiress_pearls_traded"] },
+        "recheck": true
+      },
+      "name": {
+        "zh": "窗台",
+        "en": "The Windowsill"
+      },
+      "desc": {
+        "zh": "你把几粒花种按进窗台上的花盆里，浇了水。家里的温室有花匠侍弄，这里只有一扇窗，可你学过这个，知道它们会醒。锁骨上空空的，这一回你抬手摸了一下，又把手放了下来。你把花盆往光里挪了挪。往后的事，一件一件来。",
+        "en": "You press a few flower seeds into a pot on the windowsill and water them. The greenhouse at home had a gardener; here there is only one window, but you studied this, and you know they will wake. Your collarbone is bare. This time you do touch it, then let your hand fall. You nudge the pot toward the light. Whatever comes next, one thing at a time."
+      },
+      "rewards": {
+        "attributes": { "morale": 10 },
+        "addTags": ["heiress_story_done"]
+      }
+    }
+  ]
+}

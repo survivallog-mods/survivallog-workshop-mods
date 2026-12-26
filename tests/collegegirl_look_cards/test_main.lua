@@ -1,0 +1,52 @@
+local CARD = "card:evening_dress"
+
+reset(); stub.protagonist = CARD; reload_main()
+fire("game_start", { turn = 0, reason = "new" })
+eq(tag.has("heiress_init"), true, "接线：开局初始化"); eq(#called("sms.send"), 2, "两条开场短信")
+eq(#called("inv.add"), 0, "开局不静默塞物")
+fire("hour_start", { day = 0, hour = 1 })
+eq(tag.has("heiress_t4"), true, "接线：整点推进")
+
+-- 接线：家里开柜 -> 关柜弹出晚宴手包窗口
+fire("container_open", { explore = false, first_time = true, furniture = 1001, map = 1 })
+eq(tag.has("heiress_bag_spotted"), true, "接线：家里开柜发现手包")
+fire("action_done", { kind = "furniture", completed = false })
+eq(#stub.ui_open, 1, "接线：关柜后弹出晚宴手包窗")
+eq(stub.ui_open[1][1], "heiress_bag")
+
+reset(); stub.protagonist = CARD; stub.day = 20; reload_main()
+fire("hour_start", { day = 20, hour = 9 })
+eq(#called("inv.add"), 0, "旧档：没有开局就什么都不发"); eq(#called("buff.add"), 0)
+
+reset(); stub.protagonist = CARD; tag.add("heiress"); reload_main()
+fire("riot_start", {})
+eq(stub.hints[1][1], "heiress_talk_riot", "骚乱开始时说一句")
+event.on("riot_start", function() talk.say("heiress_talk_riot") end)
+fire("riot_start", {})
+event.on("riot_start", function() talk.say("heiress_talk_riot") end)
+local ok, err = pcall(fire, "riot_start", {})
+eq(tostring(err):find("talk limit 2", 1, true) ~= nil, true, "talk.say 一次事件最多 2 句")
+
+reset(); stub.protagonist = CARD; reload_main()
+fire("riot_start", {})
+eq(#stub.hints, 0, "旧档不说话")
+
+reset(); reload_main(); fire("riot_start", {})
+eq(#stub.hints, 0, "不是这张卡不说话")
+
+reset(); stub.protagonist = CARD; tag.add("official:COMPANION_AFFINITY_LV2"); reload_main()
+eq(tag.has("heiress_neighbor_close"), false, "加载阶段不写标签")
+eq(called("time.after")[1][1], 1, "加载时挂一个定时器"); eq(called("time.after")[1][2], "heiress_sync")
+fire("timer", { tag = "heiress_sync" })
+eq(tag.has("heiress_neighbor_close"), true, "定时器到点后同步一次")
+fire("trade_done", { kind = "stranger", items_out = { { item = "item:heiress_pearls", count = 1 } } })
+eq(tag.has("heiress_pearls_traded"), true, "接线：项链被拿去交易")
+fire("plant_harvest", { by = "player" })
+eq(tag.has("heiress_first_harvest"), true, "接线：第一次收获")
+fire("story_fire", { event = "event:heiress_diy" })
+eq(tag.has("heiress_diy_open"), true, "接线：剧情开始")
+fire("craft_done", { success = true })
+eq(counter.get("heiress_crafts"), 1, "接线：制作")
+tag.add("official:TAG_COMPANION_MAN_DEAD")
+fire("hour_start", { day = 5, hour = 9 })
+eq(tag.has("heiress_neighbor_gone"), true, "接线：整点同步邻居状态")

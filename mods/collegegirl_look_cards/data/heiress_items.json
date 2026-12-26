@@ -1,0 +1,144 @@
+{
+  "items": [
+    {
+      "key": "heiress_champagne",
+      "kind": "food",
+      "subCategory": 10,
+      "name": {
+        "zh": "香槟",
+        "en": "Champagne"
+      },
+      "desc": {
+        "zh": "自家品牌的香槟。使用后：心态 +60，并挂上 6 小时的「微醺」。爸爸说过，留到最值得庆祝的那天再开。",
+        "en": "Champagne from the family's own label. On use: morale +60, and \"Tipsy\" for 6 hours. Dad said to save it for the day that most deserves a celebration."
+      },
+      "appearanceOf": 2156,
+      "icon": "icons/champagne.png",
+      "useTimes": 1,
+      "shelfLifeDays": 360,
+      "price": 400,
+      "food": { "morale": 60 },
+      "addBuffs": ["buff:heiress_tipsy"]
+    },
+    {
+      "key": "heiress_pearls",
+      "kind": "material",
+      "name": {
+        "zh": "妈妈的珍珠项链",
+        "en": "Mom's Pearl Necklace"
+      },
+      "desc": {
+        "zh": "妈妈的珍珠项链。剧情道具，可以拿去交易。",
+        "en": "Mom's pearl necklace. A story item; it can be traded."
+      },
+      "appearanceOf": 20105,
+      "icon": "icons/pearls.png",
+      "price": 1000,
+      "tradable": true,
+      "shreddable": false
+    },
+    {
+      "key": "heiress_blackcard",
+      "kind": "material",
+      "name": {
+        "zh": "黑卡",
+        "en": "The Black Card"
+      },
+      "desc": {
+        "zh": "家里的黑卡，从前买什么都不用看价钱。现在只是一块塑料。",
+        "en": "The family's black card; there was a time when prices did not matter. Now it is just a piece of plastic."
+      },
+      "appearanceOf": 20374,
+      "icon": "icons/black_card.png",
+      "price": 1000,
+      "tradable": false,
+      "shreddable": false
+    }
+  ],
+  "texts": [
+    {
+      "key": "heiress_hint_bag_sms",
+      "text": {
+        "zh": "手机震了一下，陈伯和妈妈发来了消息。",
+        "en": "Your phone buzzes with messages from Uncle Chen and Mom."
+      }
+    },
+    {
+      "key": "heiress_talk_bag_found",
+      "text": {
+        "zh": "咦，陈伯把昨晚的手包压在柜子角落里了……",
+        "en": "Oh, Uncle Chen tucked last night's clutch in the corner of the cabinet..."
+      }
+    },
+    {
+      "key": "heiress_hint_bag_claimed",
+      "text": {
+        "zh": "从晚宴手包里取出了 {0} 现金和随身物件。",
+        "en": "Took {0} cash and your belongings from the gala clutch."
+      }
+    },
+    {
+      "key": "heiress_hint_bag_later",
+      "text": {
+        "zh": "手包已放回。可在暂停菜单「Mod → 晚宴手包」随时取出。",
+        "en": "Clutch put back. Open Pause Menu -> Mod -> Gala Clutch anytime."
+      }
+    },
+    {
+      "key": "heiress_hint_bag_blocked",
+      "text": {
+        "zh": "现在没法取出手包里的现金，稍后再试。",
+        "en": "Can't take cash from the clutch right now; try again later."
+      }
+    },
+    {
+      "key": "heiress_hint_memory",
+      "text": {
+        "zh": "这一次，她知道会发生什么。",
+        "en": "This time, she knows what is coming."
+      }
+    },
+    {
+      "key": "heiress_hint_grown",
+      "text": {
+        "zh": "有什么东西在她心里长出来了。",
+        "en": "Something has grown in her heart."
+      }
+    },
+    {
+      "key": "heiress_hint_scarred",
+      "text": {
+        "zh": "伤口结了痂。碰到还会疼，但不再裂开。",
+        "en": "The wound has scabbed over. It still hurts when touched, but it no longer splits open."
+      }
+    },
+    {
+      "key": "heiress_hint_scarred_escape",
+      "text": {
+        "zh": "她还在回头看，可旧日子终究关上了门。",
+        "en": "She keeps looking back, yet the old days have closed their door."
+      }
+    },
+    {
+      "key": "heiress_talk_riot",
+      "text": {
+        "zh": "陈伯说，今晚别出门。",
+        "en": "Uncle Chen says to stay in tonight."
+      }
+    },
+    {
+      "key": "heiress_hint_diy_h",
+      "text": {
+        "zh": "自己种出来的东西，闻起来不一样。",
+        "en": "Things she grew herself smell different."
+      }
+    },
+    {
+      "key": "heiress_hint_diy_c",
+      "text": {
+        "zh": "原来手是这么用的。",
+        "en": "So this is what hands are for."
+      }
+    }
+  ]
+}
