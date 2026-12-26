@@ -1,0 +1,6 @@
+# 选模型时的中间材料：别人的缩略图和接口返回不进仓库；图只留 CC BY 的原始下载件
+api/
+thumbs/
+kenney/
+out_casion/
+可用_*.png

@@ -1,0 +1,18 @@
+{
+  "texts": [
+    {
+      "key": "slots_lose",
+      "text": {
+        "zh": "三个图案各走各的，差一点。再来一把？",
+        "en": "Three different symbols — so close. Spin again?"
+      }
+    },
+    {
+      "key": "slots_pair",
+      "text": {
+        "zh": "成对了！${0} 原路退回，这一把不亏。",
+        "en": "A pair! Your ${0} is back — this round costs nothing."
+      }
+    }
+  ]
+}

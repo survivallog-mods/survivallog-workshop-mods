@@ -1,0 +1,13 @@
+01	复古铸铁机，雕花面板	Vintage Slot Machine	doomsentinel	1560	CC-BY	d8b3751f503d4b70ac7dc4a3e4b55bb2
+02	红金「Fortuna」古典水果机	Casion slot-machine	kritamb	9990	CC-BY	49fc3271878e4e148fed325439b53a1a
+03	古董机，蓝漆机身、木侧板、雕花金属顶	Jennings Four Star Chief Slot Machine Five Cents	Klinepeter	1700	CC-BY	f59bf60c4e2c4159bc7ff8e51f1c00c6
+04	红色古董机，标着 25 美分	Slot_Machine	Logic view	6374	CC-BY	e0d0503a865b4ec6ad16a05d3ec86e7a
+05	木质小台古董机，出币口放着一叠钞票	Slot Machine Spin Animation	HonoraryBat2634	1446	CC-BY	d9d8fb4b962c46f18666c78c3ae23001
+06	深色复古机，银色滚轮，侧面拉杆	Slotmachine_uncompressed	Arrangemonk	1118	CC-BY-SA	24fc6e86bb4c4593bac700734ea7a6da
+07	卡通机，紫色机身，滚轮上是 7 和 BAR	Slot Machine	deepakyhr	4440	CC-BY	aff86b4e07fe4a22bc1b6bc3fa91d662
+08	卡通机，红色，正面写着 Lucky Spin	Slot_machine	morrrtu1o	1972	CC-BY	d58181162e154af2ab73e8667db2e81d
+09	卡通机，黑色，简单	Slot Machine	jacknelsonnsb	1072	CC-BY	3efc01588cd34eae99bc78a64fa0970c
+10	现代赌场机，一红一绿两台	Slot-machine	nermin	5216	CC-BY	b853ed93538a4405949800ab501606d8
+11	现代机，机身是涂鸦彩绘	Slot Machine With Abstract Design	Audrey Gonçalves	10446	CC-BY	29e199a16098408abb48b3e04d243af6
+12	粉色玩具风，最卡通	Stylized Jackpot Slot Machine	Burak Özcan	9260	CC-BY	cc13049ec275468a9e41e62079da0d4c
+13	Kenney 简模，橙黄色，不用署名	Gambling Machine (Kenney Mini Arcade)	Kenney	-	CC0	https://kenney.nl/assets/mini-arcade

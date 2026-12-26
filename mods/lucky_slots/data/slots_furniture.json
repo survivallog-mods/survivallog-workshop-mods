@@ -1,0 +1,10 @@
+{
+  "furniture": [
+    { "key": "slot_machine", "slot": "small",
+      "name": { "zh": "幸运老虎机", "en": "Lucky Slot Machine" },
+      "desc": { "zh": "灾前摆在特价超市里。摇一次 $50，三个图案相同中奖。",
+                "en": "Stands in the pre-disaster discount mart. A spin costs $50; three of a kind wins." },
+      "icon": "icons/slot_machine.png", "model": "models/slot_machine.glb", "price": 120,
+      "light": { "preset": "table_lamp" }, "place": "discount_mart", "openWindow": "slot_machine" }
+  ]
+}

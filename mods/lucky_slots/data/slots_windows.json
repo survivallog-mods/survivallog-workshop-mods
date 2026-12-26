@@ -1,0 +1,1389 @@
+{
+  "windows": [
+    {
+      "key": "slot_machine",
+      "title": {
+        "zh": "幸运老虎机",
+        "en": "Lucky Slots"
+      },
+      "size": "m",
+      "gameEntry": true,
+      "script": "slot_machine",
+      "ambience": {
+        "preset": "glow",
+        "color": "gold"
+      },
+      "root": {
+        "type": "column",
+        "children": [
+          {
+            "type": "row",
+            "align": "end",
+            "children": [
+              {
+                "type": "button",
+                "id": "paytable",
+                "text": {
+                  "zh": "?",
+                  "en": "?"
+                },
+                "action": {
+                  "do": "openWindow",
+                  "window": "slot_paytable"
+                },
+                "tip": {
+                  "zh": "奖励一览：奖金和中奖概率",
+                  "en": "Prizes and odds"
+                }
+              }
+            ]
+          },
+          {
+            "type": "canvas",
+            "id": "machine",
+            "w": 640,
+            "h": 230,
+            "display": "full",
+            "icons": {
+              "xo": "icons/sym_xo.png",
+              "melon": "icons/sym_melon.png",
+              "grape": "icons/sym_grape.png",
+              "banana": "icons/sym_banana.png",
+              "apple": "icons/sym_apple.png",
+              "berry": "icons/sym_berry.png",
+              "glow": "icons/sym_glow.png"
+            },
+            "ops": [
+              {
+                "op": "rect",
+                "x": 0,
+                "y": 0,
+                "w": 640,
+                "h": 230,
+                "fill": "#3b1216",
+                "stroke": "#8a6a2a",
+                "lw": 2,
+                "r": 14
+              },
+              {
+                "op": "rect",
+                "x": 22,
+                "y": 8,
+                "w": 514,
+                "h": 56,
+                "fill": "#6e171c",
+                "stroke": "#e0b341",
+                "lw": 2,
+                "r": 10
+              },
+              {
+                "op": "text",
+                "x": 279,
+                "y": 36,
+                "text": "LUCKY SLOTS",
+                "size": 26,
+                "fill": "#ffe08a",
+                "align": "center",
+                "bold": true
+              },
+              {
+                "op": "rect",
+                "x": 22,
+                "y": 90,
+                "w": 514,
+                "h": 136,
+                "fill": "#170f11",
+                "r": 10
+              },
+              {
+                "op": "rect",
+                "x": 34,
+                "y": 100,
+                "w": 154,
+                "h": 116,
+                "fill": "#f6eedb",
+                "stroke": "#c9b98f",
+                "lw": 1
+              },
+              {
+                "op": "rect",
+                "x": 202,
+                "y": 100,
+                "w": 154,
+                "h": 116,
+                "fill": "#f6eedb",
+                "stroke": "#c9b98f",
+                "lw": 1
+              },
+              {
+                "op": "rect",
+                "x": 370,
+                "y": 100,
+                "w": 154,
+                "h": 116,
+                "fill": "#f6eedb",
+                "stroke": "#c9b98f",
+                "lw": 1
+              },
+              {
+                "op": "tri",
+                "x1": 6,
+                "y1": 146,
+                "x2": 20,
+                "y2": 158,
+                "x3": 6,
+                "y3": 170,
+                "fill": "#ffd34d"
+              },
+              {
+                "op": "tri",
+                "x1": 552,
+                "y1": 146,
+                "x2": 538,
+                "y2": 158,
+                "x3": 552,
+                "y3": 170,
+                "fill": "#ffd34d"
+              },
+              {
+                "op": "circle",
+                "x": 584,
+                "y": 150,
+                "r": 17,
+                "fill": "#2a1c1e",
+                "stroke": "#c9962f",
+                "lw": 2
+              },
+              {
+                "op": "circle",
+                "x": 584,
+                "y": 150,
+                "r": 6,
+                "fill": "#7a746e"
+              },
+              {
+                "op": "rect",
+                "x": 566,
+                "y": 60,
+                "w": 36,
+                "h": 22,
+                "fill": "#c9962f",
+                "r": 4
+              },
+              {
+                "op": "line",
+                "x1": 576,
+                "y1": 71,
+                "x2": 592,
+                "y2": 71,
+                "stroke": "#2a1c1e",
+                "lw": 3
+              }
+            ],
+            "bind": "win",
+            "name": "art",
+            "maxOps": 96
+          },
+          {
+            "type": "row",
+            "align": "center",
+            "pad": "s",
+            "bg": "card",
+            "border": "accent",
+            "radius": "m",
+            "visibleIf": {
+              "bind": "win",
+              "name": "msg",
+              "op": "has"
+            },
+            "children": [
+              {
+                "type": "text",
+                "id": "r_triple",
+                "style": "title",
+                "tone": "good",
+                "align": "center",
+                "text": {
+                  "zh": "三个一样！奖金 ${0}，点「收下奖金」落袋。",
+                  "en": "Three of a kind! ${0} — press Claim to pocket it."
+                },
+                "visibleIf": {
+                  "bind": "win",
+                  "name": "msg",
+                  "op": "eq",
+                  "value": 3
+                },
+                "args": [
+                  {
+                    "bind": "win",
+                    "name": "prize"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "id": "r_jackpot",
+                "style": "title",
+                "tone": "good",
+                "align": "center",
+                "text": {
+                  "zh": "三个 XO，头奖 ${0}！点「收下奖金」。",
+                  "en": "Three XO — JACKPOT ${0}! Press Claim."
+                },
+                "visibleIf": {
+                  "bind": "win",
+                  "name": "msg",
+                  "op": "eq",
+                  "value": 4
+                },
+                "args": [
+                  {
+                    "bind": "win",
+                    "name": "prize"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "id": "r_poor",
+                "style": "title",
+                "tone": "bad",
+                "align": "center",
+                "text": {
+                  "zh": "现金不够 $50，这一把摇不动。",
+                  "en": "Not enough cash — a spin costs $50."
+                },
+                "visibleIf": {
+                  "bind": "win",
+                  "name": "msg",
+                  "op": "eq",
+                  "value": 5
+                }
+              },
+              {
+                "type": "text",
+                "id": "r_free",
+                "style": "title",
+                "tone": "good",
+                "align": "center",
+                "text": {
+                  "zh": "开业酬宾，这一把免费。",
+                  "en": "On the house — this one's free."
+                },
+                "visibleIf": {
+                  "bind": "win",
+                  "name": "msg",
+                  "op": "eq",
+                  "value": 6
+                }
+              },
+              {
+                "type": "text",
+                "id": "r_unpaid",
+                "style": "title",
+                "tone": "bad",
+                "align": "center",
+                "text": {
+                  "zh": "奖金 ${0} 先记在账上，额度恢复后再来领。",
+                  "en": "Prize ${0} is on the books — claim it once today's allowance resets."
+                },
+                "visibleIf": {
+                  "bind": "win",
+                  "name": "msg",
+                  "op": "eq",
+                  "value": 7
+                },
+                "args": [
+                  {
+                    "bind": "win",
+                    "name": "prize"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "id": "r_paid",
+                "style": "title",
+                "tone": "good",
+                "align": "center",
+                "text": {
+                  "zh": "奖金 ${0} 已入账，落袋为安。",
+                  "en": "${0} pocketed."
+                },
+                "visibleIf": {
+                  "bind": "win",
+                  "name": "msg",
+                  "op": "eq",
+                  "value": 8
+                },
+                "args": [
+                  {
+                    "bind": "win",
+                    "name": "prize"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "tone": "bad",
+            "align": "center",
+            "text": {
+              "zh": "灾难之后，机器已经停用。",
+              "en": "The machine is shut down after the disaster."
+            },
+            "visibleIf": {
+              "bind": "phase",
+              "op": "eq",
+              "value": 1
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "zh": "现金 ${0}",
+              "en": "Cash ${0}"
+            },
+            "args": [
+              {
+                "bind": "win",
+                "name": "cash"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "align": "center",
+            "gap": "s",
+            "children": [
+              {
+                "type": "button",
+                "id": "claim",
+                "text": {
+                  "zh": "收下奖金",
+                  "en": "Claim prize"
+                },
+                "action": {
+                  "do": "script"
+                },
+                "visibleIf": {
+                  "bind": "win",
+                  "name": "pending",
+                  "op": "has"
+                }
+              },
+              {
+                "type": "button",
+                "id": "spin_free",
+                "text": {
+                  "zh": "免费摇一次",
+                  "en": "Free spin"
+                },
+                "action": {
+                  "do": "script"
+                },
+                "visibleIf": {
+                  "bind": "win",
+                  "name": "free",
+                  "op": "has"
+                },
+                "enabledIf": {
+                  "bind": "win",
+                  "name": "ready",
+                  "op": "has"
+                }
+              },
+              {
+                "type": "button",
+                "id": "spin",
+                "text": {
+                  "zh": "摇一次 $50",
+                  "en": "Spin for $50"
+                },
+                "action": {
+                  "do": "script"
+                },
+                "visibleIf": {
+                  "bind": "win",
+                  "name": "free",
+                  "op": "not"
+                },
+                "enabledIf": {
+                  "bind": "win",
+                  "name": "ready",
+                  "op": "has"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "slot_result",
+      "title": {
+        "zh": "手气不错",
+        "en": "Winner"
+      },
+      "size": "s",
+      "root": {
+        "type": "column",
+        "align": "center",
+        "pad": "m",
+        "gap": "m",
+        "children": [
+          {
+            "type": "row",
+            "gap": "s",
+            "align": "center",
+            "children": [
+              {
+                "type": "row",
+                "gap": "s",
+                "align": "center",
+                "visibleIf": {
+                  "bind": "win",
+                  "name": "sym",
+                  "op": "eq",
+                  "value": 1
+                },
+                "children": [
+                  {
+                    "type": "icon",
+                    "icon": "icons/sym_xo.png",
+                    "size": "l"
+                  },
+                  {
+                    "type": "icon",
+                    "icon": "icons/sym_xo.png",
+                    "size": "l"
+                  },
+                  {
+                    "type": "icon",
+                    "icon": "icons/sym_xo.png",
+                    "size": "l"
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "gap": "s",
+                "align": "center",
+                "visibleIf": {
+                  "bind": "win",
+                  "name": "sym",
+                  "op": "eq",
+                  "value": 2
+                },
+                "children": [
+                  {
+                    "type": "icon",
+                    "icon": "icons/sym_melon.png",
+                    "size": "l"
+                  },
+                  {
+                    "type": "icon",
+                    "icon": "icons/sym_melon.png",
+                    "size": "l"
+                  },
+                  {
+                    "type": "icon",
+                    "icon": "icons/sym_melon.png",
+                    "size": "l"
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "gap": "s",
+                "align": "center",
+                "visibleIf": {
+                  "bind": "win",
+                  "name": "sym",
+                  "op": "eq",
+                  "value": 3
+                },
+                "children": [
+                  {
+                    "type": "icon",
+                    "icon": "icons/sym_grape.png",
+                    "size": "l"
+                  },
+                  {
+                    "type": "icon",
+                    "icon": "icons/sym_grape.png",
+                    "size": "l"
+                  },
+                  {
+                    "type": "icon",
+                    "icon": "icons/sym_grape.png",
+                    "size": "l"
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "gap": "s",
+                "align": "center",
+                "visibleIf": {
+                  "bind": "win",
+                  "name": "sym",
+                  "op": "eq",
+                  "value": 4
+                },
+                "children": [
+                  {
+                    "type": "icon",
+                    "icon": "icons/sym_banana.png",
+                    "size": "l"
+                  },
+                  {
+                    "type": "icon",
+                    "icon": "icons/sym_banana.png",
+                    "size": "l"
+                  },
+                  {
+                    "type": "icon",
+                    "icon": "icons/sym_banana.png",
+                    "size": "l"
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "gap": "s",
+                "align": "center",
+                "visibleIf": {
+                  "bind": "win",
+                  "name": "sym",
+                  "op": "eq",
+                  "value": 5
+                },
+                "children": [
+                  {
+                    "type": "icon",
+                    "icon": "icons/sym_apple.png",
+                    "size": "l"
+                  },
+                  {
+                    "type": "icon",
+                    "icon": "icons/sym_apple.png",
+                    "size": "l"
+                  },
+                  {
+                    "type": "icon",
+                    "icon": "icons/sym_apple.png",
+                    "size": "l"
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "gap": "s",
+                "align": "center",
+                "visibleIf": {
+                  "bind": "win",
+                  "name": "sym",
+                  "op": "eq",
+                  "value": 6
+                },
+                "children": [
+                  {
+                    "type": "icon",
+                    "icon": "icons/sym_berry.png",
+                    "size": "l"
+                  },
+                  {
+                    "type": "icon",
+                    "icon": "icons/sym_berry.png",
+                    "size": "l"
+                  },
+                  {
+                    "type": "icon",
+                    "icon": "icons/sym_berry.png",
+                    "size": "l"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "style": "title",
+            "align": "center",
+            "text": {
+              "zh": "三个 XO",
+              "en": "Three XO"
+            },
+            "visibleIf": {
+              "bind": "win",
+              "name": "sym",
+              "op": "eq",
+              "value": 1
+            }
+          },
+          {
+            "type": "text",
+            "style": "title",
+            "align": "center",
+            "text": {
+              "zh": "三个西瓜",
+              "en": "Three watermelons"
+            },
+            "visibleIf": {
+              "bind": "win",
+              "name": "sym",
+              "op": "eq",
+              "value": 2
+            }
+          },
+          {
+            "type": "text",
+            "style": "title",
+            "align": "center",
+            "text": {
+              "zh": "三个葡萄",
+              "en": "Three grapes"
+            },
+            "visibleIf": {
+              "bind": "win",
+              "name": "sym",
+              "op": "eq",
+              "value": 3
+            }
+          },
+          {
+            "type": "text",
+            "style": "title",
+            "align": "center",
+            "text": {
+              "zh": "三个香蕉",
+              "en": "Three bananas"
+            },
+            "visibleIf": {
+              "bind": "win",
+              "name": "sym",
+              "op": "eq",
+              "value": 4
+            }
+          },
+          {
+            "type": "text",
+            "style": "title",
+            "align": "center",
+            "text": {
+              "zh": "三个苹果",
+              "en": "Three apples"
+            },
+            "visibleIf": {
+              "bind": "win",
+              "name": "sym",
+              "op": "eq",
+              "value": 5
+            }
+          },
+          {
+            "type": "text",
+            "style": "title",
+            "align": "center",
+            "text": {
+              "zh": "三个草莓",
+              "en": "Three strawberries"
+            },
+            "visibleIf": {
+              "bind": "win",
+              "name": "sym",
+              "op": "eq",
+              "value": 6
+            }
+          },
+          {
+            "type": "text",
+            "style": "title",
+            "tone": "good",
+            "align": "center",
+            "text": {
+              "zh": "奖金 ${0}",
+              "en": "You win ${0}"
+            },
+            "args": [
+              {
+                "bind": "win",
+                "name": "prize"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "align": "center",
+            "text": {
+              "zh": "已存入现金，落袋为安。",
+              "en": "Paid into your cash."
+            }
+          },
+          {
+            "type": "button",
+            "id": "ok",
+            "text": {
+              "zh": "确定",
+              "en": "OK"
+            },
+            "action": {
+              "do": "close"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "slot_jackpot",
+      "title": {
+        "zh": "头奖",
+        "en": "JACKPOT"
+      },
+      "size": "s",
+      "script": "slot_prize",
+      "backdrop": "textures/jackpot_bg.jpg",
+      "ambience": {
+        "preset": "rays",
+        "color": "gold"
+      },
+      "root": {
+        "type": "column",
+        "align": "center",
+        "pad": "l",
+        "gap": "m",
+        "children": [
+          {
+            "type": "row",
+            "gap": "m",
+            "align": "center",
+            "children": [
+              {
+                "type": "icon",
+                "icon": "icons/sym_xo.png",
+                "size": "l"
+              },
+              {
+                "type": "icon",
+                "icon": "icons/sym_xo.png",
+                "size": "l"
+              },
+              {
+                "type": "icon",
+                "icon": "icons/sym_xo.png",
+                "size": "l"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "style": "title",
+            "tone": "good",
+            "align": "center",
+            "text": {
+              "zh": "三个 XO，百分之一点五的概率，被你摇中了。",
+              "en": "Three XO — a 1.5% hit."
+            }
+          },
+          {
+            "type": "text",
+            "size": "xl",
+            "weight": "bold",
+            "tone": "good",
+            "align": "center",
+            "text": {
+              "zh": "奖金 ${0}",
+              "en": "${0}"
+            },
+            "args": [
+              {
+                "bind": "win",
+                "name": "prize"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "align": "center",
+            "text": {
+              "zh": "已存入现金，落袋为安。",
+              "en": "Paid into your cash."
+            }
+          },
+          {
+            "type": "button",
+            "id": "ok",
+            "text": {
+              "zh": "收下",
+              "en": "Collect"
+            },
+            "action": {
+              "do": "close"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "slot_paytable",
+      "title": {
+        "zh": "奖励一览",
+        "en": "Prizes"
+      },
+      "size": "m",
+      "menuEntry": true,
+      "root": {
+        "type": "column",
+        "children": [
+          {
+            "type": "canvas",
+            "id": "prizes",
+            "w": 640,
+            "h": 462,
+            "display": "full",
+            "icons": {
+              "xo": "icons/sym_xo.png",
+              "melon": "icons/sym_melon.png",
+              "grape": "icons/sym_grape.png",
+              "banana": "icons/sym_banana.png",
+              "apple": "icons/sym_apple.png",
+              "berry": "icons/sym_berry.png"
+            },
+            "ops": [
+              {
+                "op": "text",
+                "x": 40,
+                "y": 18,
+                "text": {
+                  "zh": "图案",
+                  "en": "Symbols"
+                },
+                "size": 15,
+                "fill": "accent",
+                "bold": true
+              },
+              {
+                "op": "text",
+                "x": 478,
+                "y": 18,
+                "text": {
+                  "zh": "中奖概率",
+                  "en": "Odds"
+                },
+                "size": 15,
+                "fill": "accent",
+                "align": "end",
+                "bold": true
+              },
+              {
+                "op": "text",
+                "x": 612,
+                "y": 18,
+                "text": {
+                  "zh": "奖金",
+                  "en": "Prize"
+                },
+                "size": 15,
+                "fill": "accent",
+                "align": "end",
+                "bold": true
+              },
+              {
+                "op": "line",
+                "x1": 24,
+                "y1": 34,
+                "x2": 616,
+                "y2": 34,
+                "stroke": "border",
+                "lw": 1
+              },
+              {
+                "op": "line",
+                "x1": 496,
+                "y1": 46,
+                "x2": 496,
+                "y2": 376,
+                "stroke": "border",
+                "lw": 1
+              },
+              {
+                "op": "rect",
+                "x": 20,
+                "y": 46,
+                "w": 600,
+                "h": 36,
+                "fill": "card",
+                "stroke": "#ffd34d",
+                "lw": 2,
+                "r": 8
+              },
+              {
+                "op": "icon",
+                "icon": "xo",
+                "x": 40,
+                "y": 47,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "icon",
+                "icon": "xo",
+                "x": 84,
+                "y": 47,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "icon",
+                "icon": "xo",
+                "x": 128,
+                "y": 47,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "text",
+                "x": 478,
+                "y": 64,
+                "text": "1.5%",
+                "size": 16,
+                "fill": "normal",
+                "align": "end"
+              },
+              {
+                "op": "text",
+                "x": 612,
+                "y": 64,
+                "text": "$1,000",
+                "size": 16,
+                "fill": "good",
+                "align": "end",
+                "bold": true
+              },
+              {
+                "op": "rect",
+                "x": 20,
+                "y": 88,
+                "w": 600,
+                "h": 36,
+                "fill": "card",
+                "stroke": "border",
+                "lw": 1,
+                "r": 8
+              },
+              {
+                "op": "icon",
+                "icon": "melon",
+                "x": 40,
+                "y": 89,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "icon",
+                "icon": "melon",
+                "x": 84,
+                "y": 89,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "icon",
+                "icon": "melon",
+                "x": 128,
+                "y": 89,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "text",
+                "x": 478,
+                "y": 106,
+                "text": "3.5%",
+                "size": 16,
+                "fill": "normal",
+                "align": "end"
+              },
+              {
+                "op": "text",
+                "x": 612,
+                "y": 106,
+                "text": "$400",
+                "size": 16,
+                "fill": "good",
+                "align": "end",
+                "bold": true
+              },
+              {
+                "op": "rect",
+                "x": 20,
+                "y": 130,
+                "w": 600,
+                "h": 36,
+                "fill": "card",
+                "stroke": "border",
+                "lw": 1,
+                "r": 8
+              },
+              {
+                "op": "icon",
+                "icon": "grape",
+                "x": 40,
+                "y": 131,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "icon",
+                "icon": "grape",
+                "x": 84,
+                "y": 131,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "icon",
+                "icon": "grape",
+                "x": 128,
+                "y": 131,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "text",
+                "x": 478,
+                "y": 148,
+                "text": "5.0%",
+                "size": 16,
+                "fill": "normal",
+                "align": "end"
+              },
+              {
+                "op": "text",
+                "x": 612,
+                "y": 148,
+                "text": "$300",
+                "size": 16,
+                "fill": "good",
+                "align": "end",
+                "bold": true
+              },
+              {
+                "op": "rect",
+                "x": 20,
+                "y": 172,
+                "w": 600,
+                "h": 36,
+                "fill": "card",
+                "stroke": "border",
+                "lw": 1,
+                "r": 8
+              },
+              {
+                "op": "icon",
+                "icon": "banana",
+                "x": 40,
+                "y": 173,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "icon",
+                "icon": "banana",
+                "x": 84,
+                "y": 173,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "icon",
+                "icon": "banana",
+                "x": 128,
+                "y": 173,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "text",
+                "x": 478,
+                "y": 190,
+                "text": "9.0%",
+                "size": 16,
+                "fill": "normal",
+                "align": "end"
+              },
+              {
+                "op": "text",
+                "x": 612,
+                "y": 190,
+                "text": "$250",
+                "size": 16,
+                "fill": "good",
+                "align": "end",
+                "bold": true
+              },
+              {
+                "op": "rect",
+                "x": 20,
+                "y": 214,
+                "w": 600,
+                "h": 36,
+                "fill": "card",
+                "stroke": "border",
+                "lw": 1,
+                "r": 8
+              },
+              {
+                "op": "icon",
+                "icon": "apple",
+                "x": 40,
+                "y": 215,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "icon",
+                "icon": "apple",
+                "x": 84,
+                "y": 215,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "icon",
+                "icon": "apple",
+                "x": 128,
+                "y": 215,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "text",
+                "x": 478,
+                "y": 232,
+                "text": "15%",
+                "size": 16,
+                "fill": "normal",
+                "align": "end"
+              },
+              {
+                "op": "text",
+                "x": 612,
+                "y": 232,
+                "text": "$150",
+                "size": 16,
+                "fill": "good",
+                "align": "end",
+                "bold": true
+              },
+              {
+                "op": "rect",
+                "x": 20,
+                "y": 256,
+                "w": 600,
+                "h": 36,
+                "fill": "card",
+                "stroke": "border",
+                "lw": 1,
+                "r": 8
+              },
+              {
+                "op": "icon",
+                "icon": "berry",
+                "x": 40,
+                "y": 257,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "icon",
+                "icon": "berry",
+                "x": 84,
+                "y": 257,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "icon",
+                "icon": "berry",
+                "x": 128,
+                "y": 257,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "text",
+                "x": 478,
+                "y": 274,
+                "text": "27%",
+                "size": 16,
+                "fill": "normal",
+                "align": "end"
+              },
+              {
+                "op": "text",
+                "x": 612,
+                "y": 274,
+                "text": "$100",
+                "size": 16,
+                "fill": "good",
+                "align": "end",
+                "bold": true
+              },
+              {
+                "op": "rect",
+                "x": 20,
+                "y": 298,
+                "w": 600,
+                "h": 36,
+                "fill": "card",
+                "stroke": "border",
+                "lw": 1,
+                "r": 8
+              },
+              {
+                "op": "icon",
+                "icon": "apple",
+                "x": 40,
+                "y": 299,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "icon",
+                "icon": "apple",
+                "x": 84,
+                "y": 299,
+                "w": 34,
+                "h": 34
+              },
+              {
+                "op": "icon",
+                "icon": "banana",
+                "x": 128,
+                "y": 299,
+                "w": 34,
+                "h": 34,
+                "alpha": 0.35
+              },
+              {
+                "op": "text",
+                "x": 478,
+                "y": 316,
+                "text": "20%",
+                "size": 16,
+                "fill": "normal",
+                "align": "end"
+              },
+              {
+                "op": "text",
+                "x": 612,
+                "y": 316,
+                "text": {
+                  "zh": "退回 $50",
+                  "en": "$50 back"
+                },
+                "size": 16,
+                "fill": "good",
+                "align": "end",
+                "bold": true
+              },
+              {
+                "op": "rect",
+                "x": 20,
+                "y": 340,
+                "w": 600,
+                "h": 36,
+                "fill": "card",
+                "stroke": "border",
+                "lw": 1,
+                "r": 8
+              },
+              {
+                "op": "icon",
+                "icon": "grape",
+                "x": 40,
+                "y": 341,
+                "w": 34,
+                "h": 34,
+                "alpha": 0.35
+              },
+              {
+                "op": "icon",
+                "icon": "xo",
+                "x": 84,
+                "y": 341,
+                "w": 34,
+                "h": 34,
+                "alpha": 0.35
+              },
+              {
+                "op": "icon",
+                "icon": "melon",
+                "x": 128,
+                "y": 341,
+                "w": 34,
+                "h": 34,
+                "alpha": 0.35
+              },
+              {
+                "op": "text",
+                "x": 478,
+                "y": 358,
+                "text": "19%",
+                "size": 16,
+                "fill": "muted",
+                "align": "end"
+              },
+              {
+                "op": "text",
+                "x": 612,
+                "y": 358,
+                "text": "$0",
+                "size": 16,
+                "fill": "muted",
+                "align": "end",
+                "bold": true
+              },
+              {
+                "op": "text",
+                "x": 24,
+                "y": 394,
+                "size": 13,
+                "fill": "normal",
+                "text": {
+                  "zh": "中奖概率 61%：摇出三个相同就中奖。",
+                  "en": "Win rate 61%: three of a kind wins."
+                }
+              },
+              {
+                "op": "text",
+                "x": 24,
+                "y": 418,
+                "size": 13,
+                "fill": "normal",
+                "text": {
+                  "zh": "另有 20% 两个相同，退回 $50；只有 19% 不中。",
+                  "en": "A pair (20%) returns your $50; only 19% loses."
+                }
+              },
+              {
+                "op": "text",
+                "x": 24,
+                "y": 442,
+                "size": 13,
+                "fill": "muted",
+                "text": {
+                  "zh": "每次 $50 · 新开局的第一次免费 · 只在灾前营业。",
+                  "en": "$50 a spin · First spin free · Pre-disaster only."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

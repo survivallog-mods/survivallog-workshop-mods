@@ -1,0 +1,24 @@
+{
+  "jobKey": "lucky_slots-art",
+  "canvasId": "e6796a6e-194f-4986-8a8a-7ed607a69b68",
+  "canvasName": "生存日志 v1.9.3 物料改图",
+  "webUrl": "https://jimeng.jianying.com/ai-tool/ai-canvas/e6796a6e-194f-4986-8a8a-7ed607a69b68",
+  "model": "seedream_5.0_lite",
+  "items": {
+    "backdrop": {
+      "nodeId": "node_k8dx3vgbed",
+      "submitId": "147668b5-a3b6-4ce5-b0b6-f37c2186706b",
+      "ratio": "16:9",
+      "promptFile": "prompts/bg.txt",
+      "targetFile": "mods/lucky_slots/textures/slot_bg.jpg",
+      "status": "REJECTED: insufficient credits (2026-12-22), rerun same node after top-up"
+    },
+    "machine_concept": {
+      "nodeId": "node_zj6eh94g0y",
+      "ratio": "1:1",
+      "promptFile": "prompts/machine.txt",
+      "targetFile": "docs/lucky_slots/machine_concept.png",
+      "status": "saved, not run"
+    }
+  }
+}
