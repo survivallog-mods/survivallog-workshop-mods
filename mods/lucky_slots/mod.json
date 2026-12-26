@@ -9,5 +9,6 @@
     "zh": "灾前的特价超市里多了一台幸运老虎机，走过去点一下就能玩。\n每次 $50，三个滚轮停在水果和 XO 的图案上：三个一样中奖（最高 $1,000），两个相同退回 $50。新开局的第一次免费。\n只在灾前营业，灾变时机器随超市家具一起消失。中奖率 61%，纯图一乐的彩蛋小游戏。\n需要比 v1.2.24806 更新的游戏版本。\n含脚本：会扣主角的钱、给主角钱。玩家自制，与游戏官方无关。\n机台模型「Casion slot-machine」：作者 kvasium（Sketchfab 上传者 kritamb），CC BY 4.0 许可 https://creativecommons.org/licenses/by/4.0/ ，原作 https://sketchfab.com/3d-models/casion-slot-machine-49fc3271878e4e148fed325439b53a1a 。已改动：等比缩放、原点移到底面中心、贴图缩到 1024。",
     "en": "A lucky slot machine stands in the pre-disaster discount mart. Walk up and click to play.\nEach spin costs $50. Three reels stop on fruit and XO symbols: three of a kind wins (up to $1,000), a pair returns your $50. The first spin of a new run is free.\nPre-disaster only. The machine disappears with the shop furniture when the disaster hits. The win rate is 61%: it's just a fun little easter egg.\nNeeds a game version newer than v1.2.24806.\nContains scripts: it takes money from the protagonist and gives money back. Fan-made, not affiliated with the game's developers.\nMachine model \"Casion slot-machine\" by kvasium (uploaded to Sketchfab by kritamb), licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ , from https://sketchfab.com/3d-models/casion-slot-machine-49fc3271878e4e148fed325439b53a1a . Changes: rescaled, origin moved to the bottom centre, texture reduced to 1024."
   },
-  "tags": ["Balance", "Decoration"]
+  "tags": ["Balance", "Decoration"],
+  "workshopItem": "3863419151"
 }

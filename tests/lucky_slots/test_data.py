@@ -24,7 +24,8 @@ MOD_INFO = {
     "format": 23, "api": 11, "id": "com.local.survivallog.lucky_slots", "version": "1.0.0",
     "name": {"zh": "幸运老虎机", "en": "Lucky Slots"}, "author": "Night", "tags": ["Balance", "Decoration"],
 }
-MOD_KEYS = set(MOD_INFO) | {"description"}
+WORKSHOP_ITEM = "3863419151"
+MOD_KEYS = set(MOD_INFO) | {"description", "workshopItem"}
 DESC_WORDS = {
     "zh": ("扣主角的钱", "给主角钱", "玩家自制", "v1.2.24806"),
     "en": ("takes money", "gives money", "Fan-made", "v1.2.24806"),
@@ -74,6 +75,8 @@ def check_mod(fail):
     for field, want in MOD_INFO.items():
         if mod.get(field) != want:
             fail(f"mod.json 的 {field} 是 {mod.get(field)!r}")
+    if mod.get("workshopItem") != WORKSHOP_ITEM:
+        fail(f"mod.json 的 workshopItem 是 {mod.get('workshopItem')!r}，应该是 {WORKSHOP_ITEM}")
     for lang, words in DESC_WORDS.items():
         desc = mod.get("description", {}).get(lang, "")
         if len(desc) > 1000:
