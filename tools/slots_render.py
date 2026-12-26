@@ -1,6 +1,6 @@
-"""用便携版 Blender 无头渲染家具 GLB：sheet 出四个朝向的对照图，icon 出家具图标。
+"""用便携版 Blender 无头渲染家具 GLB：sheet 出四个朝向的对照图，icon 出家具图标，hero 出带灯光的主图。
 
-blender -b --python-exit-code 1 --python tools/slots_render.py -- <glb> <输出.png> <sheet|icon> [图标边长，默认 256]
+blender -b --python-exit-code 1 --python tools/slots_render.py -- <glb> <输出.png> <sheet|icon|hero> [边长，icon 默认 256、hero 默认 1800]
 """
 import math
 import sys
@@ -57,6 +57,29 @@ def load_model(path, scene):
         bpy.data.objects.remove(obj, do_unlink=True)
     print("MATERIALS", [(slot.material.name, [tuple(node.image.size) for node in slot.material.node_tree.nodes if node.type == "TEX_IMAGE" and node.image]) for slot in model.material_slots if slot.material])
     return model
+
+
+def light(scene, location, target, energy, size, color=(1, 1, 1)):
+    data = bpy.data.lights.new("light", "AREA")
+    data.energy, data.size, data.color = energy, size, color
+    obj = bpy.data.objects.new("light", data)
+    scene.collection.objects.link(obj)
+    obj.location = location
+    obj.rotation_euler = (Vector(target) - Vector(location)).to_track_quat("-Z", "Y").to_euler()
+
+
+def hero(scene, model, out):
+    setup(scene, (1800, 1800), True)
+    scene.render.engine = "BLENDER_EEVEE_NEXT"
+    world = bpy.data.worlds.new("world")
+    world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs[0].default_value = (0.5, 0.5, 0.55, 1)
+    scene.world = world
+    light(scene, (2.6, -3.2, 3.2), (0, 0, 0.9), 330, 3)
+    light(scene, (-3.2, -2.2, 1.4), (0, 0, 0.9), 120, 4, (1, 0.93, 0.85))
+    light(scene, (0.6, 3, 3), (0, 0, 1.2), 200, 2, (1, 0.9, 0.75))
+    scene.view_settings.exposure = -0.1
+    icon(scene, model, out)
 
 
 def setup(scene, size, transparent):
@@ -118,7 +141,7 @@ def icon(scene, model, out):
 
 def main():
     arguments = sys.argv[sys.argv.index("--") + 1:]
-    if len(arguments) not in (3, 4) or arguments[2] not in ("sheet", "icon"):
+    if len(arguments) not in (3, 4) or arguments[2] not in ("sheet", "icon", "hero"):
         raise SystemExit("用法：<glb> <输出.png> <sheet|icon> [图标边长]")
     source, out, mode = arguments[:3]
     bpy.ops.wm.read_factory_settings()
@@ -131,6 +154,8 @@ def main():
     if mode == "sheet":
         setup(scene, SHEET_SIZE, False)
         sheet(scene, model, target.as_posix())
+    elif arguments[2] == "hero":
+        hero(scene, model, target.as_posix())
     else:
         edge = int(arguments[3]) if len(arguments) == 4 else ICON_SIZE
         setup(scene, (edge, edge), True)
