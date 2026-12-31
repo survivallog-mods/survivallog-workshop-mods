@@ -1,0 +1,15 @@
+{
+  "contractSpec": 1,
+  "modKind": "workshop",
+  "verifiedGamekb": "2026-12-30_27783103",
+  "workshop": {
+    "format": 23,
+    "blocks": ["rules"],
+    "officialRefs": {
+      "rules": ["siege"]
+    },
+    "invariants": [
+      "rules.siege(attackScale/hpCountScale=1.5) 乘在开局尸潮强度上且受官方极强上限截断，挑战模式不生效"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "contractSpec": 1,
+  "modKind": "workshop",
+  "verifiedGamekb": "",
+  "workshop": {
+    "format": 23,
+    "api": 11,
+    "blocks": ["furniture", "texts", "windows"],
+    "luaApis": [
+      "event.on", "hint.show", "math.random", "money.give", "money.pay",
+      "player.money", "sound.play", "store.get", "store.set", "time.phase",
+      "ui.after", "ui.fx", "ui.open", "ui.play", "ui.set"
+    ],
+    "luaEvents": ["game_start", "on_ui"],
+    "officialRefs": {
+      "places": ["discount_mart"],
+      "sounds": [
+        "official:cancel", "official:click", "official:coin",
+        "official:confirm", "official:reward"
+      ]
+    },
+    "invariants": [
+      "仅灾前(time.phase()==\"pre\")营业，机台放于 discount_mart，灾变后随超市家具移除",
+      "canvas 动态 ops 受 maxOps=96 上限约束，发钱受官方额度限制（发不出时记 pending 延迟领取）"
+    ]
+  }
+}

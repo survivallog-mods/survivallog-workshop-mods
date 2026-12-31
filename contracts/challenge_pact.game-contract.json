@@ -1,0 +1,40 @@
+{
+  "contractSpec": 1,
+  "modKind": "workshop",
+  "verifiedGamekb": "",
+  "workshop": {
+    "format": 23,
+    "api": 10,
+    "blocks": ["buffs", "items", "recipes", "texts", "windows"],
+    "luaApis": [
+      "actor.player", "actor.state", "attr.add", "attr.get", "attr.max",
+      "buff.add", "buff.has", "buff.remove", "counter.get", "counter.set",
+      "event.on", "furniture.items", "furniture.list", "hint.show",
+      "inv.add", "inv.list", "item.info", "math.random", "name.get",
+      "profile.get", "profile.set", "recipe.unlock", "store.get", "store.set",
+      "time.after", "time.day", "time.hour", "time.minute", "time.phase",
+      "ui.close", "ui.fx", "ui.open", "ui.set", "wave.get"
+    ],
+    "luaEvents": [
+      "brew_done", "cook_done", "craft_done", "day_start", "device_state",
+      "explore_start", "furniture_built", "game_start", "hour_start", "husbandry",
+      "item_used", "map_change", "neighbor_gift", "on_ui", "order_done",
+      "pet_interact", "plant_harvest", "plant_sow", "timer", "trade_done", "trap_catch"
+    ],
+    "officialRefs": {
+      "items": [
+        2003, 2101, 2118, 2128, 2130, 2156, 2157, 2158, 2167, 2169, 2305,
+        2401, 2406, 2411, 2413, 2522, 2536, 20001, 20003, 20004, 20005,
+        20104, 20210, 20300, 20301, 20310, 20362, 20384, 20387, 26141, 30037, 30038
+      ],
+      "furniture": [50004, 50005]
+    },
+    "generators": ["tools/pact_gen_meat_dishes.py"],
+    "invariants": [
+      "meat_dishes.lua（240 道含肉菜品）由 tools/pact_gen_meat_dishes.py 基于 OfficialItems+OfficialCooking 派生",
+      "判定依赖官方 subCategory（肉=2/4、酒=10、零食=7/9）、饮品台(50004/50005)及防御/家用储物家具 ID 表",
+      "3 条隐藏配方(pact_ration/tea/medal)不得与 OfficialRecipes（含 disabled:true）材料组合碰撞",
+      "单事件 buff 增删受官方限流（最多 3 次）与 attr.add 单次 ±50 上限约束，caps 分批对齐"
+    ]
+  }
+}

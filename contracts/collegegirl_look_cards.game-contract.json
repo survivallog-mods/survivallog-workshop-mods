@@ -1,0 +1,41 @@
+{
+  "contractSpec": 1,
+  "modKind": "workshop",
+  "verifiedGamekb": "",
+  "workshop": {
+    "format": 23,
+    "api": 8,
+    "blocks": [
+      "buffs", "characterCards", "contacts", "dialogues", "events",
+      "items", "messages", "settings", "texts", "windows"
+    ],
+    "luaApis": [
+      "actor.player", "attr.add", "attr.get", "attr.max",
+      "buff.add", "buff.has", "buff.remove", "contact.meet",
+      "counter.add", "counter.get", "counter.set", "event.on",
+      "hint.show", "inv.add", "money.give", "money.give_left",
+      "player.protagonist", "setting.get", "sms.send", "sound.play",
+      "tag.add", "tag.has", "talk.say", "time.after",
+      "ui.close", "ui.open", "ui.set"
+    ],
+    "luaEvents": [
+      "action_done", "container_open", "craft_done", "game_start",
+      "hour_start", "on_result", "on_ui", "plant_harvest",
+      "riot_start", "story_fire", "timer", "trade_done"
+    ],
+    "officialRefs": {
+      "items": [
+        2101, 2111, 2115, 2118, 2120, 2123, 2132, 2136, 2146, 2156, 2169,
+        2400, 2401, 2402, 2405, 2409, 2539, 2915, 20105, 20210, 20300,
+        20301, 20310, 20312, 20362, 20374
+      ],
+      "looks": ["neighborgirl"],
+      "sounds": ["official:coin"]
+    },
+    "invariants": [
+      "选人卡 storyOf=\"neighborgirl\"，仅 player.protagonist()==\"card:evening_dress\" 新档生效",
+      "开局应急现金上限 200,000 受官方单日 money.give_left 限制且单次 chunk<=100,000",
+      "支线依赖官方标签(TAG_COMPANION_ACTIVATE/MAN_DEAD、COMPANION_AFFINITY_LV2/3、RAIN_ACTIVE)与 6 名 NPC(14/16/25/31/32/41)"
+    ]
+  }
+}

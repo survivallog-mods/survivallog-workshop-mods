@@ -1,0 +1,15 @@
+{
+  "contractSpec": 1,
+  "modKind": "workshop",
+  "verifiedGamekb": "",
+  "workshop": {
+    "format": 12,
+    "blocks": ["characters"],
+    "officialRefs": {
+      "looks": ["neighborgirl"]
+    },
+    "invariants": [
+      "characters[].target=\"neighborgirl\" 直接替换大学生 3D 模型与立绘，新旧存档均生效"
+    ]
+  }
+}
