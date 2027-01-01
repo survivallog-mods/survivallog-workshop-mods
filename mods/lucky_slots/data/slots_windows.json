@@ -17,28 +17,6 @@
         "type": "column",
         "children": [
           {
-            "type": "row",
-            "align": "end",
-            "children": [
-              {
-                "type": "button",
-                "id": "paytable",
-                "text": {
-                  "zh": "?",
-                  "en": "?"
-                },
-                "action": {
-                  "do": "openWindow",
-                  "window": "slot_paytable"
-                },
-                "tip": {
-                  "zh": "奖励一览：奖金和中奖概率",
-                  "en": "Prizes and odds"
-                }
-              }
-            ]
-          },
-          {
             "type": "canvas",
             "id": "machine",
             "w": 640,
@@ -185,7 +163,7 @@
             "maxOps": 96
           },
           {
-            "type": "row",
+            "type": "column",
             "align": "center",
             "pad": "s",
             "bg": "card",
@@ -340,80 +318,125 @@
             }
           },
           {
-            "type": "text",
-            "text": {
-              "zh": "现金 ${0}",
-              "en": "Cash ${0}"
-            },
-            "args": [
-              {
-                "bind": "win",
-                "name": "cash"
-              }
-            ]
-          },
-          {
             "type": "row",
             "align": "center",
             "gap": "s",
             "children": [
               {
-                "type": "button",
-                "id": "claim",
-                "text": {
-                  "zh": "收下奖金",
-                  "en": "Claim prize"
-                },
-                "action": {
-                  "do": "script"
-                },
-                "visibleIf": {
-                  "bind": "win",
-                  "name": "pending",
-                  "op": "has"
-                }
+                "type": "row",
+                "basis": "grow",
+                "align": "center",
+                "children": [
+                  {
+                    "type": "text",
+                    "weight": "bold",
+                    "text": {
+                      "zh": "现金 ${0}",
+                      "en": "Cash ${0}"
+                    },
+                    "args": [
+                      {
+                        "bind": "win",
+                        "name": "cash"
+                      }
+                    ]
+                  }
+                ]
               },
               {
-                "type": "button",
-                "id": "spin_free",
-                "text": {
-                  "zh": "免费摇一次",
-                  "en": "Free spin"
-                },
-                "action": {
-                  "do": "script"
-                },
-                "visibleIf": {
-                  "bind": "win",
-                  "name": "free",
-                  "op": "has"
-                },
-                "enabledIf": {
-                  "bind": "win",
-                  "name": "ready",
-                  "op": "has"
-                }
+                "type": "row",
+                "align": "center",
+                "gap": "s",
+                "children": [
+                  {
+                    "type": "button",
+                    "id": "claim",
+                    "tone": "accent",
+                    "text": {
+                      "zh": "收下奖金",
+                      "en": "Claim prize"
+                    },
+                    "action": {
+                      "do": "script"
+                    },
+                    "visibleIf": {
+                      "bind": "win",
+                      "name": "pending",
+                      "op": "has"
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "id": "spin_free",
+                    "tone": "accent",
+                    "text": {
+                      "zh": "免费摇一次",
+                      "en": "Free spin"
+                    },
+                    "action": {
+                      "do": "script"
+                    },
+                    "visibleIf": {
+                      "bind": "win",
+                      "name": "free",
+                      "op": "has"
+                    },
+                    "enabledIf": {
+                      "bind": "win",
+                      "name": "ready",
+                      "op": "has"
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "id": "spin",
+                    "tone": "accent",
+                    "text": {
+                      "zh": "摇一次 $50",
+                      "en": "Spin for $50"
+                    },
+                    "action": {
+                      "do": "script"
+                    },
+                    "visibleIf": {
+                      "bind": "win",
+                      "name": "free",
+                      "op": "not"
+                    },
+                    "enabledIf": {
+                      "bind": "win",
+                      "name": "ready",
+                      "op": "has"
+                    }
+                  }
+                ]
               },
               {
-                "type": "button",
-                "id": "spin",
-                "text": {
-                  "zh": "摇一次 $50",
-                  "en": "Spin for $50"
-                },
-                "action": {
-                  "do": "script"
-                },
-                "visibleIf": {
-                  "bind": "win",
-                  "name": "free",
-                  "op": "not"
-                },
-                "enabledIf": {
-                  "bind": "win",
-                  "name": "ready",
-                  "op": "has"
-                }
+                "type": "row",
+                "basis": "grow",
+                "align": "center",
+                "children": [
+                  {
+                    "type": "spacer"
+                  },
+                  {
+                    "type": "button",
+                    "id": "paytable",
+                    "tone": "muted",
+                    "text": {
+                      "zh": "?",
+                      "en": "?"
+                    },
+                    "action": {
+                      "do": "openWindow",
+                      "window": "slot_paytable"
+                    },
+                    "tip": {
+                      "zh": "奖励一览：奖金和中奖概率",
+                      "en": "Prizes and odds"
+                    }
+                  }
+                ]
               }
             ]
           }

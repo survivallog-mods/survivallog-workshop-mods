@@ -2,7 +2,7 @@
   "format": 23,
   "api": 11,
   "id": "com.local.survivallog.lucky_slots",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": { "zh": "幸运老虎机", "en": "Lucky Slots" },
   "author": "Night",
   "description": {

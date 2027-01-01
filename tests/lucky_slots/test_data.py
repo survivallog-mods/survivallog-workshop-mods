@@ -21,7 +21,7 @@ FURNITURE = {
     "light": {"preset": "table_lamp"}, "place": "discount_mart", "openWindow": "slot_machine",
 }
 MOD_INFO = {
-    "format": 23, "api": 11, "id": "com.local.survivallog.lucky_slots", "version": "1.0.0",
+    "format": 23, "api": 11, "id": "com.local.survivallog.lucky_slots", "version": "1.0.1",
     "name": {"zh": "幸运老虎机", "en": "Lucky Slots"}, "author": "Night", "tags": ["Balance", "Decoration"],
 }
 WORKSHOP_ITEM = "3863419151"
@@ -112,7 +112,7 @@ def check_main(fail, window):
             fail(f"msg 是 {value} 时显示的那句提示不对")
     if find(tree, {"type": "text", "visibleIf": dict(MSG, value=0)}):
         fail("没提示时不该在窗口里留一句待机提示")
-    card = {"type": "row", "bg": "card", "visibleIf": {"bind": "win", "name": "msg", "op": "has"}}
+    card = {"type": "column", "bg": "card", "visibleIf": {"bind": "win", "name": "msg", "op": "has"}}
     if not find(tree, card):
         fail("结果卡片应该在没有提示时收起")
     claim = {"type": "button", "id": "claim", "action": {"do": "script"},
@@ -131,15 +131,32 @@ def check_main(fail, window):
         fail("两颗摇奖按钮没有放在同一行居中")
     prizes = {"type": "button", "id": "paytable", "text": {"zh": "?", "en": "?"},
               "action": {"do": "openWindow", "window": "slot_paytable"}}
-    if not find(tree, prizes):
+    prize_nodes = find(tree, prizes)
+    if not prize_nodes:
         fail("奖励一览应该是一颗问号按钮")
-    corners = [node for node in find(tree, {"type": "row", "align": "end"}) if any(child in find(tree, prizes) for child in node.get("children", []))]
-    if not corners or tree.index(corners[0]) > tree.index(boards[0]):
-        fail("问号按钮没有靠右放在机台面板上方")
     if find(tree, {"type": "text", "args": [{"bind": "money"}]}):
         fail("现金那一行不该再读官方数据源：要由脚本控制什么时候显示退回的钱")
-    if not find(tree, {"type": "text", "args": [{"bind": "win", "name": "cash"}]}):
+    cash_nodes = find(tree, {"type": "text", "args": [{"bind": "win", "name": "cash"}]})
+    if not cash_nodes:
         fail("没有显示现金的那句")
+    footer_ok = False
+    for row in find(tree, {"type": "row"}):
+        parts = row.get("children", [])
+        if len(parts) != 3 or tree.index(row) <= tree.index(boards[0]):
+            continue
+        left, mid, right = parts
+        right_kids = right.get("children", [])
+        sp = next((i for i, k in enumerate(right_kids) if k.get("type") == "spacer"), None)
+        pq = next((i for i, k in enumerate(right_kids) if k in prize_nodes), None)
+        if (left.get("type") == "row" and left.get("basis") == "grow"
+                and any(n in left.get("children", []) for n in cash_nodes)
+                and mid.get("type") == "row" and all(spin in mid.get("children", []) for spin in spins)
+                and right.get("type") == "row" and right.get("basis") == "grow"
+                and sp is not None and pq is not None and sp < pq):
+            footer_ok = True
+            break
+    if not footer_ok:
+        fail("底栏没有按左现金、中摇奖按钮、右问号按钮的三段居中排布")
     if not find(tree, {"visibleIf": AFTER_DISASTER}):
         fail("没有灾难之后停用的提示")
 

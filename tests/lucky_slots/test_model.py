@@ -187,6 +187,21 @@ def check_nodes(fail, doc):
             fail(f"节点 {node.get('name')!r} 带了变换，应该烘进顶点数据里")
 
 
+def png_has_chunk(data, target):
+    offset = 8
+    while offset + 12 <= len(data):
+        length = struct.unpack_from(">I", data, offset)[0]
+        kind = data[offset + 4:offset + 8]
+        if offset + 12 + length > len(data):
+            return False
+        if kind == target:
+            return True
+        if kind == b"IEND":
+            return False
+        offset += 12 + length
+    return False
+
+
 def check_icon(fail):
     if not ICON.is_file():
         fail("slot_machine.png 不存在")
@@ -200,8 +215,9 @@ def check_icon(fail):
     width, height, _, colors = struct.unpack_from(">IIBB", data, 16)
     if max(width, height) != ICON_EDGE:
         fail(f"图标是 {width}×{height}，边长应该是 {ICON_EDGE}")
-    if colors != 6:
-        fail(f"图标的颜色类型是 {colors}，应该是 6（RGBA，背景透明）")
+    has_alpha = colors == 6 or (colors == 3 and png_has_chunk(data, b"tRNS"))
+    if not has_alpha:
+        fail(f"图标的颜色类型是 {colors}，且不带透明通道（需要 RGBA 或带 tRNS 的索引色 PNG）")
     if len(data) > ICON_BYTES:
         fail(f"图标有 {len(data)} 字节，超过 512 KB")
 
